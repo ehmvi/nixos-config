@@ -170,7 +170,6 @@ update:
     -just bump-release pkgs/artcraft-launcher.nix
     -just bump-release pkgs/timon.nix
     -just bump-release pkgs/timon-darwin.nix
-    -just bump-release pkgs/horizon-launcher.nix
     -just bump-craft
     -just bump-ladybird
 
