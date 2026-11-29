@@ -4,16 +4,20 @@
 
 {
   programs.coolercontrol.enable = true;
-  # le pilote nct6775 garde ses valeurs environ 1,6 s, et les relire prend 80 ms de noyau.
-  # a 1 s comme a 2 s il relit donc toutes les 2 s : 4 a 5 % d'un coeur (mesure). a 3 s,
-  # 2,7 % attendus. les courbes de ventilo n'ont pas besoin de plus.
+  # le pilote nct6775 coute ~40 ms de noyau par lecture : a 5 s (max du demon),
+  # on reduit encore la charge cpu. liquidctl ne voit ici que le controleur aura
+  # led (deja eteint par rgb-off.nix), sans aucun ventilo ni sonde : le couper
+  # evite le demon python liqctld. startup_delay = 0 retire 2 s du chemin critique
+  # du boot (nct6775 et nvidia sont deja charges par systemd-modules-load).
   # le demon garde son config.toml dans /etc, modifiable depuis son interface : on ne
-  # touche qu'a cette cle, a chaque demarrage. le commentaire et la vraie cle peuvent
-  # coexister, et une cle en double l'empecherait de demarrer : on efface les deux, puis
-  # on la remet une fois. si sed echoue, le demon demarre quand meme avec sa valeur.
+  # touche qu'a ces cles, a chaque demarrage. on efface commentaire et cle avant de
+  # les remettre une fois, sinon un doublon empecherait le demarrage.
   systemd.services.coolercontrold.preStart = ''
     if [ -f /etc/coolercontrol/config.toml ]; then
-      sed -i -E -e '/^#? *poll_rate *=/d' -e '/^\[settings\]/a poll_rate = 3.0' /etc/coolercontrol/config.toml || true
+      sed -i -E \
+        -e '/^#? *(poll_rate|liquidctl_integration|startup_delay) *=/d' \
+        -e '/^\[settings\]/a poll_rate = 5.0\nliquidctl_integration = false\nstartup_delay = 0' \
+        /etc/coolercontrol/config.toml || true
     fi
   '';
 }

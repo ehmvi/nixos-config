@@ -85,13 +85,16 @@ in
   # btrfs saute seul ce qui se compresse mal (videos, modeles). une partie des jeux reste
   # compressee : lire 100 mo/s coute alors environ 7 % d'un coeur. une option de montage
   # vaut pour tout le volume, donc / et /home. noatime : pas d'ecriture a chaque lecture.
+  # commit=60 : divise par deux les commits periodiques de metadonnees (defaut 30 s) sur le ssd qlc.
   fileSystems."/".options = [
     "compress=zstd:1"
     "noatime"
+    "commit=60"
   ];
   fileSystems."/home".options = [
     "compress=zstd:1"
     "noatime"
+    "commit=60"
   ];
   # scrub mensuel : relit chaque bloc et verifie sa somme de controle, seul moyen
   # de voir une corruption silencieuse. / et /home sont le meme volume, un seul
@@ -139,9 +142,6 @@ in
     # cles usb multiboot. ventoy en terminal, ventoy-web pour l'interface web
     # sur localhost. les deux demandent root. unfree et insecure, voir plus haut.
     pkgs.ventoy
-    # t3 code nightly, a cote de la stable (modules/programs/apps.nix). donnees
-    # separees dans ~/.t3-nightly, voir le paquet.
-    (pkgs.callPackage ../../pkgs/t3code-nightly.nix { })
     # lanceur de la suite craft (photocraft, filmcraft...). release linux officielle.
     (pkgs.callPackage ../../pkgs/artcraft-launcher.nix { })
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du

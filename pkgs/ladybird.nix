@@ -41,12 +41,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ladybird";
-  version = "2026.48.0";
+  version = "2026.48.1";
 
   src = fetchurl {
     name = "ladybird-${finalAttrs.version}-amd64.deb";
     url = "https://apt.ladybird.org/pool/main/l/ladybird/ladybird_${finalAttrs.version}-1~ubuntu24.04_amd64.deb";
-    hash = "sha256-QFwcmiPv0dUJTm2MK9WL2/1fOOeyjIzJQFDOFdVP1Pk=";
+    hash = "sha256-zH9ZFg21aijyUGjr8SVCl30jQxpbL6HmN0bX75m37zA=";
   };
 
   nativeBuildInputs = [

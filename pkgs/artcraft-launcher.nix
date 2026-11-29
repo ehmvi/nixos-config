@@ -22,11 +22,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "artcraft-launcher";
-  version = "0.20.3";
+  version = "0.20.4";
 
   src = fetchurl {
     url = "https://github.com/storytold/craft-launcher/releases/download/v${finalAttrs.version}/artcraft-launcher-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-qn5JtF2lAlhdh39FfDz4rTsZwc0r61y40BrpKTFHeas=";
+    hash = "sha256-tkd2SlFLnzu37M1ts5OFNOmik6BE3whpNSYddlFDqmU=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];
