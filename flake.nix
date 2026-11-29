@@ -93,6 +93,7 @@
             (if darwin then sops-nix.darwinModules.sops else sops-nix.nixosModules.sops)
             ./modules/shared/sops.nix
             ./modules/shared/t3code.nix
+            ./modules/shared/ssh.nix
             (if darwin then hjem.darwinModules.default else hjem.nixosModules.default)
           ]
           ++ modules;
