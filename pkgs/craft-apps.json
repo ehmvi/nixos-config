@@ -1,9 +1,9 @@
 {
   "anicraft": {
     "repo": "storytold/anicraft",
-    "version": "0.2.1",
-    "linux": "sha256-o6h5W9aupLS8XKDybCJqByMw04/pP07fVSY2Dr9xVv0=",
-    "darwin": "sha256-5CyGSvtwTR4wIJL5qQOTXC7a2hFhszYyglXeZTQFshU="
+    "version": "0.3.0",
+    "linux": "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0=",
+    "darwin": "sha256-T0n5oqGdfvhwxtGPMEP+6QgBMiIH4ZkJTeuR10glgk4="
   },
   "craft-anything": {
     "repo": "storytold/craft-anything",
@@ -13,21 +13,21 @@
   },
   "deckcraft": {
     "repo": "storytold/deckcraft",
-    "version": "0.19.1",
-    "linux": "sha256-7HWqrvEKbcSBP36/D3/Y+YBSDFs9BRuj12IEyeXXb+o=",
-    "darwin": "sha256-pSM/KLAxt07cSgffKgBo1DuCzK39rIZfFFdl0oss50Y="
+    "version": "0.20.0",
+    "linux": "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg=",
+    "darwin": "sha256-6CDujw1M+TjeHnWWB6ReY2ERHJOOyhSRx5bVgl1urYY="
   },
   "designcraft": {
     "repo": "storytold/designcraft",
-    "version": "0.21.1",
-    "linux": "sha256-IR50ufXO5b/DzbRpg9C9sf29CRZL/YB/T/cHBpNdQK4=",
-    "darwin": "sha256-mWTRNVbH4PA6v29Ksgveip1snbdE1NPMbGd1OGIGTwA="
+    "version": "0.22.0",
+    "linux": "sha256-zvOVbLvU3xCHvIRSAOWeXEeGZqQLGCnUuWWS4Af9m6Y=",
+    "darwin": "sha256-Rq2cmCbsWRXUaC0ita3W2rluNLSxrne9rsIoRBLdNEM="
   },
   "effectcraft": {
     "repo": "storytold/effectcraft",
-    "version": "0.25.1",
-    "linux": "sha256-byn/fgNZkJ/h2/b9PP2EMKA2I0m2EsXrLPyP7nueJ2A=",
-    "darwin": "sha256-xUV5Mypm2LDzueAdinEgOVFu7Z9iS96c7+bRNLPK7Cg="
+    "version": "0.26.0",
+    "linux": "sha256-0XYDXv1auwqLVeOHUEqpz3HQC0+9Vi0g9o+t9v7HN1c=",
+    "darwin": "sha256-DlIvUkFovgVtV1whb4/wyU7PkX87H4BuNSyCr2AgkXk="
   },
   "figcraft": {
     "repo": "storytold/figcraft",
@@ -37,15 +37,15 @@
   },
   "filmcraft": {
     "repo": "storytold/filmcraft",
-    "version": "0.20.1",
-    "linux": "sha256-Pk/qPLjUc+aPGJoKh5K6RhYPq1B62rOriSAHP9QfJPo=",
-    "darwin": "sha256-VyLw8hypZYPuJ9/Yi64j4KSmq4eGKmwACCyIxcdZ514="
+    "version": "0.21.0",
+    "linux": "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050=",
+    "darwin": "sha256-ndKV1Hlv2mG98e5ESG7oq5N/eNlyCHkC4GIRAJ595I4="
   },
   "lightcraft": {
     "repo": "storytold/lightcraft",
-    "version": "0.21.1",
-    "linux": "sha256-sSPeFpFYCaeeZLpO467p4c3tbvI7c3wG+Bzcfi8obWI=",
-    "darwin": "sha256-tw9GysATkBVMmt+gaCLmaRuV/CcMUHsO0iCgDcWIux4="
+    "version": "0.22.0",
+    "linux": "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw=",
+    "darwin": "sha256-KWWDqXcdXBRSXTKkP3AnVpkwOmkQd09J8U5NyvMajCQ="
   },
   "materialcraft": {
     "repo": "storytold/materialcraft",
@@ -61,15 +61,15 @@
   },
   "solidcraft": {
     "repo": "tangency-labs/solidcraft",
-    "version": "0.50.0",
-    "linux": "sha256-sMY/Rf5YqxPEAUUTKyH9wwn0XilDAfG6UlBQqplXWSA=",
-    "darwin": "sha256-h9M6lEh1S8cKHd1ZENwi7auGXnQXQxNjsYMPiLSqFcI="
+    "version": "0.51.2",
+    "linux": "sha256-MIz18VABAeurl+oS/ZqS41qyJ+YJbYaubqzYYMnPQHI=",
+    "darwin": "sha256-9gHFxzVOxUet3d0eVsW4njj11T4f4QkiyJnW2BGhMIA="
   },
   "soundcraft": {
     "repo": "storytold/soundcraft",
-    "version": "0.20.1",
-    "linux": "sha256-yu/PhcTxE4cX1ZLTHOW+B/L8phbsNtY/rGdgze++KKk=",
-    "darwin": "sha256-6x3TktfDhntWmqngjAFkJwloAAFv8z+PTgGS5D2ebAs="
+    "version": "0.21.0",
+    "linux": "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g=",
+    "darwin": "sha256-aGmfZBynT/BSFyV7EWREpnLUqdRHWXiOtx1oVUu851I="
   },
   "texturecraft": {
     "repo": "storytold/texturecraft",

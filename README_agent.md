@@ -41,7 +41,7 @@ the two nixos hosts differ in a few places:
 | `mainMod` | `SUPER`, also via caps lock (`caps:super`) | `SUPER` via caps lock (`caps:super`, 60% keyboard) |
 | wayle config | `config/wayle/config-navi.toml` | `config/wayle/config-games.toml` |
 | theme variant | `ramiel-orange` (fixed) | `ramiel` (dynamic via matugen) |
-| extras | power management (`upower`, `power-profiles-daemon`, `thermald`, 75–80% battery charge thresholds), `powertop`, intel VA-API/QSV (`intel-media-driver`, `vpl-gpu-rt`) + `mpv` hwdec, `ext4` (`noatime,commit=60`) | nvidia (open kernel module, stable branch, 170 W power limit reapplied after suspend), steam + proton-ge, coolercontrol (`nct6775`), spicetify, openrgb (leds off at boot), sunshine, ollama, remotion, `btrfs` (`compress=zstd:1,noatime` + monthly scrub), Wake-on-LAN |
+| extras | power management (`upower`, `power-profiles-daemon`, `thermald`, 75–80% battery charge thresholds), `powertop`, intel VA-API/QSV (`intel-media-driver`, `vpl-gpu-rt`) + `mpv` hwdec, `ext4` (`noatime,commit=60`) | nvidia (open kernel module, stable branch, 170 W power limit reapplied after suspend), steam + proton-ge, coolercontrol (`nct6775`), spicetify, openrgb (leds off at boot), sunshine, ollama, remotion, `btrfs` (`compress=zstd:1,noatime,commit=60` + monthly scrub), Wake-on-LAN |
 
 per-host values in `hyprland.lua` are picked by reading `/etc/hostname`. the
 wayle file is selected through a custom option, `fyrr.wayle.configFile`,
@@ -101,7 +101,7 @@ nixos-config/
 │   ├── desktop/           # hyprland, sddm, audio, fonts, theming (gtk, qt, cursor), printing, wallpapers, options, hjem
 │   ├── hardware/          # intel, nvidia, nvidia-power, bluetooth, health, coolercontrol
 │   └── programs/          # cli, apps, office, craft, timon, gaming, spicetify, sunshine, ollama, remotion, godot-android (sommei)
-├── pkgs/                  # packages and scripts outside nixpkgs (sunshine-monitor, craft-app*, ladybird*, timon*, t3code-nightly, horizon-launcher, artcraft-launcher, mistral-vibe, sm64coopdx, grok-bot, power-menu, apply-hypr-colors)
+├── pkgs/                  # packages and scripts outside nixpkgs (sunshine-monitor, craft-app*, ladybird*, timon*, horizon-launcher, artcraft-launcher, mistral-vibe, sm64coopdx, grok-bot, power-menu, apply-hypr-colors)
 └── config/                # native dotfiles (hyprland.lua, wayle, gtk, kde, rofi, starship, fastfetch, bottom, zed, zen, kitty, fish, nushell, git, mpv, ...)
 ```
 

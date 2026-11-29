@@ -9,11 +9,11 @@
 
 let
   pname = "grok-bot";
-  version = "0.68.1";
-  # feed stable linux-x64 : commitSha 33103062f95061ccf9c81c5b365d37ab152c3b66
+  version = "1.3.0";
+  # feed stable linux-x64 : commitSha bfb372966cec77c6ec2750957965f2a2268da17d
   src = fetchurl {
-    url = "https://downloads.cursor.com/grokbot/stable/33103062f95061ccf9c81c5b365d37ab152c3b66/linux/x64/Grok_Bot_0.68.1.AppImage";
-    hash = "sha256-L+fFrOzM1VehM7DGGSmX7AwTIPHp/Hvv/MprXozvuls=";
+    url = "https://downloads.cursor.com/grokbot/stable/bfb372966cec77c6ec2750957965f2a2268da17d/linux/x64/Grok_Bot_1.3.0.AppImage";
+    hash = "sha256-XXL/SBLjND6wBTk626akzY5Qgjm1giLWkZzgQmeYNeY=";
   };
   appimageContents = appimageTools.extract { inherit pname version src; };
 in

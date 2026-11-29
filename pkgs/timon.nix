@@ -56,11 +56,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "timon";
-  version = "0.1.11";
+  version = "0.1.12";
 
   src = fetchurl {
     url = "https://github.com/ai-timon/timon/releases/download/v${finalAttrs.version}/timon-desktop_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-3Hh9DJo59+E2hP/K5oznG0KGb+AdC0+daZigb6VVqpM=";
+    hash = "sha256-8yc+wKQi5SiSi18JXHQIbCmROawSOPOZvv+//TVCjEU=";
   };
 
   nativeBuildInputs = [

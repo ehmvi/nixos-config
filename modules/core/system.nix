@@ -96,6 +96,12 @@
   # 256 mo de journaux suffisent ici, le defaut monte a 4 go
   services.journald.settings.Journal.SystemMaxUse = "256M";
 
+  # 256 mo de coredumps max (le defaut prend 10 % du disque, soit ~190 go sur games)
+  systemd.coredump.settings.Coredump = {
+    MaxUse = "256M";
+    ProcessSizeMax = "512M";
+  };
+
   # mounts removable drives (usb sticks); not enabled outside plasma, so i enable it explicitly
   services.udisks2.enable = true;
 

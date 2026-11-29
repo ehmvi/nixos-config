@@ -32,6 +32,10 @@
   # synthese vocale active par defaut sur tout bureau nixos. personne ne l'utilise
   # ici, et elle tire espeak et toutes les voix mbrola (700 mo de store).
   services.speechd.enable = false;
+  # sans speechd, libspeechd tente un autospawn via g_spawn_sync (fork) dans les
+  # applis electron, ce qui declenche un SIGTRAP et un coredump de 30 mo. une
+  # adresse inet non-localhost coupe l'autospawn cote client en moins d'1 ms.
+  environment.sessionVariables.SPEECHD_ADDRESS = "inet_socket:0.0.0.0:1";
 
   environment.systemPackages = with pkgs; [
     rofi

@@ -168,7 +168,6 @@ bump input:
 update:
     nix flake update
     -just bump-release pkgs/artcraft-launcher.nix
-    -just bump-release pkgs/t3code-nightly.nix
     -just bump-release pkgs/timon.nix
     -just bump-release pkgs/timon-darwin.nix
     -just bump-release pkgs/horizon-launcher.nix

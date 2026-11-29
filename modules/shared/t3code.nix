@@ -1,5 +1,5 @@
 # module: shared/t3code
-# telemetrie de t3 code coupee, sur les 3 hosts (stable, nightly, cask).
+# telemetrie de t3 code coupee, sur les 3 hosts (stable, cask).
 # mkHost importe ce module.
 { lib, options, ... }:
 
