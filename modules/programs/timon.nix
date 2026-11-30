@@ -10,6 +10,11 @@
 # hebdomadaire finirait par effacer.
 # d'ou timon-gcroot : il lit dans release-source.json le paquet copie et le
 # garde en racine gc, a l'ouverture de session et a chaque nouvelle copie.
+#
+# le nom de la copie ne depend que de la version : un paquet refait a version
+# egale (correctif de pkgs/timon.nix) n'est pas recopie. pour forcer : arreter
+# le service, effacer releases/<version>-* (chmod u+w avant) et active-release,
+# puis rouvrir timon-desktop.
 { config, pkgs, ... }:
 
 let

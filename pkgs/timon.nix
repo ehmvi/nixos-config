@@ -2,8 +2,8 @@
 # officiel, hors nixpkgs, sans flake amont. sommei prend le .dmg : timon-darwin.nix.
 # le paquet porte le client electron (timon-desktop) et la cli (timon). les deux
 # lancent l'orchestrateur avec resources/node/node. patchelf casse ce node
-# (segfault au lancement), donc on le remplace par le nodejs_22 de nixpkgs : meme
-# abi pour les modules natifs (better-sqlite3, node-pty). une copie, pas un lien :
+# (segfault au lancement), donc on le remplace par le nodejs_24 de nixpkgs : meme
+# abi pour les modules natifs (better-sqlite3, node-pty), verifiee au build. une copie, pas un lien :
 # l'app copie le paquet dans ~/.timon/desktop-runtime pour son service, saute les
 # liens absolus, et refuse un node qui sort du paquet. la racine gc de cette
 # copie est dans modules/programs/timon.nix.
@@ -44,7 +44,7 @@
   makeDesktopItem,
   makeShellWrapper,
   nspr,
-  nodejs_22,
+  nodejs_24,
   nss,
   pango,
   pipewire,
@@ -139,17 +139,26 @@ stdenv.mkDerivation (finalAttrs: {
   # le service que l'app installe garde le PATH de l'app, donc node aussi.
   preFixup = ''
     makeShellWrapper $out/libexec/timon/cli/timon $out/bin/timon \
-      --prefix PATH : ${lib.makeBinPath [ nodejs_22 ]}
+      --prefix PATH : ${lib.makeBinPath [ nodejs_24 ]}
     makeShellWrapper $out/libexec/timon/timon-desktop $out/bin/timon-desktop \
       "''${gappsWrapperArgs[@]}" \
-      --prefix PATH : ${lib.makeBinPath [ nodejs_22 ]} \
+      --prefix PATH : ${lib.makeBinPath [ nodejs_24 ]} \
       --unset ELECTRON_RUN_AS_NODE \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
   '';
 
   postFixup = ''
     autoPatchelf -- $out
-    install -m555 ${nodejs_22}/bin/node $out/libexec/timon/resources/node/node
+    install -m555 ${nodejs_24}/bin/node $out/libexec/timon/resources/node/node
+
+    # l'abi du node de nixpkgs doit suivre celle des modules natifs du .deb
+    abi=$(${nodejs_24}/bin/node -p process.versions.modules)
+    for mod in $(find $out/libexec/timon/resources -name better_sqlite3.node); do
+      if ! grep -q "node_register_module_v$abi" "$mod"; then
+        echo "$mod n'est pas compile pour l'abi $abi de nodejs_24 : changer de nodejs" >&2
+        exit 1
+      fi
+    done
   '';
 
   desktopItems = [

@@ -141,6 +141,11 @@ in
     pkgs.ventoy
     # lanceur de la suite craft (photocraft, filmcraft...). release linux officielle.
     (pkgs.callPackage ../../pkgs/artcraft-launcher.nix { })
+    # figma n'a pas de client linux officiel : figma-linux est l'enveloppe electron
+    # non officielle. le patch de pincement hyprland reste sur navi (pave tactile).
+    pkgs.figma-linux
+    # paper (paper.design), outil de design. .deb officiel, voir pkgs/paper-desktop.nix
+    (pkgs.callPackage ../../pkgs/paper-desktop.nix { })
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio
