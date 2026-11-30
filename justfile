@@ -172,6 +172,7 @@ update:
     -just bump-release pkgs/timon-darwin.nix
     -just bump-craft
     -just bump-ladybird
+    -just bump-paper
 
 # passe pkgs/ladybird.nix et pkgs/ladybird-darwin.nix a la derniere release.
 # version et sha256 mac viennent de download.ladybird.org/releases.json, le
@@ -215,6 +216,36 @@ bump-ladybird:
         -e "s|^( *hash = \").*(\";)$|\\1$darwin_hash\\2|" "$darwin_file"
     rm "$darwin_file.bak"
     echo "ladybird : $current_linux -> $version"
+
+# passe pkgs/paper-desktop.nix a la derniere release. version, build todesktop
+# et sha256 viennent de l'index apt de paper : rien a telecharger.
+bump-paper:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file="{{flake}}/pkgs/paper-desktop.nix"
+    entry=$(curl -sSfL "https://download.paper.design/apt/dists/stable/main/binary-amd64/Packages" \
+        | awk '/^Package: paper$/ { p = 1 } p && /^(Filename|SHA256): / { print $2 } p && /^$/ { exit }')
+    filename=$(sed -n 1p <<<"$entry")
+    hex=$(sed -n 2p <<<"$entry")
+    if ! [[ "$filename" =~ ^paper-desktop-([0-9]+(\.[0-9]+)+)-build-([a-z0-9]+)-amd64\.deb$ ]] || [ -z "$hex" ]; then
+        echo "paper : entree apt inattendue : $filename" >&2
+        exit 1
+    fi
+    version=${BASH_REMATCH[1]}
+    build=${BASH_REMATCH[3]}
+    current=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$file")
+    current_build=$(sed -nE 's|^ *build = "(.*)";$|\1|p' "$file")
+    if [ "$version" = "$current" ] && [ "$build" = "$current_build" ]; then
+        echo "paper : deja en $version"
+        exit 0
+    fi
+    hash=$(nix hash convert --hash-algo sha256 --to sri "$hex")
+    sed -E -i.bak \
+        -e "s|^( *version = \").*(\";)$|\\1$version\\2|" \
+        -e "s|^( *build = \").*(\";)$|\\1$build\\2|" \
+        -e "s|^( *hash = \").*(\";)$|\\1$hash\\2|" "$file"
+    rm "$file.bak"
+    echo "paper : $current -> $version"
 
 # passe les apps craft de pkgs/craft-apps.json a leur derniere release github.
 # les hashes du tarball linux et du dmg mac viennent du SHA256SUMS.txt de la
