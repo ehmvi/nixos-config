@@ -548,7 +548,7 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:ter
 -- plan (games, et navi : ce fichier est partage). silent : la fenetre
 -- part sur le workspace sans y changer le focus.
 -- 1 grok, timon et vibe. 2 t3 code.
--- 3 rien. 4 brave. 5 social et fsa. 6 jeux. 7 lanceurs de jeux.
+-- 3 rien. 4 brave. 5 social. 6 jeux. 7 lanceurs de jeux.
 -- 10 suivi.
 
 -- workspace 1. grok-bot est la classe du .desktop embarque.
@@ -591,7 +591,7 @@ hl.window_rule({
 
 -- workspace 5 : social. vesktop et equibop : StartupWMClass du
 -- paquet, et la casse minuscule que la fenetre wayland pose souvent.
--- signal : StartupWMClass = signal. fsa : classe fsa.
+-- signal : StartupWMClass = signal.
 hl.window_rule({
     name      = "assign-vesktop-workspace",
     match     = { class = "^([Vv]esktop)$" },
@@ -607,13 +607,6 @@ hl.window_rule({
 hl.window_rule({
     name      = "assign-signal-workspace",
     match     = { class = "^(signal)$" },
-    workspace = "5 silent",
-})
-
--- fsa : le traitement du micro, range avec le social.
-hl.window_rule({
-    name      = "assign-fsa-workspace",
-    match     = { class = "^(fsa)$" },
     workspace = "5 silent",
 })
 

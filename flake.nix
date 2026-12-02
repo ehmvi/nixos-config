@@ -42,10 +42,6 @@
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
     };
-    fsa = {
-      url = "github:ehmvi/fsa";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # theme discord ramiel (vesktop + equibop). depot public : la ci et root le
     # telechargent sans cle ssh
     ramiel = {
@@ -61,7 +57,6 @@
       hjem,
       nix-darwin,
       nix-homebrew,
-      fsa,
       treefmt-nix,
       sops-nix,
       ...
@@ -153,7 +148,6 @@
         modules = [
           ./hosts/sommei/default.nix
           nix-homebrew.darwinModules.nix-homebrew
-          fsa.darwinModules.default
         ];
       };
 

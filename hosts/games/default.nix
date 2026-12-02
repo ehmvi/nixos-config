@@ -157,6 +157,9 @@ in
     # voir pkgs/cursor.nix et pkgs/grok-build.nix
     (pkgs.callPackage ../../pkgs/cursor.nix { })
     (pkgs.callPackage ../../pkgs/grok-build.nix { })
+    # omp (oh my pi) : agent de code en terminal. le paquet nixpkgs est dans le cache,
+    # le flake amont compilerait en local. etat dans ~/.omp.
+    pkgs.omp
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio
