@@ -101,8 +101,8 @@ nixos-config/
 │   ├── core/              # boot, locale, nix daemon, zram, networking, users (no gui)
 │   ├── desktop/           # hyprland, sddm, audio, fonts, theming (gtk, qt, cursor), printing, wallpapers, options, hjem
 │   ├── hardware/          # intel, nvidia, nvidia-power, bluetooth, health, coolercontrol
-│   └── programs/          # cli, apps, office, craft, timon, gaming, spicetify, sunshine, ollama, remotion, godot-android (sommei)
-├── pkgs/                  # packages and scripts outside nixpkgs (sunshine-monitor, craft-app*, ladybird*, timon*, artcraft-launcher, mistral-vibe, sm64coopdx, grok-bot, grok-build, cursor, paper-desktop, power-menu, apply-hypr-colors)
+│   └── programs/          # cli, apps, office, craft, gaming, spicetify, sunshine, ollama, remotion, godot-android (sommei)
+├── pkgs/                  # packages and scripts outside nixpkgs (sunshine-monitor, craft-app*, ladybird*, artcraft-launcher, mistral-vibe, sm64coopdx, grok-bot, grok-build, cursor, paper-desktop, power-menu, apply-hypr-colors)
 └── config/                # native dotfiles (hyprland.lua, wayle, gtk, kde, rofi, starship, fastfetch, bottom, zed, zen, kitty, fish, nushell, git, mpv, ...)
 ```
 
