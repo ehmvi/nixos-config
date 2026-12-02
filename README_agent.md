@@ -126,7 +126,6 @@ by `sommei`.
 | `spicetify-nix` | patched spotify on `games` |
 | `treefmt-nix` | formatter + `nix flake check` gate |
 | `sops-nix` | age-encrypted secrets on every host; `sops` and `age` in the dev shell |
-| `fsa` | mic processing on every host (package on nixos, darwin module on `sommei`) |
 | `msga` | native slack client on `games` |
 | `ardia` | chromium-based browser (`x86_64-linux` upstream binary on `navi` and `games`) |
 | `hermes-agent` | hermes desktop on `navi` and `games` (`sommei` takes the cask) |

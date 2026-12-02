@@ -16,11 +16,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "timon";
-  version = "0.1.12";
+  version = "0.1.13";
 
   src = fetchurl {
     url = "https://github.com/ai-timon/timon/releases/download/v${finalAttrs.version}/Timon-${finalAttrs.version}-arm64.dmg";
-    hash = "sha256-KpVQo7jZwD+lxPUkmdF3b9nm+NDp2CS1wV0tQs0lhck=";
+    hash = "sha256-3vy/vDgB0PMmTzWFZG9Gp9YI5idpHmahVCgkf3JBVb4=";
   };
 
   nativeBuildInputs = [ _7zz ];

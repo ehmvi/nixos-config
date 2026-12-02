@@ -110,10 +110,6 @@ works, as long as `scutil --get LocalHostName` says `sommei`.
 
 - **msga** isn't notarized. on first launch: System Settings > Privacy &
   Security > "Open Anyway" (see the cask comment).
-- **fsa** copies `BlackHole2ch.driver` into `/Library/Audio/Plug-Ins/HAL` and
-  restarts coreaudiod. it's a hal plug-in, not a system extension, so there is
-  nothing to approve. the app asks for the microphone the first time it runs
-  _(unverified)_.
 - **mullvad vpn** asks to add a vpn configuration on first connect
   _(unverified)_.
 - **full disk access** for the terminal only if `darwin-rebuild` asks for it.
@@ -130,7 +126,7 @@ if the new mac sits beside sommei instead of replacing it:
    `username` from `specialArgs`, so the user doesn't need editing.
 2. in `flake.nix`, copy the `darwinConfigurations.sommei = mkHost { ... }`
    block to `darwinConfigurations.<name>`, pointing at
-   `./hosts/<name>/default.nix` and keeping `nix-homebrew` and `fsa`.
+   `./hosts/<name>/default.nix` and keeping `nix-homebrew`.
    `username` is the short name from the setup assistant. uid 501 still
    holds, because it's the first account there too.
 3. add the host to the `eval` recipe in the `justfile`, so `just check`
@@ -177,4 +173,4 @@ ls ~/Library/Application\ Support/zen/profiles.ini \
 brew list --cask                               # the casks from hosts/sommei/default.nix
 ```
 
-then a signed commit in any repo, and `BlackHole 2ch` in the sound input list.
+then a signed commit in any repo.

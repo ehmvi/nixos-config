@@ -64,11 +64,6 @@ doctor:
         else
             warn "LocalHostName = $host (attendu : sommei)"
         fi
-        if [ -d /Library/Audio/Plug-Ins/HAL/BlackHole2ch.driver ]; then
-            ok "BlackHole2ch.driver present"
-        else
-            warn "BlackHole2ch.driver absent de /Library/Audio/Plug-Ins/HAL"
-        fi
         if [ -f "$HOME/Library/Application Support/zen/profiles.ini" ]; then
             ok "zen profiles.ini present"
         else
