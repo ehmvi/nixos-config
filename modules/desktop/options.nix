@@ -25,6 +25,11 @@ in
   };
 
   options.fyrr.hyprlock = {
+    panel = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "panneau sombre derriere l'heure et le mot de passe de hyprlock, pour un fond charge";
+    };
     battery = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;

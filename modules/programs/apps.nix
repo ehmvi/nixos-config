@@ -42,14 +42,39 @@
     # t3 code : interface pour les agents. claude code a la place de codex.
     # gh et git restent. navi et games seulement (ce module n'est pas
     # importe par sommei, qui prend le cask).
-    (t3code.override {
-      enableClaude = true;
-      enableCodex = false;
-      # les images derriere un lien symbolique qui sort du workspace (docs/ d'un worktree) s'ouvrent
-      t3code-unwrapped = t3code.unwrapped.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [ ../../pkgs/t3code-symlinked-workspace-images.patch ];
-      });
-    })
+    # la voix charge koffi et ggml par dlopen. le runpath d'electron ne
+    # resout pas leurs dependances, d'ou "Voice input failed" sans
+    # libstdc++ ni libvulkan.
+    (
+      let
+        t3 = t3code.override {
+          enableClaude = true;
+          enableCodex = false;
+          # les images derriere un lien symbolique qui sort du workspace (docs/ d'un worktree) s'ouvrent
+          t3code-unwrapped = t3code.unwrapped.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [ ../../pkgs/t3code-symlinked-workspace-images.patch ];
+          });
+        };
+      in
+      symlinkJoin {
+        name = "t3code-speech-libs";
+        paths = [ t3 ];
+        nativeBuildInputs = [ makeBinaryWrapper ];
+        postBuild = ''
+          for program in "$out/bin"/*; do
+            wrapProgram "$program" \
+              --prefix LD_LIBRARY_PATH : ${
+                lib.escapeShellArg (
+                  lib.makeLibraryPath [
+                    stdenv.cc.cc.lib
+                    vulkan-loader
+                  ]
+                )
+              }
+          done
+        '';
+      }
+    )
     # mistral vibe : agent de code, fournit vibe et vibe-acp (que t3 code lance
     # via le registre acp). connexion par navigateur = forfait mistral, pas de cle api.
     (callPackage ../../pkgs/mistral-vibe.nix { })
@@ -65,11 +90,29 @@
       startupWMClass = "vibe";
       categories = [ "Development" ];
     })
+    # deepseek harness : agent de code (dsh). `dsh web` ouvre l'interface, etat dans
+    # ~/.dsh. le paquet nixpkgs est linux seulement : sommei prend le cask.
+    deepseek-harness
+    # le paquet n'a pas de .desktop : ce lanceur demarre le serveur dans wezterm et
+    # ouvre le navigateur. fermer ce terminal arrete le serveur. port fixe (3080) :
+    # un second lancement echoue et affiche l'erreur, la page deja ouverte reste valable.
+    (makeDesktopItem {
+      name = "deepseek-harness";
+      desktopName = "DeepSeek Harness";
+      comment = "DeepSeek coding agent";
+      exec = "wezterm start --always-new-process --class deepseek-harness -- dsh web";
+      icon = "${deepseek-harness}/libexec/dsh/apps/desktop/resources/icon.png";
+      startupWMClass = "deepseek-harness";
+      categories = [ "Development" ];
+    })
     kdePackages.kate
     kdePackages.qttools
     kdePackages.kdenlive
     # grok-bot : hors nixpkgs, appimage epingle dans pkgs/grok-bot.nix
     (callPackage ../../pkgs/grok-bot.nix { })
+    # hermes desktop (nous research) : electron, avec le runtime hermes du meme
+    # flake. l'etat reste dans ~/.hermes. sommei prend le cask.
+    inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
   ];
 
   # bitwarden reecrit ~/.config/autostart tant que son option "start at login" est

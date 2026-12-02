@@ -46,10 +46,44 @@ let
     ''
   );
 
-  # themes discord : depot ehmvi/ramiel (entree flake), un fichier par variante
-  ramielThemes = builtins.mapAttrs pkgs.writeText (import "${inputs.ramiel}/themes.nix");
+  # themes discord : depot ehmvi/ramiel (entree flake), un fichier par variante.
+  # st-catherine reprend sa structure (src/ramiel.css), avec ses propres palettes.
+  stCatherine = theme.variant == "st-catherine";
+  mkStCatherine = name: description: palettes: ''
+    /**
+     * @name ${name}
+     * @description ${description}
+     * @author fyrr
+     * @version 0.1.0
+    */
+
+    ${builtins.readFile "${inputs.ramiel}/src/ramiel.css"}
+    ${lib.concatMapStringsSep "\n" theme.render palettes}
+  '';
+  discordThemes = builtins.mapAttrs pkgs.writeText (
+    import "${inputs.ramiel}/themes.nix"
+    // lib.optionalAttrs stCatherine {
+      "st-catherine.theme.css" =
+        mkStCatherine "St Catherine" "or et lie-de-vin, la sainte catherine de marinari."
+          [
+            ../../config/discord/st-catherine.css
+          ];
+      "st-catherine-rose.theme.css" =
+        mkStCatherine "St Catherine (rose)"
+          "St Catherine en rose, pour distinguer un 2e client d un coup d oeil."
+          [
+            ../../config/discord/st-catherine.css
+            ../../config/discord/st-catherine-rose.css
+          ];
+    }
+  );
+  # variant sans theme discord a lui (blood, copland) : ramiel
   vesktopTheme =
-    if theme.variant == "ramiel-orange" then "ramiel-orange.theme.css" else "ramiel.theme.css";
+    let
+      own = "${theme.variant}.theme.css";
+    in
+    if discordThemes ? ${own} then own else "ramiel.theme.css";
+  equibopTheme = if stCatherine then "st-catherine-rose.theme.css" else "ramiel-orange.theme.css";
 
   # hyprlock.conf généré depuis theme.nix — plus de couleurs en dur
   hyprlockConf = pkgs.writeText "hyprlock.conf" ''
@@ -57,8 +91,9 @@ let
         monitor =
         path = ${lockWallpaper}
         blur_passes = 0
+        zindex = -2
     }
-
+    ${hyprlockPanel}
     input-field {
         monitor =
         size = 300, 60
@@ -83,7 +118,7 @@ let
         monitor =
         # variable interne : pas de shell lance a chaque seconde
         text = $TIME
-        color = rgba(${hex theme.accentHex}, 1.0)
+        color = rgb(${hex theme.accentHex})
         font_size = 24
         font_family = JetBrainsMono Nerd Font
         position = 0, 110
@@ -103,6 +138,24 @@ let
         valign = center
     }
     ${hyprlockBattery}
+  '';
+
+  # panneau derriere l'heure, la date et le champ (option fyrr.hyprlock.panel).
+  # zindex entre le fond et les labels.
+  hyprlockPanel = lib.optionalString config.fyrr.hyprlock.panel ''
+
+    shape {
+        monitor =
+        size = 360, 216
+        position = 0, 48
+        halign = center
+        valign = center
+        color = rgba(${hex theme.palette.base}e6)
+        rounding = 0
+        border_size = 2
+        border_color = rgb(${hex theme.palette.surface0})
+        zindex = -1
+    }
   '';
 
   # label de hyprlock propre au host (option fyrr.hyprlock, posee par navi).
@@ -213,19 +266,19 @@ in
       ".config/matugen/templates/vesktop-colors.css".source =
         "${inputs.ramiel}/matugen/ramiel-colors.css";
 
-      # theme vesktop : ramiel + matugen sur games (ramiel-colors.theme.css reste hors de hjem),
-      # ramiel-orange fige sur navi
+      # theme vesktop : st-catherine sur games, ramiel-orange sur navi, tous deux figes.
+      # avec ramiel, matugen ecrit en plus ramiel-colors.theme.css, hors de hjem
       ".config/vesktop/themes/${vesktopTheme}" = {
-        source = ramielThemes.${vesktopTheme};
+        source = discordThemes.${vesktopTheme};
       }
       // lib.optionalAttrs (theme.variant == "ramiel-orange") {
         clobber = true;
       };
 
-      # theme equibop : ramiel en orange fige pour distinguer les deux clients
+      # theme equibop : rose sur games, orange sur navi, pour distinguer les deux clients
       # (pas de matugen ici, voulu). clobber : remplace une copie posee a la main
-      ".config/equibop/themes/ramiel-orange.theme.css" = {
-        source = ramielThemes."ramiel-orange.theme.css";
+      ".config/equibop/themes/${equibopTheme}" = {
+        source = discordThemes.${equibopTheme};
         clobber = true;
       };
 
@@ -268,6 +321,15 @@ in
         type = "copy";
         permissions = "644";
         source = "${inputs.ramiel}/t3code/ramiel-orange.json";
+        clobber = true;
+      };
+    }
+    // lib.optionalAttrs stCatherine {
+      # copie, meme raison
+      ".t3/userdata/themes/st-catherine.json" = {
+        type = "copy";
+        permissions = "644";
+        source = ../../config/t3code/st-catherine.json;
         clobber = true;
       };
     };

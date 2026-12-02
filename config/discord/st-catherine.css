@@ -1,0 +1,36 @@
+/* -----------------------------------------------
+   palette St Catherine : variables --m-* lues par
+   src/ramiel.css (depot ramiel). les @cle@ sont remplis
+   par theme.render ; les couleurs en dur sont les fonds
+   teintes que theme.nix n a pas.
+----------------------------------------------- */
+:root {
+    --m-surface: @base@;
+    --m-surface-lowest: @mantle@;
+    --m-surface-low: #1d1519;
+    --m-surface-container: @surface0@;
+    --m-surface-high: @surface1@;
+    --m-surface-highest: @surface2@;
+
+    --m-on-surface: @text@;
+    --m-on-surface-variant: @subtext1@;
+    --m-outline: @subtext0@;
+    --m-outline-variant: @overlay0@;
+
+    --m-primary: @accent@;
+    --m-on-primary: #2f2300;
+    --m-primary-container: #55420e;
+    --m-on-primary-container: @teal@;
+    --m-primary-fixed: @teal@;
+
+    --m-secondary: @lavender@;
+    --m-secondary-container: #4c363c;
+    --m-tertiary: @blue@;
+    --m-tertiary-container: #2f3d58;
+    --m-error: @maroon@;
+
+    /* cramoisi : a garder rare (mentions, pastilles non lues, dnd, mute/deafen) */
+    --m-core: @red@;
+    /* ambre pour idle */
+    --m-ambre: @yellow@;
+}

@@ -3,6 +3,7 @@
 # `variant` est le SEUL knob qui retourne toute la machine :
 #   "ramiel"        -> vert-noir + sarcelle, la palette du fond ramiel (defaut)
 #   "ramiel-orange" -> brun-noir + orange doux, palette fixe de ehmvi/ramiel (navi)
+#   "st-catherine"  -> noir lie-de-vin + or drape, la sainte catherine de marinari (games)
 #   "blood"         -> near-black + plum-rose sourd
 #   "copland"       -> ambre chaud, tube CRT copland-os (serial experiments lain)
 #   "herbanium"     -> clair : velin vieilli + encre sepia de gravure (planches botaniques)
@@ -16,17 +17,21 @@
 #     config/ portent des marqueurs @cle@ que `render` remplace (voir en bas).
 #   - matugen (a l'execution, lance par wayle sur le fond d ecran) : bordures hyprland,
 #     rofi, vesktop et la barre wayle. seulement si `dynamic` est vrai : ramiel est
-#     justement la sortie de matugen sur le fond epingle, les deux couches donnent donc
+#     justement la sortie de matugen sur Ramiel-wall.png, les deux couches donnent donc
 #     les memes couleurs tant que le fond ne change pas.
 #
 # appele par host dans flake.nix et threade partout comme specialArg `theme`.
 {
-  variant ? "ramiel", # "ramiel" | "ramiel-orange" | "blood" | "copland" | "herbanium"
+  variant ? "ramiel", # "ramiel" | "ramiel-orange" | "st-catherine" | "blood" | "copland" | "herbanium"
 }:
 let
   # variants qui suivent le fond d ecran a l'execution (matugen). les autres restent
   # figes : wayle garde sa palette statique, hyprland et rofi ignorent les fichiers matugen.
   dynamic = variant == "ramiel";
+
+  # nom affiche dans les selecteurs de theme (zed, kde). les variants sans nom propre
+  # gardent "theme.nix" : le choix fait dans zed survit alors a un changement de variant.
+  title = if variant == "st-catherine" then "St Catherine" else "theme.nix";
 
   # seul herbanium est clair : zed et macos suivent cette valeur.
   appearance = if variant == "herbanium" then "light" else "dark";
@@ -98,6 +103,41 @@ let
       base = "#19120c"; # surface, fond
       mantle = "#140d08"; # surface_container_lowest
       crust = "#0c0805";
+    };
+
+    # st-catherine : sainte catherine d'onorio marinari (hosts/games/wallpaper.jpg).
+    # couleurs prises dans le tableau, pas dans matugen : sa sortie (#f8bb71 sur brun-noir)
+    # se confondrait avec ramiel-orange. fige (dynamic = false).
+    # fonds = les ombres lie-de-vin, accent = l'or du drape, red = le cramoisi de la robe
+    # et des arabesques du fauteuil (erreurs uniquement), bleu = le ciel de la fenetre,
+    # texte = les pages du livre.
+    st-catherine = {
+      rosewater = "#f1dccb"; # carnation, pale
+      flamingo = "#edc0ae"; # joue
+      pink = "#e39a86"; # etoffe rose sous la couronne
+      mauve = "#d9b64a"; # ACCENT : or du drape
+      red = "#e0503f"; # cramoisi eclairci : rare, erreurs / danger uniquement
+      maroon = "#e8988a"; # rouge doux
+      peach = "#d0743c"; # frange du fauteuil
+      yellow = "#e29a4a"; # ambre orange, avertissements / idle (distinct de l'or)
+      green = "#a8b06a"; # olive du drape a l'ombre, succes
+      teal = "#eed48a"; # or pale, lumiere sur le drape (liens)
+      sky = "#bccbe0"; # ciel pale
+      sapphire = "#7d8fae"; # montagne
+      blue = "#9bb0d2"; # ciel, structure / dossiers / liens externes
+      lavender = "#cdaeb2"; # manche, gris-rose
+      text = "#f0e6d2"; # page du livre, texte vif (survol, titres)
+      subtext1 = "#d3c6b5"; # page a l'ombre, texte courant
+      subtext0 = "#a08f8e"; # icones et texte sourd
+      overlay2 = "#8a787a";
+      overlay1 = "#746468"; # commentaires, heures
+      overlay0 = "#4d3d42"; # bordure de panneau actif
+      surface2 = "#392c31";
+      surface1 = "#2d2227"; # selection
+      surface0 = "#22191d"; # bordure au repos
+      base = "#171014"; # ombre lie-de-vin, fond
+      mantle = "#110b0f";
+      crust = "#0a0608";
     };
 
     # copland amber : le tube tachibana labs / copland os. ambre chaud sur noir chaud,
@@ -243,6 +283,26 @@ let
       "#f0e2ba"
       "#efe0d6"
     ];
+    # st-catherine : magenta = rose ancien, cyan = gris-vert de la manche (pas de vrai
+    # cyan dans le tableau). le jaune est l'or de l'accent.
+    st-catherine = [
+      "#2d2227"
+      "#e0503f"
+      "#a8b06a"
+      "#d9b64a"
+      "#9bb0d2"
+      "#cf94a6"
+      "#a3bcb0"
+      "#d3c6b5"
+      "#746468"
+      "#ee7a66"
+      "#c1c88a"
+      "#eed48a"
+      "#bccbe0"
+      "#e3b3c0"
+      "#c1d4ca"
+      "#f0e6d2"
+    ];
     copland = [
       "#28200f"
       "#d9442f"
@@ -347,6 +407,7 @@ in
 {
   inherit
     variant
+    title
     dynamic
     appearance
     accent
@@ -361,6 +422,7 @@ in
   #   @cle.hex@ -> "rrggbb"    (sans diese, ex. hyprland ou spicetify)
   #   @cle.rgb@ -> "r,g,b"     (kde)
   #   @variant@ -> nom du variant
+  #   @title@   -> nom affiche ("St Catherine", sinon "theme.nix")
   #   @appearance@ -> "light" ou "dark"
   # le fichier reste lisible tel quel dans config/, nix ne fait que remplir les trous.
   render =
@@ -372,6 +434,7 @@ in
         ++ map (n: "@${n}.rgb@") names
         ++ [
           "@variant@"
+          "@title@"
           "@appearance@"
         ]
       )
@@ -381,6 +444,7 @@ in
         ++ map (n: rgb named.${n}) names
         ++ [
           variant
+          title
           appearance
         ]
       )

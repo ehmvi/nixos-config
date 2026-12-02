@@ -40,13 +40,14 @@ the two nixos hosts differ in a few places:
 | keyboard | qwerty-fr (accents on AltGr), caps lock is super | qwerty-fr (accents on AltGr), caps lock is super |
 | `mainMod` | `SUPER`, also via caps lock (`caps:super`) | `SUPER` via caps lock (`caps:super`, 60% keyboard) |
 | wayle config | `config/wayle/config-navi.toml` | `config/wayle/config-games.toml` |
-| theme variant | `ramiel-orange` (fixed) | `ramiel` (dynamic via matugen) |
+| theme variant | `ramiel-orange` (fixed) | `st-catherine` (fixed) |
 | extras | power management (`upower`, `power-profiles-daemon`, `thermald`, 75–80% battery charge thresholds), `powertop`, intel VA-API/QSV (`intel-media-driver`, `vpl-gpu-rt`) + `mpv` hwdec, `ext4` (`noatime,commit=60`) | nvidia (open kernel module, stable branch, 170 W power limit reapplied after suspend), steam + proton-ge, coolercontrol (`nct6775`), spicetify, openrgb (leds off at boot), sunshine, ollama, remotion, `btrfs` (`compress=zstd:1,noatime,commit=60` + monthly scrub), Wake-on-LAN |
 
 per-host values in `hyprland.lua` are picked by reading `/etc/hostname`. the
 wayle file is selected through a custom option, `fyrr.wayle.configFile`,
 declared in `modules/desktop/options.nix` (alongside `fyrr.hyprlock.battery`
-for showing the laptop battery level on the lock screen and
+for showing the laptop battery level on the lock screen, `fyrr.hyprlock.panel`
+for a dark panel behind its clock and password field, and
 `fyrr.wallpapers.{desktop,lock}` for per-host desktop and lockscreen/sddm
 wallpapers).
 
@@ -101,7 +102,7 @@ nixos-config/
 │   ├── desktop/           # hyprland, sddm, audio, fonts, theming (gtk, qt, cursor), printing, wallpapers, options, hjem
 │   ├── hardware/          # intel, nvidia, nvidia-power, bluetooth, health, coolercontrol
 │   └── programs/          # cli, apps, office, craft, timon, gaming, spicetify, sunshine, ollama, remotion, godot-android (sommei)
-├── pkgs/                  # packages and scripts outside nixpkgs (sunshine-monitor, craft-app*, ladybird*, timon*, artcraft-launcher, mistral-vibe, sm64coopdx, grok-bot, power-menu, apply-hypr-colors)
+├── pkgs/                  # packages and scripts outside nixpkgs (sunshine-monitor, craft-app*, ladybird*, timon*, artcraft-launcher, mistral-vibe, sm64coopdx, grok-bot, grok-build, cursor, paper-desktop, power-menu, apply-hypr-colors)
 └── config/                # native dotfiles (hyprland.lua, wayle, gtk, kde, rofi, starship, fastfetch, bottom, zed, zen, kitty, fish, nushell, git, mpv, ...)
 ```
 
@@ -128,28 +129,35 @@ by `sommei`.
 | `fsa` | mic processing on every host (package on nixos, darwin module on `sommei`) |
 | `msga` | native slack client on `games` |
 | `ardia` | chromium-based browser (`x86_64-linux` upstream binary on `navi` and `games`) |
+| `hermes-agent` | hermes desktop on `navi` and `games` (`sommei` takes the cask) |
 | `ramiel` | ramiel discord theme for vesktop and equibop (`flake = false`) |
 
 inputs that ship a `nixpkgs` or `nix-darwin` input follow ours, so the lock
-keeps a single copy of each. `sops-nix` follows `nixpkgs`.
+keeps a single copy of each. `sops-nix` follows `nixpkgs`. `hermes-agent` is the
+exception: upstream only tests its package against its own `nixpkgs`.
 
 ## theming
 
-the whole desktop follows **ramiel**: dark green-black surfaces, a teal accent,
+the whole desktop keeps the **ramiel** structure: dark surfaces, one accent,
 muted text that brightens on hover, square corners, 2px borders and
 JetBrainsMono Nerd Font in a light weight, in a tui style. the reference
-implementations are the vesktop theme (`config/vesktop/ramiel.theme.css`) and
-the obsidian vault theme.
+implementations are the vesktop theme (`src/ramiel.css` in the `ramiel` input)
+and the obsidian vault theme.
 
-there are only two warm colours, and both stay rare. the red-orange of the
-angel's core (`#e8502a`) marks errors, destructive actions, mentions and do not
-disturb. amber (`#d9c27a`) marks warnings and idle states.
+on `games`, the colours are **St Catherine** (variant `st-catherine`), taken from
+the wallpaper (`hosts/games/wallpaper.jpg`, saint catherine by onorio marinari):
+wine-black shadows, the gold of the drapery as accent (`#d9b64a`), the sky blue
+of the window, the paper of the book for text.
+
+two colours stay rare in every variant. red (`#e0503f`, the crimson of the
+dress) marks errors, destructive actions, mentions and do not disturb. amber
+(`#e29a4a`) marks warnings and idle states.
 
 ### palette: `theme.nix`
 
-`theme.nix` sits at the repo root and holds five palettes: `ramiel` (default,
-used on `games`), `ramiel-orange` (used on `navi`, derived from `ehmvi/ramiel`
-`palettes/orange.css` / matugen seed `#f08c28`), `herbanium` (light aged-vellum
+`theme.nix` sits at the repo root and holds six palettes: `st-catherine`
+(used on `games`), `ramiel` (the default), `ramiel-orange` (used on `navi`,
+derived from `ehmvi/ramiel` `palettes/orange.css` / matugen seed `#f08c28`), `herbanium` (light aged-vellum
 and sepia-ink palette, used on `sommei`), `blood` and `copland` (a serial
 experiments lain reference). `flake.nix` calls `theme.nix` per host through
 `mkHost`'s `themeVariant` argument.
@@ -185,7 +193,8 @@ the orange accent. here is how the matugen roles map to the palette keys:
    `modules/programs/spicetify.nix`.
 2. **native files with markers**: `theme.render <file>` reads a file from
    `config/` and fills `@key@` (`#rrggbb`), `@key.hex@` (`rrggbb`),
-   `@key.rgb@` (`r,g,b`), `@variant@` and `@appearance@` (`light` or `dark`).
+   `@key.rgb@` (`r,g,b`), `@variant@`, `@title@` (display name: `St
+   Catherine`, otherwise `theme.nix`) and `@appearance@` (`light` or `dark`).
    valid keys are the 26 palette keys, `accent` and `ansi0`..`ansi15`. used for
    starship, fastfetch, rofi, btm, kitty, the zed theme, `gtk.css` and
    `kdeglobals`. the source files stay readable as is.
@@ -199,11 +208,11 @@ the orange accent. here is how the matugen roles map to the palette keys:
 
 matugen only runs when the variant is dynamic (`theme.dynamic`, true for
 `ramiel`). wayle then uses `theme-provider = "matugen"`, `hyprland.lua` prefers
-`matugen-colors.lua` and rofi imports `matugen-colors.rasi`. since `ramiel` is
-matugen's own output for the pinned wallpaper, both layers agree; they only
-diverge if the wallpaper changes. with `ramiel-orange`, `blood`, `copland` or
-`herbanium`, wayle keeps its static palette and the matugen files, even stale
-ones, are ignored.
+`matugen-colors.lua` and rofi imports `matugen-colors.rasi`. `ramiel` is
+matugen's own output for `Ramiel-wall.png`, so both layers agree on that
+wallpaper only. with every other variant, `st-catherine` included, wayle keeps
+its static palette and the matugen files, even stale ones, are ignored (except
+`ramiel-colors.theme.css`, to be disabled in vesktop). no host uses matugen now.
 
 | app | where its colours come from |
 |---|---|
@@ -214,15 +223,15 @@ ones, are ignored.
 | kitty (`sommei`) | `config/kitty/theme.conf` (rendered, reloaded with `SIGUSR1` on switch) |
 | starship, fastfetch | `config/starship/starship.toml`, `config/fastfetch/config.jsonc` (rendered, on `sommei` too) |
 | btm (`games`) | `[styles]` in `config/bottom/bottom.toml` (rendered) |
-| zed | `config/zed/theme.json` → `~/.config/zed/themes/theme-nix.json`, theme name `theme.nix` (on `sommei` too) |
+| zed | `config/zed/theme.json` → `~/.config/zed/themes/theme-nix.json`, theme name `@title@`: `St Catherine` on `games`, `theme.nix` elsewhere |
 | gtk 3 / 4 | `adw-gtk3-dark` + libadwaita, recoloured by `config/gtk/gtk.css` and `gtk4.css`; dconf sets `prefer-dark`, the theme, icons, cursor and fonts (`modules/desktop/theming.nix`) |
 | electron, brave, libadwaita dark mode | `color-scheme = prefer-dark` through `xdg-desktop-portal-gtk` |
 | qt / kde (dolphin, kate, ark, kdenlive…) | `qt.platformTheme = "kde"` with the breeze style; colours, fonts, icons and terminal come from `config/kde/kdeglobals`, installed as `/etc/xdg/kdeglobals` |
 | spotify (`games`) | `config/spicetify/ramiel/user.css` (structure only) + `customColorScheme` from `theme.nix` |
-| vesktop | `ramiel.theme.css` + matugen's `ramiel-colors.theme.css` on `games`; fixed `ramiel-orange.theme.css` on `navi` |
-| equibop | fixed `ramiel-orange.theme.css` |
-| t3 code (`navi`) | `ramiel-orange.json` copied (`type = "copy"`, t3 code opens themes with `O_NOFOLLOW`) from `inputs.ramiel` into `~/.t3/userdata/themes/` |
-| obsidian | its own ramiel theme in the vault, outside this repo |
+| vesktop | `st-catherine.theme.css` on `games` (ramiel structure + `config/discord/st-catherine.css`); `ramiel-orange.theme.css` on `navi` |
+| equibop | `st-catherine-rose.theme.css` on `games` (rose accent, to tell the two clients apart); `ramiel-orange.theme.css` on `navi` |
+| t3 code | `config/t3code/st-catherine.json` on `games` (hex values from `t3code/build.py` in the `ramiel` repo), `ramiel-orange.json` on `navi`, copied (`type = "copy"`, t3 code opens themes with `O_NOFOLLOW`) into `~/.t3/userdata/themes/` |
+| obsidian | its own `St Catherine` theme in the vault, outside this repo |
 
 `kdeglobals` goes in `/etc/xdg` and gtk settings in the system dconf database
 on purpose: kde apps rewrite `~/.config/kdeglobals` (file dialog state, for
@@ -246,7 +255,9 @@ Noto CJK covers japanese.
 these apps store their theme in files they rewrite themselves, so hjem cannot
 manage them. set them by hand after a fresh install:
 
-- zed: `theme selector: toggle` → `theme.nix`
+- zed: `theme selector: toggle` → `St Catherine` on `games`, `theme.nix` elsewhere
+- vesktop, equibop: enable the theme in settings → themes
+- t3 code: `t3 theme set st-catherine` on `games`
 - brave: appearance → theme `GTK` or `Classic`, mode `Device`
 - signal, bitwarden, obsidian: theme `System` (follows `prefer-dark`)
 - onlyoffice: interface theme `Dark`
@@ -394,9 +405,9 @@ what keeps each host light, and why: [docs/resources.md](docs/resources.md).
   workflow: `docs/secrets.md`.
 - **`just check` evaluates the hosts but does not build them**: a wrong option
   or a typo fails, a package that fails to compile still passes.
-- **a few theme pieces stay outside `theme.nix`.** the obsidian ramiel theme
-  lives in the vault. vesktop's
-  fallback colours are hand-written, though matugen overrides them anyway.
+- **a few theme pieces stay outside `theme.nix`.** the obsidian theme lives in
+  the vault, and `config/t3code/st-catherine.json` holds precomputed colours:
+  both must be regenerated by hand if the palette changes.
   breeze (qt) keeps its small rounded corners.
 - **git history carries several author names.** the current identity is
   declared in `config/git/config`, linked by hjem.

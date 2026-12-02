@@ -1,5 +1,5 @@
 # module: programs/cli
-# terminal tools — tmux, just, gh, direnv, zoxide, carapace
+# terminal tools — tmux, just, gh, fj, direnv, zoxide, carapace
 { lib, pkgs, ... }:
 
 let
@@ -18,6 +18,8 @@ in
     tmux
     just
     gh
+    # fj : cli forgejo, t3 code en a besoin pour creer les pull requests sur forge.fyrr.me
+    forgejo-cli
     zoxide
     carapace
   ];

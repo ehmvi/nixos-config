@@ -4,7 +4,7 @@
 # qui y ecrivent leurs reglages : il passe devant celui-ci, cle par cle.
 
 [General]
-ColorScheme=theme.nix
+ColorScheme=@title@
 # pas de konsole : dolphin ouvre wezterm (f4, "ouvrir un terminal ici")
 TerminalApplication=wezterm
 TerminalService=org.wezfurlong.wezterm.desktop
