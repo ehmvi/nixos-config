@@ -90,6 +90,12 @@ in
       # ardia : navigateur chromium (sidebar facon arc), cask officiel, se met a jour seul
       "ardia"
       "brave-browser"
+      # grok build (x.ai/build) : l'app bureau est cursor. la cli grok vient de
+      # pkgs/grok-build.nix plus bas : le cask grok-build suit l'ancien feed
+      "cursor"
+      # deepseek harness : app bureau officielle, se met a jour seule. le paquet nixpkgs
+      # (dsh), celui de navi et games, est linux seulement
+      "deepseek-harness"
       "bitwarden"
       "ente-auth"
       "vesktop" # 2e client Discord, session/config séparées d'Equibop (voulu)
@@ -98,6 +104,9 @@ in
       "font-jetbrains-mono-nerd-font"
       "gstreamer-runtime"
       "grok-bot"
+      # hermes desktop (nous research) : le .dmg est un installeur, qui pose et met
+      # a jour le runtime hermes dans ~/.hermes, hors nix
+      "hermes-desktop"
       # terminal principal (kitty.conf gere par hjem plus bas)
       "kitty"
       "marta"
@@ -149,6 +158,8 @@ in
     starship
     # mistral vibe : agent de code (vibe, vibe-acp), comme sur navi et games
     (callPackage ../../pkgs/mistral-vibe.nix { })
+    # grok build : agent de code (grok, agent), comme sur games
+    (callPackage ../../pkgs/grok-build.nix { })
     # ladybird : pas de cask, le .dmg officiel (lie dans /Applications/Nix Apps)
     (callPackage ../../pkgs/ladybird-darwin.nix { })
     # timon : pas de cask, le .dmg officiel (lie dans /Applications/Nix Apps)

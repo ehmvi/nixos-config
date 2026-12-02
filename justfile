@@ -173,6 +173,75 @@ update:
     -just bump-craft
     -just bump-ladybird
     -just bump-paper
+    -just bump-cursor
+    -just bump-grok-build
+
+# passe pkgs/cursor.nix (app bureau de grok build) a la derniere release stable.
+# version et commit viennent de l'api de mise a jour cursor, qui ne donne pas
+# de sha256 : l'appimage (~330 mo) est telechargee pour le calculer.
+bump-cursor:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file="{{flake}}/pkgs/cursor.nix"
+    jq="$(nix build --no-link --print-out-paths --inputs-from {{flake}} nixpkgs#jq.bin)/bin/jq"
+    meta=$(curl -sSfL "https://api2.cursor.sh/updates/api/download/stable/linux-x64/cursor")
+    version=$("$jq" -r '.version // empty' <<<"$meta")
+    commit=$("$jq" -r '.commitSha // empty' <<<"$meta")
+    url=$("$jq" -r '.downloadUrl // empty' <<<"$meta")
+    if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]] || ! [[ "$commit" =~ ^[0-9a-f]{40}$ ]]; then
+        echo "cursor : reponse inattendue : $meta" >&2
+        exit 1
+    fi
+    # l'url de pkgs/cursor.nix est rebatie depuis commit et version : elle doit
+    # rester celle que donne l'api
+    if [ "$url" != "https://downloads.cursor.com/production/$commit/linux/x64/Cursor-$version-x86_64.AppImage" ]; then
+        echo "cursor : url inattendue : $url" >&2
+        exit 1
+    fi
+    current=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$file")
+    if [ "$version" = "$current" ]; then
+        echo "cursor : deja en $version"
+        exit 0
+    fi
+    hash=$(nix hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url --type sha256 "$url")")
+    sed -E -i.bak \
+        -e "s|^( *version = \").*(\";)$|\\1$version\\2|" \
+        -e "s|^( *commit = \").*(\";)$|\\1$commit\\2|" \
+        -e "s|^( *hash = \").*(\";)$|\\1$hash\\2|" "$file"
+    rm "$file.bak"
+    echo "cursor : $current -> $version"
+
+# passe pkgs/grok-build.nix a la derniere release du feed unified. version et
+# sha256 (un fichier .sha256 par binaire) viennent du feed : rien a telecharger.
+bump-grok-build:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file="{{flake}}/pkgs/grok-build.nix"
+    base="https://x.ai/cli/unified"
+    version=$(curl -sSfL "$base/latest")
+    if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "grok-build : version inattendue : $version" >&2
+        exit 1
+    fi
+    current=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$file")
+    if [ "$version" = "$current" ]; then
+        echo "grok-build : deja en $version"
+        exit 0
+    fi
+    args=(-e "s|^( *version = \").*(\";)$|\\1$version\\2|")
+    for platform in linux-x86_64 macos-aarch64; do
+        hex=$(curl -sSfL "$base/agent-host-$version-$platform.sha256" | cut -d' ' -f1)
+        if ! [[ "$hex" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "grok-build $version : sha256 $platform absent" >&2
+            exit 1
+        fi
+        hash=$(nix hash convert --hash-algo sha256 --to sri "$hex")
+        # le hash est la ligne qui suit la plateforme
+        args+=(-e "/platform = \"$platform\";/{" -e n -e "s|^( *hash = \").*(\";)$|\\1$hash\\2|" -e "}")
+    done
+    sed -E -i.bak "${args[@]}" "$file"
+    rm "$file.bak"
+    echo "grok-build : $current -> $version"
 
 # passe pkgs/ladybird.nix et pkgs/ladybird-darwin.nix a la derniere release.
 # version et sha256 mac viennent de download.ladybird.org/releases.json, le

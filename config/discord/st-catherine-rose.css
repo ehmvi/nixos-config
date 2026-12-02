@@ -1,0 +1,12 @@
+/* rose : l etoffe sous la couronne a la place de l or, pour reconnaitre le
+   2e client (equibop). colle apres st-catherine.css, qui garde tout le reste. */
+:root {
+    --m-primary: @pink@;
+    --m-on-primary: #45160c;
+    --m-primary-container: #6b3025;
+    --m-on-primary-container: @flamingo@;
+    --m-primary-fixed: @flamingo@;
+
+    /* le cramoisi se perdrait dans le rose : plus vif */
+    --m-core: #f0384a;
+}

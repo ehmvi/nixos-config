@@ -31,6 +31,10 @@
       url = "github:Atlas-BES/ardia-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # hermes : agent de nous research. pas de follows : l'amont ne teste son
+    # paquet qu'avec son nixpkgs (python verrouille par uv2nix, electron).
+    # navi et games : sur darwin le paquet n'a pas de .app, sommei prend le cask.
+    hermes-agent.url = "github:NousResearch/hermes-agent";
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -136,6 +140,7 @@
         games = mkHost {
           builder = nixpkgs.lib.nixosSystem;
           username = "paul";
+          themeVariant = "st-catherine";
           modules = [ ./hosts/games/default.nix ];
         };
       };

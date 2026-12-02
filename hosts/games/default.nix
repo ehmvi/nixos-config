@@ -57,6 +57,7 @@ in
     ../../modules/programs/spicetify.nix
     ../../modules/programs/sunshine.nix
     ../../modules/programs/ollama.nix
+    ../../modules/programs/docker.nix
     ../../modules/programs/remotion.nix
     ./rgb-off.nix
   ];
@@ -72,6 +73,12 @@ in
   # git-lfs pour le depot de fichiers .blend, seulement sur games
   programs.git.lfs.enable = true;
   fyrr.wayle.configFile = ../../config/wayle/config-games.toml;
+  # fond du bureau : sainte catherine (onorio marinari), recadre en 2560x1440
+  fyrr.wallpapers.desktop = ./wallpaper.jpg;
+  # hyprlock et sddm : la galerie de leopold-guillaume (david teniers), recadree en 2560x1440.
+  # fond charge : panneau sombre derriere l'heure
+  fyrr.wallpapers.lock = ./lockscreen.jpg;
+  fyrr.hyprlock.panel = true;
 
   boot.kernelModules = [ "nct6775" ];
   # terminus 12x24 : lisible en 1440p sans trop perdre de colonnes
@@ -146,6 +153,10 @@ in
     pkgs.figma-linux
     # paper (paper.design), outil de design. .deb officiel, voir pkgs/paper-desktop.nix
     (pkgs.callPackage ../../pkgs/paper-desktop.nix { })
+    # grok build (x.ai/build) : l'app bureau est cursor, la cli est grok.
+    # voir pkgs/cursor.nix et pkgs/grok-build.nix
+    (pkgs.callPackage ../../pkgs/cursor.nix { })
+    (pkgs.callPackage ../../pkgs/grok-build.nix { })
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio

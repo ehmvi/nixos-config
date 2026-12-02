@@ -42,7 +42,11 @@
     brightnessctl
     wayle
     hyprshot
-    satty # annote une capture de hyprshot (super+home)
+    satty # annote une capture de zone (super+home)
+    # super+home appelle slurp et grim directement : hyprshot sort toujours en 1
+    # sans --freeze (pkill hyprpicker echoue) et rend la main avant la fin de grim.
+    slurp
+    grim
     hyprpicker # pipette de couleur (super+shift+x)
     # claude code colle les images (ctrl+v) via wl-paste ou xclip.
     # hyprshot embarque wl-copy pour lui seul, pas dans le path.

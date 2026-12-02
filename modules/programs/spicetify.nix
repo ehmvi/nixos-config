@@ -27,7 +27,8 @@ in
     # structure tui dans user.css (aucune couleur), palette de theme.nix ici.
     # chaque cle devient une variable css --spice-<cle> ; colorScheme vaut "custom".
     theme = {
-      name = "ramiel";
+      # nom dans un chemin du store : pas d'espace
+      name = builtins.replaceStrings [ " " ] [ "-" ] theme.title;
       src = ../../config/spicetify/ramiel;
     };
     customColorScheme = {
