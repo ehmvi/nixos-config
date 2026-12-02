@@ -14,7 +14,6 @@
     ../../modules/programs/office.nix
     ../../modules/programs/apps.nix
     ../../modules/programs/craft.nix
-    ../../modules/programs/timon.nix
   ];
 
   networking.hostName = "navi";

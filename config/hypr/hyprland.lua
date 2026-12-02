@@ -547,7 +547,7 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:ter
 
 -- plan (games, et navi : ce fichier est partage). silent : la fenetre
 -- part sur le workspace sans y changer le focus.
--- 1 grok, timon et vibe. 2 t3 code.
+-- 1 grok et vibe. 2 t3 code.
 -- 3 rien. 4 brave. 5 social. 6 jeux. 7 lanceurs de jeux.
 -- 10 suivi.
 
@@ -555,14 +555,6 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:ter
 hl.window_rule({
     name      = "assign-grok-workspace",
     match     = { class = "^(grok-bot)$" },
-    workspace = "1 silent",
-})
-
--- timon : electron nomme la classe d'apres le name du package.json
--- (timon-desktop), le StartupWMClass du .desktop (pkgs/timon.nix).
-hl.window_rule({
-    name      = "assign-timon-workspace",
-    match     = { class = "^(timon-desktop)$" },
     workspace = "1 silent",
 })
 

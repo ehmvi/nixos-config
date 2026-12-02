@@ -53,7 +53,6 @@ in
     ../../modules/programs/office.nix
     ../../modules/programs/apps.nix
     ../../modules/programs/craft.nix
-    ../../modules/programs/timon.nix
     ../../modules/programs/spicetify.nix
     ../../modules/programs/sunshine.nix
     ../../modules/programs/ollama.nix
