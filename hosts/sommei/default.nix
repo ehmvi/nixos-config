@@ -105,6 +105,8 @@ in
       "hermes-desktop"
       # terminal principal (kitty.conf gere par hjem plus bas)
       "kitty"
+      # macshot : captures et enregistrement d ecran annotes, cask officiel
+      "macshot"
       "marta"
       "monal"
       # client pour regarder le bureau de games via tailscale
