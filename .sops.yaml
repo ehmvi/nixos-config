@@ -1,7 +1,9 @@
 # destinataires age. ce fichier n est pas importe par le flake :
 # aucun secret n est declare, l evaluation ne depend pas d un .yaml chiffre.
 #
-# TODO: remplacer chaque placeholder par la cle publique (age1...), jamais la cle privee.
+# TODO: remplacer chaque placeholder par la cle publique (age1pq1...), jamais la cle privee.
+# que des cles post-quantiques (age-keygen -pq) : sops accepte un melange sans
+# erreur, mais une seule cle classique (age1... sans pq1) annule la protection.
 #   utilisateur :
 #     age-keygen -y ~/.config/sops/age/keys.txt
 #   sur navi, sur games, et sur sommei, en root, apres creation de la cle d hote :

@@ -12,12 +12,16 @@ Une clé par machine, hors du dépôt, lisible seulement par root. Le chemin est
 
 ```sh
 sudo mkdir -p /var/lib/sops-nix
-sudo age-keygen -o /var/lib/sops-nix/key.txt
+sudo age-keygen -pq -o /var/lib/sops-nix/key.txt
 sudo chmod 600 /var/lib/sops-nix/key.txt
 sudo age-keygen -y /var/lib/sops-nix/key.txt
 ```
 
-`age-keygen -y` affiche la clé publique (`age1...`). La coller dans `.sops.yaml` à la place du `TODO` de l'hôte (`navi`, `games` ou `sommei`). Ne jamais commiter `key.txt`.
+`-pq` crée une clé hybride post-quantique (ML-KEM-768 + X25519, age 1.3 ou plus récent). Sans lui, la clé est en X25519 seul : un secret chiffré copié aujourd'hui pourrait être lu plus tard par un ordinateur quantique.
+
+**Tous les destinataires doivent être post-quantiques (`age1pq1...`).** sops chiffre la clé de données séparément pour chacun et accepte un mélange sans rien dire. Une seule clé classique (`age1...` sans `pq1`) suffit à annuler la protection du fichier.
+
+`age-keygen -y` affiche la clé publique (`age1pq1...`, environ 2 000 caractères sur une ligne). La coller dans `.sops.yaml` à la place du `TODO` de l'hôte (`navi`, `games` ou `sommei`). Ne jamais commiter `key.txt`.
 
 `sops.age.generateKey` reste désactivé : la clé n'est pas créée au switch.
 
@@ -27,7 +31,7 @@ Elle sert à éditer les secrets, pas à les déchiffrer sur la machine.
 
 ```sh
 mkdir -p ~/.config/sops/age
-age-keygen -o ~/.config/sops/age/keys.txt
+age-keygen -pq -o ~/.config/sops/age/keys.txt
 age-keygen -y ~/.config/sops/age/keys.txt
 ```
 
@@ -101,7 +105,7 @@ Si `/var/lib/sops-nix/key.txt` a disparu et que la clé utilisateur est encore l
 
 ```sh
 sudo mkdir -p /var/lib/sops-nix
-sudo age-keygen -o /var/lib/sops-nix/key.txt
+sudo age-keygen -pq -o /var/lib/sops-nix/key.txt
 sudo chmod 600 /var/lib/sops-nix/key.txt
 sudo age-keygen -y /var/lib/sops-nix/key.txt
 ```
