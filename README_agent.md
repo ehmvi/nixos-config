@@ -199,6 +199,7 @@ a fresh install restores the config, not the following. redo these by hand:
 |---|---|---|
 | tailscale identity | `/var/lib/tailscale` | `sudo tailscale up` |
 | mullvad lan sharing | mullvad settings | `mullvad lan set allow` (otherwise tailscale goes through a derp relay when mullvad is on) |
+| mullvad quantum resistance | mullvad settings | `mullvad tunnel set quantum-resistant on` (check with `mullvad tunnel get`) |
 | windows clock (`games` dual boot) | windows registry | set `RealTimeIsUniversal = 1` so both systems read the hardware clock as utc |
 | wayle gui tweaks | `~/.config/wayle/runtime.toml` | copy anything worth keeping into `config/wayle/config-<host>.toml` |
 | ssh keys | `~/.ssh` | generate new ones and add them to github |
