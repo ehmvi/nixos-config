@@ -36,11 +36,20 @@ lint:
     nix eval --raw {{flake}}#darwinConfigurations.sommei.config.system.activationScripts.postActivation.text \
         | nix run --inputs-from {{flake}} nixpkgs#shellcheck -- --shell=bash -
 
-# gate local : format + lint. miroir exact de ce que fait la CI.
+# gate local : format + lint + eval. la CI le rejoue, puis `just commits` et `just scan`.
 check:
     nix build --no-link {{flake}}#checks.$(nix eval --impure --raw --expr 'builtins.currentSystem').formatting
     just lint
     just eval
+
+# teste le hook, puis refuse co-auteur, attribution ia et merge dans les commits recents
+commits rev="HEAD":
+    {{flake}}/.githooks/test
+    cd {{flake}} && .githooks/check-commits {{rev}}
+
+# branche le hook commit-msg (une fois par clone, vaut pour tous ses worktrees)
+hooks:
+    git -C {{flake}} config core.hooksPath .githooks
 
 # évalue les 3 hosts sans rien construire : attrape options inexistantes et fautes de frappe
 eval:

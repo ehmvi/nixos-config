@@ -6,9 +6,8 @@ regles pour les changements de ce depot.
 
 un sujet par pr, et un commit par changement logique.
 
-la branche part toujours d'un `origin/main` a jour. on n'y merge jamais
-`main`. l'integration se fait uniquement en rebase-and-merge, jamais en
-squash.
+la branche part toujours d'un `origin/main` a jour. l'integration se fait
+uniquement en rebase-and-merge, jamais en squash.
 
 un force-push reste limite a sa propre branche de pr, tant qu'elle n'est
 pas mergee. la commande est `git push --force-with-lease`. jamais
@@ -33,7 +32,6 @@ la config d'un hote (paquets, services) est un `feat` ou un `fix`, pas un `ops`.
 
 mizu (compte github `ehmvi`) est le seul auteur et le seul committer,
 sous l'identite `ehmvi <198573042+ehmvi@users.noreply.github.com>`.
-aucun trailer `Co-authored-by`.
 
 ## commentaires
 
@@ -47,9 +45,10 @@ fonctionnel.
 
 ## avant de pousser
 
-lancer `just check`. pour un extrait d'activation darwin, le verifier
-avec shellcheck, ou lancer `just build` sur sommei : nix-darwin echoue
-sur un avertissement shellcheck.
+lancer `just check` et `just commits`. `just hooks`, une fois par clone,
+branche le hook commit-msg. `just check` passe shellcheck sur
+`postActivation` seulement. pour un autre extrait d'activation darwin, lancer
+`just build` sur sommei : nix-darwin echoue sur un avertissement shellcheck.
 
 ## secrets et verrou
 
