@@ -15,16 +15,16 @@
 }:
 
 let
-  version = "2.0.7";
+  version = "2.0.9";
   # sha256 publies a cote de chaque binaire (agent-host-<version>-<plateforme>.sha256)
   sources = {
     x86_64-linux = {
       platform = "linux-x86_64";
-      hash = "sha256-3E+QCVQZGmH5QF1wWjl68NKgZW2fiMxjlyTruAmeg9w=";
+      hash = "sha256-Sn4J6W692Ey57RMllKPyIho6tsNAip33VWPLHeG/qZM=";
     };
     aarch64-darwin = {
       platform = "macos-aarch64";
-      hash = "sha256-5KlfkHp+Ichg2+GzzsV8PtVi9oovjWaZrMxb7WhOXgk=";
+      hash = "sha256-rjBhRjhdOzVBnHGeWABCsI7W2rbrsVYzhyL1oBL6cek=";
     };
   };
   source =
