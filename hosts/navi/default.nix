@@ -71,7 +71,7 @@
 
   environment.systemPackages = with pkgs; [
     powertop
-    # messagerie simplex, navi seulement. l'appimage est dans le cache ; le wrapper fhs s'assemble en local
+    # messagerie simplex. l'appimage est dans le cache ; le wrapper fhs s'assemble en local
     simplex-chat-desktop
     # figma n'a pas de client linux officiel : figma-linux est l'enveloppe electron non officielle
     figma-linux

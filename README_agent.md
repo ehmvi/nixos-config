@@ -202,8 +202,8 @@ a fresh install restores the config, not the following. redo these by hand:
 | windows clock (`games` dual boot) | windows registry | set `RealTimeIsUniversal = 1` so both systems read the hardware clock as utc |
 | wayle gui tweaks | `~/.config/wayle/runtime.toml` | copy anything worth keeping into `config/wayle/config-<host>.toml` |
 | ssh keys | `~/.ssh` | generate new ones and add them to github |
-| sops age host key | `/var/lib/sops-nix/key.txt` | `age-keygen` as root; see `docs/secrets.md` |
-| sops age user key | `~/.config/sops/age/keys.txt` | `age-keygen`; back it up off the machine — losing it makes secrets unrecoverable unless a host key remains |
+| sops age host key | `/var/lib/sops-nix/key.txt` | `age-keygen -pq` as root; see `docs/secrets.md` |
+| sops age user key | `~/.config/sops/age/keys.txt` | `age-keygen -pq`; back it up off the machine — losing it makes secrets unrecoverable unless a host key remains |
 | mumble audio backend (nixos) | `~/.config/Mumble/Mumble/mumble_settings.json` | set input and output to `PulseAudio`, otherwise mumble 1.5 gets SIGKILLed with pipewire >= 1.4 |
 | game prefixes | `~/Games`, steam library | reinstall from steam or lutris |
 

@@ -135,8 +135,26 @@ in
     # decoupe video sans reencodage. nixpkgs suit la derniere release upstream.
     # le paquet source est dans le cache. losslesscut-bin reconstruirait un wrapper fhs en local.
     pkgs.losslesscut
+    # transcodage et compression video (gui gtk4 + HandBrakeCLI), avec svt-av1/x265/x264
+    # et nvenc (av1/hevc/h264 sur la rtx 4070). handbrake charge libnvidia-encode.so.1 par
+    # dlopen : sans /run/opengl-driver/lib dans LD_LIBRARY_PATH, nvenc disparait. le paquet
+    # reste pris du cache binaire, seul le wrapper s'assemble en local.
+    (pkgs.symlinkJoin {
+      name = "handbrake-nvenc";
+      paths = [ pkgs.handbrake ];
+      nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+      postBuild = ''
+        for program in ghb HandBrakeCLI; do
+          rm "$out/bin/$program"
+          makeWrapper "${pkgs.handbrake}/bin/$program" "$out/bin/$program" \
+            --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib
+        done
+      '';
+    })
     # prise de notes. unfree, autorise globalement (modules/shared/nix.nix).
     pkgs.obsidian
+    # messagerie simplex. l'appimage est dans le cache ; le wrapper fhs s'assemble en local
+    pkgs.simplex-chat-desktop
     # msga : client slack natif (c++), pas electron. paquet du flake amont,
     # construit en local (pas de cache). mise a jour : nix flake update msga.
     inputs.msga.packages.${pkgs.stdenv.hostPlatform.system}.default
