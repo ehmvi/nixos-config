@@ -11,7 +11,7 @@
 # polluer $out/lib : les binaires les trouvent via $ORIGIN/../lib, ainsi que
 # libexec/ et share/Lagom/ en relatif.
 # ffmpeg de nixpkgs en runtimeDependencies fournit libavcodec.so.63 (dlopen par
-# VideoDecoderServer/MediaServer pour le decodage h264/h265).
+# ladybird-video et ladybird-media pour le decodage h264/h265).
 # `just update` avance version et hash via `just bump-ladybird`.
 {
   lib,
@@ -35,6 +35,7 @@
   libxcb-wm,
   libxkbcommon,
   makeShellWrapper,
+  pipewire,
   vulkan-loader,
   wayland,
 }:
@@ -69,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxcb-util
     libxcb-wm
     libxkbcommon
+    pipewire # ladybird-camera
     stdenv.cc.cc.lib
     vulkan-loader
     wayland
@@ -105,9 +107,9 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r usr/share/. $out/share/
 
     substituteInPlace $out/share/applications/org.ladybird.Ladybird.desktop \
-      --replace-fail "/opt/ladybird/bin/Ladybird" "ladybird"
+      --replace-fail "/opt/ladybird/bin/ladybird" "ladybird"
     substituteInPlace $out/share/dbus-1/services/org.ladybird.Ladybird.service \
-      --replace-fail "/opt/ladybird/bin/Ladybird" "$out/bin/ladybird"
+      --replace-fail "/opt/ladybird/bin/ladybird" "$out/bin/ladybird"
 
     runHook postInstall
   '';
@@ -117,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
   # et ouvre les dialogues de fichiers natifs.
   preFixup = ''
     addAutoPatchelfSearchPath "$out/lib/ladybird/lib"
-    makeShellWrapper $out/lib/ladybird/bin/Ladybird $out/bin/ladybird \
+    makeShellWrapper $out/lib/ladybird/bin/ladybird $out/bin/ladybird \
       --set QT_PLUGIN_PATH "$out/lib/ladybird/Qt6/plugins" \
       --set QT_QPA_PLATFORMTHEME xdgdesktopportal \
       --unset QML2_IMPORT_PATH \

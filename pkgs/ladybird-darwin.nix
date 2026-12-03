@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     mkdir -p $out/Applications $out/bin
     cp -R Ladybird.app $out/Applications/
-    ln -s $out/Applications/Ladybird.app/Contents/MacOS/Ladybird $out/bin/ladybird
+    ln -s $out/Applications/Ladybird.app/Contents/MacOS/ladybird $out/bin/ladybird
 
     runHook postInstall
   '';
