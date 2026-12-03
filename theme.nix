@@ -7,6 +7,7 @@
 #   "blood"         -> near-black + plum-rose sourd
 #   "copland"       -> ambre chaud, tube CRT copland-os (serial experiments lain)
 #   "herbanium"     -> clair : velin vieilli + encre sepia de gravure (planches botaniques)
+#   "lesende"       -> clair : bleu de papier peint + rose pivoine, la liseuse de corinth (sommei)
 #
 # `mauve` est le SLOT accent — or en copland, plum-rose en blood — pas une couleur fixe.
 # les palettes partagent les mêmes 26 clés sémantiques (convention catppuccin) par contrat,
@@ -22,7 +23,7 @@
 #
 # appele par host dans flake.nix et threade partout comme specialArg `theme`.
 {
-  variant ? "ramiel", # "ramiel" | "ramiel-orange" | "st-catherine" | "blood" | "copland" | "herbanium"
+  variant ? "ramiel", # "ramiel" | "ramiel-orange" | "st-catherine" | "blood" | "copland" | "herbanium" | "lesende"
 }:
 let
   # variants qui suivent le fond d ecran a l'execution (matugen). les autres restent
@@ -33,8 +34,18 @@ let
   # gardent "theme.nix" : le choix fait dans zed survit alors a un changement de variant.
   title = if variant == "st-catherine" then "St Catherine" else "theme.nix";
 
-  # seul herbanium est clair : zed et macos suivent cette valeur.
-  appearance = if variant == "herbanium" then "light" else "dark";
+  # herbanium et lesende sont clairs : zed suit cette valeur. le mode clair de macos
+  # est fixe dans hosts/sommei.
+  appearance =
+    if
+      builtins.elem variant [
+        "herbanium"
+        "lesende"
+      ]
+    then
+      "light"
+    else
+      "dark";
 
   palettes = {
     # ramiel : la palette des themes ramiel (vesktop, obsidian), soit la sortie de
@@ -238,6 +249,40 @@ let
       mantle = "#e2dac6"; # velin un peu plus sombre
       crust = "#d6ccb4"; # bord du papier
     };
+
+    # lesende : die lesende de lovis corinth, 1911 (hosts/sommei/wallpaper.jpg).
+    # variant clair. les surfaces prennent le bleu du papier peint, eclairci ; l'encre est
+    # l'aubergine des cheveux. accent = les pivoines, bleu = le cobalt du col et de la
+    # manche. accents assombris par rapport au tableau : 4.5:1 au moins sur base.
+    # red = le coquelicot, erreurs uniquement.
+    lesende = {
+      rosewater = "#4e4147"; # ombre de l'oreiller
+      flamingo = "#8f4a44"; # carnation
+      pink = "#9c4a63"; # petale
+      mauve = "#93365c"; # ACCENT : rose pivoine
+      red = "#b02a1c"; # vermillon du coquelicot, erreurs uniquement
+      maroon = "#9a4238"; # rayures de la nappe
+      peach = "#9a5010"; # fleur orange
+      yellow = "#7d5a12"; # ocre de la reliure, avertissements
+      green = "#3d6442"; # tige et coussin, succes
+      teal = "#1c6070"; # dos du livre (liens)
+      sky = "#3c6484"; # papier peint dans l'ombre
+      sapphire = "#44618a"; # carreaux de la couverture
+      blue = "#2d539b"; # cobalt du col, structure / dossiers
+      lavender = "#6b4a80"; # reflets violets de la robe
+      text = "#211a26"; # cheveux, encre profonde
+      subtext1 = "#37303f"; # encre courante
+      subtext0 = "#545467"; # encre sourde, libelles
+      overlay2 = "#5d5f74";
+      overlay1 = "#686d83"; # commentaires, heures
+      overlay0 = "#95a2ba"; # filets
+      surface2 = "#b3c1d7"; # separateur marque
+      surface1 = "#c8d3e4"; # selection / survol
+      surface0 = "#d8e0ec"; # panneau, bordure au repos
+      base = "#e8edf3"; # blanc bleute des volutes, fond
+      mantle = "#dfe6ef";
+      crust = "#d0d9e7";
+    };
   };
 
   # les 16 couleurs ANSI par variant (index 0..15 : black, red, green, yellow, blue,
@@ -360,6 +405,27 @@ let
       "#8f5a6e"
       "#466e63"
       "#d3cab3"
+    ];
+
+    # lesende : encre sur bleu pale, memes roles que herbanium (white = surface2, pour les
+    # fonds). magenta = prune, entre la pivoine et les reflets de la robe.
+    lesende = [
+      "#37303f"
+      "#b02a1c"
+      "#3d6442"
+      "#7d5a12"
+      "#2d539b"
+      "#8a3a72"
+      "#1c6070"
+      "#b3c1d7"
+      "#545467"
+      "#b5412f"
+      "#477049"
+      "#86631c"
+      "#3f66ad"
+      "#994a80"
+      "#2c6c7c"
+      "#c8d3e4"
     ];
   };
 

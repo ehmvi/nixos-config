@@ -154,10 +154,12 @@ dress) marks errors, destructive actions, mentions and do not disturb. amber
 
 ### palette: `theme.nix`
 
-`theme.nix` sits at the repo root and holds six palettes: `st-catherine`
+`theme.nix` sits at the repo root and holds seven palettes: `st-catherine`
 (used on `games`), `ramiel` (the default), `ramiel-orange` (used on `navi`,
-derived from `ehmvi/ramiel` `palettes/orange.css` / matugen seed `#f08c28`), `herbanium` (light aged-vellum
-and sepia-ink palette, used on `sommei`), `blood` and `copland` (a serial
+derived from `ehmvi/ramiel` `palettes/orange.css` / matugen seed `#f08c28`), `lesende`
+(light wallpaper-blue and peony palette taken from `hosts/sommei/wallpaper.jpg`, die
+lesende by lovis corinth, used on `sommei`), `herbanium` (light aged-vellum and
+sepia-ink palette), `blood` and `copland` (a serial
 experiments lain reference). `flake.nix` calls `theme.nix` per host through
 `mkHost`'s `themeVariant` argument.
 

@@ -19,7 +19,7 @@ style_root = "bg:@surface0@ fg:@red@"
 format = "[ $user ]($style)"
 
 [directory]
-# base et pas crust : meme rendu en sombre, passe AA (5.47:1) sur herbanium
+# base et pas crust : meme rendu en sombre, passe AA sur les variants clairs
 style = "fg:@base@ bg:@blue@"
 format = "[ $path ]($style)"
 truncation_length = 3

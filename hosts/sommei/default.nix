@@ -202,12 +202,12 @@ in
       fi
     done
 
-    # fond d'ecran herbanium : copie a un chemin stable (recopie seulement s'il change),
+    # fond d'ecran (die lesende, corinth) : copie a un chemin stable (recopie seulement s'il change),
     # puis mode clair et fond sur tous les bureaux via system events. sans session
     # graphique, ou sans l'autorisation d'automatisation, on avertit sans echouer.
-    wallpaper="/Users/${username}/Pictures/wallpaper.png"
-    if ! cmp -s ${./wallpaper.png} "$wallpaper"; then
-      cp ${./wallpaper.png} "$wallpaper"
+    wallpaper="/Users/${username}/Pictures/wallpaper.jpg"
+    if ! cmp -s ${./wallpaper.jpg} "$wallpaper"; then
+      cp ${./wallpaper.jpg} "$wallpaper"
       chmod 644 "$wallpaper"
       chown ${username}:staff "$wallpaper"
     fi
@@ -222,7 +222,7 @@ in
         -e 'set dark mode of appearance preferences to false' \
         -e "tell every desktop to set picture to \"$wallpaper\"" \
         -e 'end tell' >/dev/null 2>&1 \
-        || echo "herbanium : fond ou mode clair non applique (system events indisponible)" >&2
+        || echo "sommei : fond ou mode clair non applique (system events indisponible)" >&2
     fi
 
     # recharge les fenetres kitty deja ouvertes apres mise a jour de theme.conf
@@ -270,20 +270,20 @@ in
     InitialKeyRepeat = 15;
     NSAutomaticWindowAnimationsEnabled = false;
     _HIHideMenuBar = false;
-    # theme herbanium (velin clair) : mode clair fixe, pas de bascule auto le soir
+    # theme lesende (bleu clair) : mode clair fixe, pas de bascule auto le soir
     AppleInterfaceStyle = null;
     AppleInterfaceStyleSwitchesAutomatically = false;
   };
 
   # empeche la touche fn/globe et caps lock de basculer la disposition clavier
   system.defaults.hitoolbox.AppleFnUsageType = "Do Nothing";
-  # accent graphite (-1) : neutre, ne tire pas sur le bronze du theme comme le ferait
-  # l'orange. la surbrillance du texte prend surface1 de herbanium (velin, "Other").
+  # accent graphite (-1) : neutre, plus sourd que le bleu ou le rose vifs de macos. la
+  # surbrillance du texte prend surface1 de lesende (#c8d3e4, "Other").
   # pas d'option nix-darwin pour ces deux cles, d'ou CustomUserPreferences.
   system.defaults.CustomUserPreferences.NSGlobalDomain = {
     TISRomanSwitchState = 0;
     AppleAccentColor = -1;
-    AppleHighlightColor = "0.827451 0.792157 0.701961 Other";
+    AppleHighlightColor = "0.784314 0.827451 0.894118 Other";
   };
 
   system.defaults.screencapture = {
