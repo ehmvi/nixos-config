@@ -68,11 +68,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796309250,
-        "narHash": "sha256-W+5qBbwwdVioTnOSeRdCfCF8wUXX5KDfJ1LeyvXkolA=",
+        "lastModified": 1796338628,
+        "narHash": "sha256-4+BFMI1XXRpu3BMzKTxiFIyQRA8nU3+T6vyOuI3qTek=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "82d59654ddc805afa47f9a05fdb413fd0e07e186",
+        "rev": "9a46449ef731b81cec9f9f96f88a957bb10f429c",
         "type": "github"
       },
       "original": {
@@ -129,11 +129,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796303278,
-        "narHash": "sha256-1qKyeNr107ROtaXfoJxJvZpTjGVI4SncE9jL2d5EArs=",
+        "lastModified": 1796330045,
+        "narHash": "sha256-p8S/LTz+H6BP/wT2sgIuZNDuiTzDFl3NaOR9gJLsycE=",
         "owner": "punarinta",
         "repo": "make-slack-great-again",
-        "rev": "dbc2b5158558f020d93d085adc4ca75a86da34bf",
+        "rev": "4545e8fb4c6ebcae8fcc84dfa125cab377f8f8ad",
         "type": "github"
       },
       "original": {
