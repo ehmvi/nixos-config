@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# teste commit-msg et check-commits dans un depot jetable.
+set -euo pipefail
+
+hooks=$(cd "$(dirname "$0")" && pwd)
+repo=$(mktemp -d)
+trap 'rm -rf "$repo"' EXIT
+# ni la config de la machine (signature, hooks), ni le depot courant
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+cd "$repo"
+git init -q -b main
+echecs=0
+
+# attendu (passe|refuse), nom, commande
+verifie() {
+    local attendu=$1 nom=$2 obtenu=refuse
+    shift 2
+    if "$@" >/dev/null 2>&1; then obtenu=passe; fi
+    if [ "$obtenu" = "$attendu" ]; then
+        echo "ok    $nom"
+    else
+        echo "ECHEC $nom : $obtenu au lieu de $attendu"
+        echecs=$((echecs + 1))
+    fi
+}
+commit() { git commit -q --allow-empty "$@"; }
+politique() { COMMIT_BASE=$base "$hooks/check-commits" "$@"; }
+# repart d'un main propre, avec un commit d'avant la regle
+repart() {
+    git checkout -q -B main "$base"
+}
+
+# avant la regle : un commit fautif et un merge, jamais signales
+commit -m racine
+git checkout -q -b vieux
+commit -m "feat: vieux" -m "Co-Authored-By: X <x@x>"
+git checkout -q main
+git merge -q --no-ff -m "merge: vieux" vieux
+base=$(git rev-parse HEAD)
+
+git config core.hooksPath "$hooks"
+verifie passe "hook : message normal" commit -m "feat(apps): add claude-code and cursor"
+verifie passe "hook : corps qui parle d'une ia" commit -m "feat: x" -m "the cursor app uses the claude api by default."
+verifie refuse "hook : co-authored-by" commit -m "feat: x" -m "Co-authored-by: X <x@x>"
+verifie refuse "hook : co-authored-by en casse mixte" commit -m "feat: x" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+verifie refuse "hook : generated with" commit -m "feat: x" -m "🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+verifie refuse "hook : generated with sans emoji" commit -m "feat: x" -m "Generated with Claude Code"
+verifie refuse "hook : assisted-by" commit -m "feat: x" -m "Assisted-by: Cursor"
+verifie refuse "hook : made-with" commit -m "feat: x" -m "Made-with: AI"
+verifie passe "hook : signed-off-by humain" commit -m "feat: x" -m "Signed-off-by: Aimee <a@a>"
+
+# git commit -v : un diff qui contient le motif ne bloque pas
+printf 'feat: x\n# ------------------------ >8 ------------------------\n Co-authored-by: X\n' >"$repo/msg"
+verifie passe "hook : diff de commit -v ignore" "$hooks/commit-msg" "$repo/msg"
+
+git config --unset core.hooksPath
+verifie passe "ci : commits propres, fautes anterieures ignorees" politique
+
+repart
+commit -m "feat: x" -m "Co-authored-by: X <x@x>"
+commit -m "feat: y"
+verifie refuse "ci : co-authored-by sous un commit propre" politique
+
+repart
+commit -m "feat: x" -m "Generated with Claude Code"
+verifie refuse "ci : attribution ia" politique
+
+repart
+git checkout -q -b branche
+commit -m "feat: x"
+git checkout -q main
+git merge -q --no-ff -m "merge: branche" branche
+verifie refuse "ci : commit de merge" politique
+verifie passe "ci : la branche seule, sans le merge" politique branche
+
+verifie refuse "ci : base introuvable (clone superficiel)" env COMMIT_BASE=1111111111111111111111111111111111111111 "$hooks/check-commits"
+
+[ "$echecs" -eq 0 ]

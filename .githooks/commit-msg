@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# refuse un message de commit avec co-auteur ou attribution a une ia.
+# branche par `just hooks`, et relance par .githooks/check-commits dans la ci.
+set -euo pipefail
+
+# `git commit -v` colle le diff sous une ligne de ciseaux : on s'arrete avant.
+message=$(sed -E '/^. -+ >8 -+$/,$d' "$1")
+
+ia='(claude|anthropic|chatgpt|openai|codex|copilot|cursor|gemini|grok|mistral|devin|(^|[^a-z])(ai|llm)([^a-z]|$))'
+motifs=(
+    '^[[:space:]]*co-authored-by[[:space:]]*:'
+    # trailers : generated-by, assisted-by, made-with, signed-off-by...
+    "^[[:space:]]*[a-z-]+-(by|with)[[:space:]]*:.*$ia"
+    # phrases en debut de ligne : "generated with [claude code]"
+    "^[^a-z]*(generated|made|written|created|assisted|co-written) (with|by|using) .*$ia"
+    '^[[:space:]]*claude-session[[:space:]]*:'
+    'claude\.(com|ai)/(claude-)?code'
+    '(noreply@anthropic|cursoragent@cursor)\.com'
+    '🤖'
+)
+
+for motif in "${motifs[@]}"; do
+    if ligne=$(grep -iE -m1 -e "$motif" <<<"$message"); then
+        printf 'commit refuse, co-auteur ou attribution ia : %s\n' "$ligne" >&2
+        exit 1
+    fi
+done

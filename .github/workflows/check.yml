@@ -1,4 +1,5 @@
-# ci : rejoue `just check` (format + lint + eval des 3 hosts) et `just scan` (gitleaks) a chaque push
+# ci : rejoue `just check` (format + lint + eval des 3 hosts), `just commits` (messages, merges)
+# et `just scan` (gitleaks) a chaque push
 name: check
 
 on:
@@ -23,10 +24,15 @@ jobs:
       # le commentaire en fin de ligne garde la version lisible pour les mises a jour.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # historique complet : gitleaks scanne tous les commits, pas seulement le dernier
+          # historique complet : gitleaks et `just commits` lisent plus que le dernier commit
           fetch-depth: 0
       - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
       - name: just check
         run: nix shell --inputs-from . nixpkgs#just -c just check
+      # sur une pr, HEAD est un merge fabrique par github : on verifie sa vraie tete
+      - name: just commits
+        env:
+          REV: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: nix shell --inputs-from . nixpkgs#just -c just commits "$REV"
       - name: just scan
         run: nix shell --inputs-from . nixpkgs#just -c just scan

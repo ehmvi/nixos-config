@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# verifie les commits posterieurs a la base : ni co-auteur, ni attribution ia,
+# ni commit de merge. usage : check-commits [revision]
+set -euo pipefail
+
+# dernier commit de main avant cette regle : l'historique d'avant reste tel quel.
+base=${COMMIT_BASE:-cfb8b070d60f80827ebc3014b5415b9628c6f618}
+rev=${1:-HEAD}
+hook=$(dirname "$0")/commit-msg
+echecs=0
+
+# clone superficiel ou revision absente : rev-list echoue ici, le script aussi
+commits=$(git rev-list "$base..$rev" --)
+for commit in $commits; do
+    if git rev-parse --verify --quiet "$commit^2" >/dev/null; then
+        echo "commit de merge refuse : $(git log -1 --format='%h %s' "$commit")" >&2
+        echecs=$((echecs + 1))
+    fi
+    if ! "$hook" <(git log -1 --format=%B "$commit"); then
+        echo "  dans $(git log -1 --format='%h %s' "$commit")" >&2
+        echecs=$((echecs + 1))
+    fi
+done
+
+[ "$echecs" -eq 0 ]
