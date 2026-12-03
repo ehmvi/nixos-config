@@ -144,7 +144,7 @@
         builder = nix-darwin.lib.darwinSystem;
         darwin = true;
         username = "user";
-        themeVariant = "herbanium";
+        themeVariant = "lesende";
         modules = [
           ./hosts/sommei/default.nix
           nix-homebrew.darwinModules.nix-homebrew
