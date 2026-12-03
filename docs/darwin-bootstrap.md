@@ -1,8 +1,8 @@
 # bringing up a new mac
 
 how i go from a factory macbook to a working `just switch`. i checked each step
-against the repo, the locked nix-darwin (`ff0e21a`) and nix-homebrew
-(`52bc87d`) sources, and the current sommei. i haven't replayed it on a blank
+against the repo, the nix-darwin (`ff0e21a`) and nix-homebrew (`52bc87d`)
+sources locked at the time, and sommei. i haven't replayed it on a blank
 machine, so steps i couldn't check are marked _(unverified)_.
 
 ## 1. setup assistant
@@ -37,7 +37,7 @@ it later: `softwareupdate --install-rosetta`.
 ## 3. install nix
 
 use the lix installer. it's what this mac used (`/nix/receipt.json`), and the
-nix-darwin readme of the locked revision recommends it because it ships an
+nix-darwin readme at that revision recommends it because it ships an
 uninstaller (`/nix/nix-installer uninstall`):
 
 ```sh
