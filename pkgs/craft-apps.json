@@ -55,15 +55,15 @@
   },
   "photocraft": {
     "repo": "storytold/photocraft",
-    "version": "0.23.1",
-    "linux": "sha256-Q4Ou9noHzDcK0lCm7WABUgXT5sRj+vP/Sw9nuBeMz8g=",
-    "darwin": "sha256-YGpSkXGIxl3HFwl4EYCg4yRODzt/QLL1uAFw6HNkQg0="
+    "version": "0.24.1",
+    "linux": "sha256-T7PFSMjBWQJS4XRzBlkljAO6MfEnKjP/FGaF03NyDU8=",
+    "darwin": "sha256-QvghYlNisz2ciHfor2YC78ivG6kSlj2+jcCxaMJiMQ0="
   },
   "solidcraft": {
     "repo": "tangency-labs/solidcraft",
-    "version": "0.54.1",
-    "linux": "sha256-cdP3rb866XG/uCF9Ns/eZWcI8iHQI9jj4UX3IchIVxE=",
-    "darwin": "sha256-kT2W0MPeLUrXtplMTHx8Qfsu6jIJyaRkyL8g71rkUNU="
+    "version": "0.56.0",
+    "linux": "sha256-+s/To5pvs+ZdZLEzqAr8UAHGq8lPi+PYFIrJ6ZtHv6g=",
+    "darwin": "sha256-NP2VRxZWd6wBfZqI/AeTxGAcjcUJMNo2F+aJpGMIkbg="
   },
   "soundcraft": {
     "repo": "storytold/soundcraft",

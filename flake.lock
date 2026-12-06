@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794908339,
-        "narHash": "sha256-0INbzEPGuUuwVw4eQNzip8q8WAbFHXkVT6kCTArYHWI=",
+        "lastModified": 1796482950,
+        "narHash": "sha256-T9oqd+B9xandzMa+TFwZ9faJWb5iEdE/RgVdGuO2PgY=",
         "owner": "Atlas-BES",
         "repo": "ardia-flake",
-        "rev": "6ff46b4bef531162ad38082505675532a1276931",
+        "rev": "b882369c35f3f65adfe24b4c2c2f8edfc0c2c2ba",
         "type": "github"
       },
       "original": {
@@ -68,11 +68,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796338628,
-        "narHash": "sha256-4+BFMI1XXRpu3BMzKTxiFIyQRA8nU3+T6vyOuI3qTek=",
+        "lastModified": 1796564390,
+        "narHash": "sha256-rNM45ShYdbc+7o2JSjCAeFlLLiDtUubjg6Btke/dOQc=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "9a46449ef731b81cec9f9f96f88a957bb10f429c",
+        "rev": "cb6f2f5c0ec704116d9d4477594e8a3f2532507b",
         "type": "github"
       },
       "original": {
@@ -129,11 +129,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796330045,
-        "narHash": "sha256-p8S/LTz+H6BP/wT2sgIuZNDuiTzDFl3NaOR9gJLsycE=",
+        "lastModified": 1796562205,
+        "narHash": "sha256-9EUn8jF9kltmjcynz6giqsi8AN5dbQYEeU4opnqBOew=",
         "owner": "punarinta",
         "repo": "make-slack-great-again",
-        "rev": "4545e8fb4c6ebcae8fcc84dfa125cab377f8f8ad",
+        "rev": "9381510b704bcc0d6924c190938acfac6711c0f1",
         "type": "github"
       },
       "original": {
@@ -149,11 +149,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796097184,
-        "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
+        "lastModified": 1796523853,
+        "narHash": "sha256-us7bWsz1Qd5gEaOZJKHCq27pdTbzyeg4hspXWum5Jhs=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
+        "rev": "63721512e2c96f940a270931d83ed79cc5e57497",
         "type": "github"
       },
       "original": {
@@ -322,11 +322,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796120470,
-        "narHash": "sha256-jvgVTooJlBasvZwsf8sRKxs9/OYAa8tpRJgW92SffKI=",
+        "lastModified": 1796562189,
+        "narHash": "sha256-0k9qDhBBmtW00gO8/4ad3su0YPDkk+fj4J8Dkh0DV+M=",
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
-        "rev": "c0113b3f4453fa7fce07ca27f881dce2669de2db",
+        "rev": "a14e0837b28bfcb8ba2fffde0f8d74a114a54cc9",
         "type": "github"
       },
       "original": {

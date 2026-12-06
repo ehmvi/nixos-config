@@ -47,21 +47,20 @@
     # libstdc++ ni libvulkan.
     (
       let
-        # 0.1.13 : classer (settle) un fil dont la machine dort marche, mis en
-        # attente puis envoye a la reconnexion (pingdotgg/t3code#24917, des 0.1.12).
+        # 0.1.14 : retour des quotas Antigravity via `agy usage` (pingdotgg/t3code#47750)
+        # et settle hors-ligne (pingdotgg/t3code#24917, des 0.1.12).
         # nixpkgs est reste a 0.1.8 : enlever version, src, pnpmDeps et
         # t3code-resource-monitor quand NixOS/nixpkgs#589125 arrive dans unstable.
-        version = "0.1.13";
+        version = "0.1.14";
         src = fetchFromGitHub {
           owner = "pingdotgg";
           repo = "t3code";
           tag = "v${version}";
-          hash = "sha256-Frk9YQmkR5MrIo0+eMmYqFkit/Y2tf3JkOXy1c6srbs=";
+          hash = "sha256-sR8dtnMN4GgSDIxpHf184n5LmclPPLGXsw+twSI/IlE=";
         };
         t3 = t3code.override {
           enableClaude = true;
           enableCodex = false;
-          # les images derriere un lien symbolique qui sort du workspace (docs/ d'un worktree) s'ouvrent
           t3code-unwrapped = t3code.unwrapped.overrideAttrs (old: {
             inherit version src;
             pnpmDeps = fetchPnpmDeps {
@@ -69,9 +68,10 @@
               inherit (old) pname pnpmWorkspaces;
               inherit version src;
               fetcherVersion = 5;
-              hash = "sha256-5ncmrXOIU3sxrB6XaauC/6PPL4YyHaUO62ST1y1O2B8=";
+              hash = "sha256-OOWOuXgI5fEcdAF+SjJnJW5waKB9vMxHHYk1JtesL1o=";
             };
-            patches = (old.patches or [ ]) ++ [ ../../pkgs/t3code-symlinked-workspace-images.patch ];
+            # vite.config.ts utilise deja "127.0.0.1" en amont des 0.1.14
+            postPatch = lib.replaceStrings [ "--replace-fail" ] [ "--replace-warn" ] (old.postPatch or "");
           });
           t3code-resource-monitor = t3code.resourceMonitor.overrideAttrs (old: {
             inherit version src;
