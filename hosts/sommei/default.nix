@@ -125,6 +125,8 @@ in
       # t3 code : interface pour les agents. cask par preference, comme les autres apps graphiques.
       # attention : pas de reglage claude/codex ici, il utilise ce qu'il trouve dans le path.
       "t3-code"
+      # hex (anomaly) : dictee vocale locale. le flake amont est linux seulement
+      "anomalyco/tap/hex"
       # godot 4.5, jdk 17 et le sdk android : modules/programs/godot-android.nix
     ];
   };

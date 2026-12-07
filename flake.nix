@@ -35,6 +35,13 @@
     # paquet qu'avec son nixpkgs (python verrouille par uv2nix, electron).
     # navi et games : sur darwin le paquet n'a pas de .app, sommei prend le cask.
     hermes-agent.url = "github:NousResearch/hermes-agent";
+    # hex (anomaly) : dictee vocale locale. le flake amont ne couvre que linux,
+    # donc games seulement ; sommei prend le cask. follows : l'amont le demande,
+    # sinon sa glibc est plus vieille que celle des pilotes vulkan.
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
