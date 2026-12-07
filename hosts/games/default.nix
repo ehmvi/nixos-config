@@ -59,7 +59,13 @@ in
     ../../modules/programs/docker.nix
     ../../modules/programs/remotion.nix
     ./rgb-off.nix
+    # hex : dictee vocale locale, paquet du flake amont construit en local (rust).
+    # les modeles se telechargent a part : hex model install. mise a jour :
+    # nix flake update hex.
+    inputs.hex.nixosModules.hex
   ];
+
+  programs.hex.enable = true;
 
   networking.hostName = "games";
   # shields-up reste enregistre par tailscaled. retirer le drapeau ne

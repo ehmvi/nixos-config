@@ -81,6 +81,27 @@
         "type": "github"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": "home-manager_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796619749,
+        "narHash": "sha256-tYUlQ+k1xNe6ADJ/3K6RJhH2Vgo8yNNDlwoGvSkIcu8=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "d8cd233ec6bac144f960e8fbfb8ab62f74781d01",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "hjem": {
       "inputs": {
         "nixpkgs": [
@@ -114,6 +135,27 @@
         "owner": "nix-community",
         "repo": "home-manager",
         "rev": "6750249c69969d09d952efaf3fab88a2bdac7ec6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager_2": {
+      "inputs": {
+        "nixpkgs": [
+          "hex",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796401240,
+        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
         "type": "github"
       },
       "original": {
@@ -283,6 +325,7 @@
       "inputs": {
         "ardia": "ardia",
         "hermes-agent": "hermes-agent",
+        "hex": "hex",
         "hjem": "hjem",
         "msga": "msga",
         "nix-darwin": "nix-darwin",
