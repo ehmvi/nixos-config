@@ -14,8 +14,11 @@ jobs:
   games:
     runs-on: games
     steps:
-      # meme sha que check.yml : data.forgejo.org reprend les tags de github
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # v4, pas la v7 de check.yml : depuis la v6, checkout range le jeton dans
+      # un fichier inclus par includeIf.gitdir. avec DynamicUser, le dossier du
+      # runner est un lien vers /var/lib/private : git compare le vrai chemin,
+      # l'include ne s'applique pas et le fetch demande un identifiant.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: just check
         run: just check
