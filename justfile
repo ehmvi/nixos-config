@@ -14,6 +14,17 @@ switch:
         sudo env NIX_REMOTE=daemon nixos-rebuild switch --flake {{flake}}#$(hostname); \
     fi
 
+# etat de l'auto-deploiement de cet hote (games)
+deploy-status:
+    @cat /var/lib/autodeploy/status 2>/dev/null || echo "autodeploy : pas encore lance"
+    @journalctl -u autodeploy -n 20 --no-pager -o cat
+
+# reprend l'auto-deploiement apres un `just switch` a la main : le systeme
+# en place devient la reference, puis main est applique au prochain passage
+resume:
+    readlink -f /nix/var/nix/profiles/system | sudo tee /var/lib/autodeploy/deployed >/dev/null
+    sudo systemctl start --no-block autodeploy
+
 # build seul, pas d'activation
 build:
     @if [ "$(uname)" = "Darwin" ]; then \

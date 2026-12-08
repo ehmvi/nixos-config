@@ -60,6 +60,8 @@ in
     ../../modules/programs/remotion.nix
     # runner forgejo : compile ce flake a chaque push (docs/ci.md)
     ../../modules/programs/forgejo-runner.nix
+    # applique main tout seul, en direct ou au prochain demarrage (docs/ci.md)
+    ../../modules/programs/autodeploy.nix
     ./rgb-off.nix
     # hex : dictee vocale locale, paquet du flake amont construit en local (rust).
     # les modeles se telechargent a part : hex model install. mise a jour :
