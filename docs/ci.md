@@ -32,6 +32,30 @@ Vérifier : `systemctl status forgejo-runner-games` est actif, et le runner appa
 
 Pour remplacer le runner : le supprimer dans Forgejo, en créer un autre, refaire les étapes 2 et 3.
 
+## Déploiement automatique sur games
+
+`modules/programs/autodeploy.nix` (logique dans `autodeploy.sh`). Toutes les 10 minutes, `games` récupère `main` depuis Forgejo et construit son système. Le build de la CI est déjà dans le store, donc en général rien ne compile. Puis :
+
+- **en direct** (`switch`) si rien ne bloque ;
+- **au prochain démarrage** (`boot`) si un jeu tourne (gamemode), ou si le switch redémarrerait `tailscaled` ou `NetworkManager` : ça couperait Moonlight et l'accès à distance ;
+- **en pause** si le système en place a été appliqué à la main (`just switch`) et n'est pas celui de `main`. La reprise est automatique dès que `main` donne le même système (le test a été poussé), ou avec `just resume`.
+
+Après un switch, `tailscaled` doit tourner et aucune unité ne doit être tombée. Sinon, retour à la version précédente, et ce commit n'est pas retenté. `boot.loader.systemd-boot.bootCounting` couvre l'autre cas : une génération qui ne démarre pas est abandonnée au profit de la précédente.
+
+`just deploy-status` affiche le dernier état et le journal.
+
+### Clé de déploiement (une fois)
+
+Le dépôt Forgejo est privé : `games` le lit avec une clé SSH en lecture seule, hors du dépôt. Sur `games`, dans nushell :
+
+```nu
+sudo install -d -m 700 /var/lib/secrets
+sudo ssh-keygen -t ed25519 -N "" -C autodeploy@games -f /var/lib/secrets/autodeploy-key
+sudo cat /var/lib/secrets/autodeploy-key.pub
+```
+
+Copier la clé publique affichée dans `https://forge.fyrr.me/ehmvi/nixos-config/settings/keys` → Ajouter une clé de déploiement, **sans** cocher l'accès en écriture. La clé d'hôte de Forgejo est déjà déclarée dans le module (`programs.ssh.knownHosts`).
+
 ## Sécurité
 
 Un job `games:host` exécute le code de la branche poussée sur `games`, sous un utilisateur systemd temporaire (`DynamicUser`). C'est acceptable parce que seul `ehmvi` pousse sur ce dépôt et que le runner n'est rattaché qu'à lui.
