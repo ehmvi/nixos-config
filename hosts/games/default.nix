@@ -58,6 +58,8 @@ in
     ../../modules/programs/ollama.nix
     ../../modules/programs/docker.nix
     ../../modules/programs/remotion.nix
+    # runner forgejo : compile ce flake a chaque push (docs/ci.md)
+    ../../modules/programs/forgejo-runner.nix
     ./rgb-off.nix
     # hex : dictee vocale locale, paquet du flake amont construit en local (rust).
     # les modeles se telechargent a part : hex model install. mise a jour :

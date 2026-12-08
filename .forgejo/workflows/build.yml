@@ -1,0 +1,24 @@
+# ci : construit le systeme de games sur games lui-meme (runner forgejo, label games).
+# check.yml (github) ne fait qu'evaluer les hotes ; ici le systeme est vraiment compile.
+# le resultat reste dans le store de games : l'auto-deploiement s'en servira.
+name: build
+
+on:
+  push:
+    branches:
+      - main
+      - "update/**"
+  workflow_dispatch:
+
+jobs:
+  games:
+    runs-on: games
+    steps:
+      # meme sha que check.yml : data.forgejo.org reprend les tags de github
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: just check
+        run: just check
+
+      - name: construire games
+        run: nix build --no-link --print-out-paths .#nixosConfigurations.games.config.system.build.toplevel
