@@ -295,6 +295,10 @@ if hostname == "games" then
             accel_profile = "flat",
         },
     })
+    -- hex (dictee vocale) : hyprland ignore la touche enregistree dans les
+    -- reglages de hex, il faut lier son raccourci global ici. pas d'alt : il
+    -- passe a l'appli et la colle part dans le menu des applis electron.
+    hl.bind("CTRL + SPACE", hl.dsp.global("anomaly.hex:dictation"))
 else
     -- acceleration facon macos : precise au ralenti, de plus en plus rapide avec la
     -- vitesse du doigt, sans le palier plat du profil adaptive de libinput.
