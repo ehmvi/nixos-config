@@ -136,6 +136,10 @@ in
   # remplace cette liste : elle serait ignoree ici.
   nixpkgs.config.allowInsecurePredicate = pkg: lib.getName pkg == "ventoy";
 
+  # mixxx : ses regles udev (uaccess) ouvrent les controleurs dj usb/hid
+  # a l'utilisateur connecte. sans elles, mixxx ne les voit qu'en root.
+  services.udev.packages = [ pkgs.mixxx ];
+
   system.stateVersion = "25.11";
   environment.systemPackages = [
     # blender sans cuda : cudaSupport = true compile depuis les sources, sans cache binaire
@@ -190,6 +194,8 @@ in
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio
+    # logiciel de dj (qt). libre, donc pris du cache binaire.
+    pkgs.mixxx
     # client torrent (qt). son .desktop prend les liens magnet et les .torrent.
     pkgs.qbittorrent
     # suivi du systeme. btm : processus, disques, reseau, temperatures.
