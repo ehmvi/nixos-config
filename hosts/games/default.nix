@@ -187,6 +187,10 @@ in
     # omp (oh my pi) : agent de code en terminal. le paquet nixpkgs est dans le cache,
     # le flake amont compilerait en local. etat dans ~/.omp.
     pkgs.omp
+    # opencode : agent de code (cli et app bureau). paquets nixpkgs dans le cache ;
+    # sommei prend la formule opencode-v2 et le cask.
+    pkgs.opencode
+    pkgs.opencode-desktop
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio

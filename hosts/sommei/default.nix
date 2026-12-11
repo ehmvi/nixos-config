@@ -114,6 +114,8 @@ in
       "mullvad-browser"
       "mullvad-vpn"
       "obsidian"
+      # opencode : app bureau officielle (cask). la cli vient de anomalyco/tap/opencode-v2 plus haut.
+      "opencode-desktop"
       # msga : client slack natif (c++), pas electron. non notarise : au premier
       # lancement, reglages > confidentialite et securite > "ouvrir quand meme".
       "punarinta/msga/msga"
