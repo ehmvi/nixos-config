@@ -162,6 +162,8 @@ in
     (callPackage ../../pkgs/mistral-vibe.nix { })
     # grok build : agent de code (grok, agent), comme sur games
     (callPackage ../../pkgs/grok-build.nix { })
+    # codex (openai) : agent de code en terminal, detecte par t3 code dans le path, comme sur games
+    codex
     # ladybird : pas de cask, le .dmg officiel (lie dans /Applications/Nix Apps)
     (callPackage ../../pkgs/ladybird-darwin.nix { })
   ];

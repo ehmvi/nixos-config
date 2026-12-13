@@ -11,6 +11,10 @@
   # uwsm demarre graphical-session.target. sans ca, xdg-desktop-portal
   # (requisite sur cette cible) echoue en "dependency failed"
   programs.hyprland.withUWSM = true;
+  # xdg-open passe par xdg-desktop-portal (NIXOS_XDG_OPEN_USE_PORTAL=1) : les applis
+  # en sandbox fhs comme steam (qui isole /tmp) ouvrent le navigateur sur l'hote, ou vit
+  # son SingletonSocket, au lieu de lancer une seconde instance qui casse le profil.
+  xdg.portal.xdgOpenUsePortal = true;
   programs.hyprlock.enable = true;
 
   # uwsm (prepare-env.sh) exporte XDG_MENU_PREFIX=hyprland-, mais personne ne fournit

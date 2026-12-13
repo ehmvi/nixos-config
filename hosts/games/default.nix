@@ -191,6 +191,9 @@ in
     # sommei prend la formule opencode-v2 et le cask.
     pkgs.opencode
     pkgs.opencode-desktop
+    # codex (openai) : agent de code en terminal, detecte par t3 code dans le path.
+    # paquet nixpkgs dans le cache, comme sur sommei. etat dans ~/.codex.
+    pkgs.codex
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio
