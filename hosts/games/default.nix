@@ -78,6 +78,23 @@ in
   services.tailscale.extraSetFlags = [ "--shields-up=false" ];
   # reveil a distance depuis le pi (wake-on-lan)
   networking.interfaces.eno1.wakeOnLan.enable = true;
+  # ssh depuis sommei, pour reprendre la main quand games est verrouille
+  # (moonlight ne montre alors qu'un ecran noir). cle seule, pas de root.
+  # openFirewall reste faux : le port 22 ne s'ouvre que sur tailscale0.
+  services.openssh = {
+    enable = true;
+    openFirewall = false;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
+  # cle ed25519 de sommei
+  users.users.${username}.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAyp/bRQFAe8wt11OeS9FOjwQjpaxp8f9Y+2NOxAeXSh"
+  ];
   # dual boot : la rtc reste en utc. côté windows, clé registre RealTimeIsUniversal = 1
   # git-lfs pour le depot de fichiers .blend, seulement sur games
   programs.git.lfs.enable = true;
