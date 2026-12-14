@@ -22,8 +22,6 @@ in
     forgejo-cli
     zoxide
     carapace
-    # optmem (memo) : memoire permanente partagee entre agents ia, epingle dans pkgs/optmem.nix
-    (callPackage ../../pkgs/optmem.nix { })
   ];
 
   # direnv + nix-direnv (actif par defaut) : un .envrc `use flake` charge le devshell

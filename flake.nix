@@ -100,6 +100,7 @@
             ./modules/shared/sops.nix
             ./modules/shared/t3code.nix
             ./modules/shared/ssh.nix
+            ./modules/shared/optmem.nix
             (if darwin then hjem.darwinModules.default else hjem.nixosModules.default)
           ]
           ++ modules;
