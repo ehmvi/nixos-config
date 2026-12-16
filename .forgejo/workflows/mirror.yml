@@ -1,5 +1,6 @@
 # ci : forgejo est le depot de reference, github n'est qu'un miroir.
-# chaque push reporte toutes les branches et tous les tags sur github.
+# chaque push reporte toutes les branches et tous les tags sur github, et y
+# supprime les branches qui n'existent plus sur forgejo.
 name: mirror
 
 on:
@@ -29,5 +30,6 @@ jobs:
         run: |
           git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes"
-          git push --force git@github.com:ehmvi/nixos-config.git 'refs/remotes/origin/*:refs/heads/*'
+          # --prune : une branche supprimee sur forgejo l'est aussi sur github
+          git push --force --prune git@github.com:ehmvi/nixos-config.git 'refs/remotes/origin/*:refs/heads/*'
           git push --force --tags git@github.com:ehmvi/nixos-config.git
