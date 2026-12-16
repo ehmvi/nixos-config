@@ -55,6 +55,17 @@ verifie passe "hook : signed-off-by humain" commit -m "feat: x" -m "Signed-off-b
 printf 'feat: x\n# ------------------------ >8 ------------------------\n Co-authored-by: X\n' >"$repo/msg"
 verifie passe "hook : diff de commit -v ignore" "$hooks/commit-msg" "$repo/msg"
 
+# pre-commit (gitleaks) : le faux jeton est assemble ici, pour que ce fichier
+# ne contienne jamais le motif entier (just scan le relirait dans l'historique)
+echo "rien de secret" >"$repo/propre.txt"
+git add propre.txt
+verifie passe "pre-commit : fichier sans secret" commit -m "feat: propre"
+printf 'token = "%s%s"\n' "ghp_" "4fT8kQ2mZ7xR1vB9nL3cW6yP0sJ5hD8gA2eK" >"$repo/fuite.txt"
+git add fuite.txt
+verifie refuse "pre-commit : jeton github indexe" commit -m "feat: fuite"
+git rm -q --cached fuite.txt
+rm "$repo/fuite.txt"
+
 git config --unset core.hooksPath
 verifie passe "ci : commits propres, fautes anterieures ignorees" politique
 

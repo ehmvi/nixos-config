@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# refuse un commit dont les changements indexes contiennent un secret (gitleaks).
+# `just scan` et la ci ne lisent que l'historique : la, le secret est deja
+# commite, et sur un depot public, il reste lisible meme apres suppression.
+# branche par `just hooks`. contournement volontaire : git commit --no-verify.
+set -euo pipefail
+
+if command -v gitleaks >/dev/null 2>&1; then
+    gitleaks=(gitleaks)
+else
+    # meme version que `just scan` : le nixpkgs du flake.lock
+    flake=$(cd "$(dirname "$0")/.." && pwd)
+    gitleaks=(nix run --option warn-dirty false --inputs-from "$flake" nixpkgs#gitleaks --)
+fi
+
+exec "${gitleaks[@]}" git --pre-commit --staged --redact --no-banner --log-level warn
