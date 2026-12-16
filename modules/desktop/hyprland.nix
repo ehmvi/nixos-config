@@ -43,7 +43,6 @@
 
   environment.systemPackages = with pkgs; [
     rofi
-    brightnessctl
     wayle
     hyprshot
     satty # annote une capture de zone (super+home)

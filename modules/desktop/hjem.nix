@@ -137,7 +137,6 @@ let
         halign = center
         valign = center
     }
-    ${hyprlockBattery}
   '';
 
   # panneau derriere l'heure, la date et le champ (option fyrr.hyprlock.panel).
@@ -155,23 +154,6 @@ let
         border_size = 2
         border_color = rgb(${hex theme.palette.surface0})
         zindex = -1
-    }
-  '';
-
-  # label de hyprlock propre au host (option fyrr.hyprlock, pour un portable).
-  # batterie : lue dans sysfs par le shell lui-meme (read), sans autre binaire,
-  # une fois par minute
-  hyprlockBattery = lib.optionalString (config.fyrr.hyprlock.battery != null) ''
-
-    label {
-        monitor =
-        text = cmd[update:60000] read c < /sys/class/power_supply/${config.fyrr.hyprlock.battery}/capacity && echo "󰁹 $c%"
-        color = rgb(${hex theme.palette.subtext0})
-        font_size = 12
-        font_family = JetBrainsMono Nerd Font
-        position = -30, 30
-        halign = right
-        valign = bottom
     }
   '';
 

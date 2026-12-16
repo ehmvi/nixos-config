@@ -3,7 +3,7 @@
 > [!NOTE]
 > This GitHub repository is a mirror of a self-hosted [Forgejo](https://forgejo.org) instance and may lag behind. It is a personal configuration tailored to specific hardware and is not intended to work out of the box.
 
-A single Nix flake managing two NixOS machines and one macOS (`nix-darwin`) machine, with native dotfiles symlinked from `config/` via [hjem](https://github.com/feel-co/hjem).
+A single Nix flake managing one NixOS desktop and one macOS (`nix-darwin`) laptop, with native dotfiles symlinked from `config/` via [hjem](https://github.com/feel-co/hjem).
 
 ## Hosts
 
@@ -24,7 +24,7 @@ A single Nix flake managing two NixOS machines and one macOS (`nix-darwin`) mach
 │   ├── shared/       # Nix settings and sops-nix wiring shared across OSes
 │   ├── core/         # Base NixOS system: boot, networking, zram, users, locale
 │   ├── desktop/      # Hyprland, SDDM, Wayle, audio, fonts, theming, hjem links
-│   ├── hardware/     # Intel, NVIDIA, Bluetooth, CoolerControl, SMART alerts
+│   ├── hardware/     # NVIDIA, Bluetooth, CoolerControl, SMART alerts
 │   └── programs/     # CLI, GUI apps, gaming, Spicetify, Sunshine, Ollama, Godot
 ├── pkgs/             # Custom packages and scripts outside nixpkgs
 ├── config/           # Native dotfiles linked into $HOME by hjem
