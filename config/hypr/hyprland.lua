@@ -662,3 +662,14 @@ hl.window_rule({
     size              = "monitor_w*0.25 monitor_h*0.25",
     move              = "monitor_w-window_w-20 monitor_h-window_h-20",
 })
+
+-- jeux : ni verrou ni ecran eteint tant qu'un jeu est en plein ecran.
+-- les jeux sdl et steam inhibent deja via d-bus, pas tous les jeux proton.
+-- fullscreen et pas always : un jeu en fenetre laisse la veille faire.
+-- pas de regle generique sur le plein ecran : une video en pause
+-- bloquerait le verrou.
+hl.window_rule({
+    name         = "games-idle-inhibit",
+    match        = { class = "^(steam_app_\\d+|gamescope)$" },
+    idle_inhibit = "fullscreen",
+})
