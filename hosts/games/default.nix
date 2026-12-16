@@ -221,10 +221,11 @@ in
     # client torrent (qt). son .desktop prend les liens magnet et les .torrent.
     pkgs.qbittorrent
     # suivi du systeme. btm : processus, disques, reseau, temperatures.
-    # nvtop : la rtx 4070. la config de btm est liee juste en dessous.
+    # nvtop : la rtx 4070 (nvtopPackages.nvidia est devenu nvtop, toutes cartes).
+    # la config de btm est liee juste en dessous.
     # les lanceurs remplacent le .desktop d'origine (meme nom de fichier).
     pkgs.bottom
-    pkgs.nvtopPackages.nvidia
+    pkgs.nvtop
     (monitorLauncher {
       name = "bottom";
       desktopName = "Bottom";
