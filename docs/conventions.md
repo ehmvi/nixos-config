@@ -7,7 +7,8 @@ regles pour les changements de ce depot.
 un sujet par pr, et un commit par changement logique.
 
 la branche part toujours d'un `origin/main` a jour. l'integration se fait
-uniquement en rebase-and-merge, jamais en squash.
+uniquement en rebase-and-merge, jamais en squash. forgejo n'accepte plus que
+le rebase (ou l'avance rapide), et supprime la branche apres le merge.
 
 un force-push reste limite a sa propre branche de pr, tant qu'elle n'est
 pas mergee. la commande est `git push --force-with-lease`. jamais
