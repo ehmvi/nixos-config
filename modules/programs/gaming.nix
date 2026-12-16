@@ -18,6 +18,12 @@
   programs.gamemode.enable = true;
   users.users.${username}.extraGroups = [ "gamemode" ];
 
+  # gamescope : compositeur par jeu (resolution, limite de fps, hdr), en option
+  # de lancement steam : `gamescope -W 2560 -H 1440 -- %command%`.
+  # hyprland envoie deja ses fenetres sur le workspace 6 (config/hypr/hyprland.lua).
+  # capSysNice reste faux : steam refuse un gamescope avec cette capacite.
+  programs.gamescope.enable = true;
+
   # ananicy-cpp : ajuste automatiquement les priorites (jeux, pipewire, compositeur
   # devant les taches de fond) sans toucher aux tensions ni aux limites thermiques.
   services.ananicy = {
