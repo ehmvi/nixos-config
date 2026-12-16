@@ -107,12 +107,35 @@
           ]
           ++ modules;
         };
+      # l'eval ne lit pas hyprland.lua : un champ inconnu ou une faute de frappe
+      # ne se voit qu'au login, quand la session casse. hyprland --verify-config
+      # le lit comme au demarrage, sans rien lancer, avec le hyprland de games
+      # et ses fichiers hjem (hyprland.lua et hypr-theme.lua).
+      hyprlandCheck =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          inherit (self.nixosConfigurations.games) config;
+          inherit (builtins.head (builtins.attrValues config.hjem.users)) files;
+        in
+        pkgs.runCommand "hyprland-config-check" { } ''
+          export HOME=$TMPDIR XDG_RUNTIME_DIR=$TMPDIR
+          cd $TMPDIR
+          cp ${files.".config/hypr/hyprland.lua".source} hyprland.lua
+          cp ${files.".config/hypr/hypr-theme.lua".source} hypr-theme.lua
+          ${config.programs.hyprland.package}/bin/Hyprland --verify-config -c $PWD/hyprland.lua | tee log
+          grep -q '^config ok$' log
+          touch $out
+        '';
     in
     {
       formatter = forAllSystems (system: treefmtEval.${system}.config.build.wrapper);
-      checks = forAllSystems (system: {
-        formatting = treefmtEval.${system}.config.build.check self;
-      });
+      checks = forAllSystems (
+        system:
+        {
+          formatting = treefmtEval.${system}.config.build.check self;
+        }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") { hyprland = hyprlandCheck; }
+      );
 
       devShells = forAllSystems (
         system:

@@ -1,4 +1,4 @@
-# ci : rejoue `just check` (format + lint + eval des 2 hosts), `just commits` (messages, merges)
+# ci : rejoue `just check` (format + lint + eval des 2 hosts + hyprland.lua), `just commits` (messages, merges)
 # et `just scan` (gitleaks) a chaque push
 name: check
 

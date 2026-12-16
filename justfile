@@ -52,6 +52,14 @@ check:
     nix build --no-link {{flake}}#checks.$(nix eval --impure --raw --expr 'builtins.currentSystem').formatting
     just lint
     just eval
+    just hypr
+
+# checks.hyprland du flake. paquet linux : rien a verifier sur sommei
+# verifie hyprland.lua avec hyprland --verify-config
+hypr:
+    @if [ "$(uname)" = "Linux" ]; then \
+        nix build --no-link {{flake}}#checks.x86_64-linux.hyprland; \
+    fi
 
 # teste le hook, puis refuse co-auteur, attribution ia et merge dans les commits recents
 commits rev="HEAD":
