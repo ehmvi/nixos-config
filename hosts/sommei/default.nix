@@ -2,6 +2,7 @@
 # macbook pro m1 — nix-darwin/daily driver
 {
   pkgs,
+  inputs,
   theme,
   username,
   ...
@@ -162,8 +163,9 @@ in
     (callPackage ../../pkgs/mistral-vibe.nix { })
     # grok build : agent de code (grok, agent), comme sur games
     (callPackage ../../pkgs/grok-build.nix { })
-    # codex (openai) : agent de code en terminal, detecte par t3 code dans le path, comme sur games
-    codex
+    # codex (openai) : agent de code en terminal, detecte par t3 code dans le path, comme sur games.
+    # pris dans llm-agents (cache numtide) : le canal unstable a du retard
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
     # ladybird : pas de cask, le .dmg officiel (lie dans /Applications/Nix Apps)
     (callPackage ../../pkgs/ladybird-darwin.nix { })
   ];

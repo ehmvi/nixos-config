@@ -144,9 +144,10 @@
     kdePackages.kdenlive
     # grok-bot : hors nixpkgs, appimage epingle dans pkgs/grok-bot.nix
     (callPackage ../../pkgs/grok-bot.nix { })
-    # hermes desktop (nous research) : electron, avec le runtime hermes du meme
-    # flake. l'etat reste dans ~/.hermes. sommei prend le cask.
-    inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.desktop
+    # hermes desktop (nous research) : electron, avec le runtime hermes-agent.
+    # pris dans llm-agents (cache numtide). l'etat reste dans ~/.hermes.
+    # sommei prend le cask.
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-desktop
   ];
 
   # bitwarden reecrit ~/.config/autostart tant que son option "start at login" est

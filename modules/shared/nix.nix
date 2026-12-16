@@ -12,6 +12,12 @@
       "nix-command"
       "flakes"
     ];
+    # cache de l'input llm-agents (codex, hermes desktop) : sans lui, ces
+    # paquets se compileraient en local. paquets signes par numtide.
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+    ];
   };
 
   nix.gc = {

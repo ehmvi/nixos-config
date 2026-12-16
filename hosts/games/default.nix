@@ -212,8 +212,9 @@ in
     pkgs.opencode
     pkgs.opencode-desktop
     # codex (openai) : agent de code en terminal, detecte par t3 code dans le path.
-    # paquet nixpkgs dans le cache, comme sur sommei. etat dans ~/.codex.
-    pkgs.codex
+    # pris dans llm-agents (cache numtide), comme sur sommei : le canal
+    # unstable a plusieurs versions de retard. etat dans ~/.codex.
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio

@@ -3,6 +3,11 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # llm-agents (numtide) : agents de code reconstruits chaque jour, servis par
+    # cache.numtide.com (cle dans modules/shared/nix.nix). ici codex et hermes
+    # desktop. pas de follows : son propre nixpkgs est celui de son cache.
+    # mise a jour : nix flake update llm-agents.
+    llm-agents.url = "github:numtide/llm-agents.nix";
     hjem = {
       url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,10 +36,6 @@
       url = "github:Atlas-BES/ardia-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # hermes : agent de nous research. pas de follows : l'amont ne teste son
-    # paquet qu'avec son nixpkgs (python verrouille par uv2nix, electron).
-    # games : sur darwin le paquet n'a pas de .app, sommei prend le cask.
-    hermes-agent.url = "github:NousResearch/hermes-agent";
     # hex (anomaly) : dictee vocale locale. le flake amont ne couvre que linux,
     # donc games seulement ; sommei prend le cask. follows : l'amont le demande,
     # sinon sa glibc est plus vieille que celle des pilotes vulkan.
