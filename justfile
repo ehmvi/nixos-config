@@ -33,6 +33,28 @@ build:
         nixos-rebuild build --flake {{flake}}#$(hostname); \
     fi
 
+# construit, puis compare le systeme en cours, celui du depot et celui du
+# prochain boot. s'ils different, liste les paquets qui changent. la sortie
+# du build ne s'affiche que s'il echoue
+# ce host suit-il le depot ?
+status:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! log=$(just build 2>&1); then printf '%s\n' "$log" >&2; exit 1; fi
+    running=$(readlink -f /run/current-system)
+    repo=$(readlink -f {{flake}}/result)
+    boot=$(readlink -f /nix/var/nix/profiles/system)
+    printf 'en cours      %s\ndepot         %s\nprochain boot %s\n' "$running" "$repo" "$boot"
+    if [ "$running" = "$repo" ] && [ "$boot" = "$repo" ]; then
+        echo "a jour : ce host est le depot, maintenant et apres un reboot"
+        exit 0
+    fi
+    if [ "$boot" != "$repo" ]; then echo "le prochain boot n'est pas le depot : just switch"; fi
+    if [ "$running" != "$repo" ]; then
+        echo "en cours -> depot :"
+        nix store diff-closures "$running" "$repo"
+    fi
+
 # formate tous les fichiers nix
 fmt:
     nix fmt

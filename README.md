@@ -52,6 +52,7 @@ just switch      # Rebuild and activate the current host (uses sudo)
 just build       # Build without activating
 just fmt         # Format all .nix files (nixfmt)
 just check       # CI gate: format check, statix, deadnix, darwin shellcheck, flake eval, hyprland.lua
+just status      # Build, then say whether this host runs the repo and what differs
 just doctor      # Read-only health check on the running host
 just update      # Update flake inputs and tracked GitHub release packages
 ```

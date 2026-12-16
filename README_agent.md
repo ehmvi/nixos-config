@@ -184,7 +184,8 @@ readlink -f /nix/var/nix/profiles/system     # what the next boot starts
 ```
 
 all three paths identical = the machine matches the repo now and will still
-match after a reboot. if a rebuild breaks booting, pick the previous generation
+match after a reboot. `just status` runs these and lists the packages that
+differ when they don't. if a rebuild breaks booting, pick the previous generation
 in the systemd-boot menu.
 
 secrets use `sops-nix`, and [docs/secrets.md](docs/secrets.md) (in French)
