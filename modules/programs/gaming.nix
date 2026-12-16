@@ -40,6 +40,8 @@
 
   environment.systemPackages = [
     pkgs.lutris
+    # gestionnaire de mods thunderstore (lethal company a plus de 4 : MoreCompany)
+    pkgs.r2modman
   ];
 
   # regles udev : manettes nintendo, souris xbab, clavier melgeek
