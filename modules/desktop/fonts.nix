@@ -10,6 +10,12 @@
     noto-fonts-color-emoji
     # police proportionnelle, pour les pages et les documents qui demandent sans-serif
     inter
+    # symboles : noto symbols 1 et 2, maths, et les autres ecritures de noto
+    noto-fonts
+    # icones nerd font seules ("Symbols Nerd Font", repli de wezterm)
+    nerd-fonts.symbols-only
+    # logo apple (U+F8FF) et glyphes sf symbols, voir pkgs/apple-fonts.nix
+    (callPackage ../../pkgs/apple-fonts.nix { })
   ];
 
   # polices par defaut de fontconfig. l'interface reste en jetbrains mono (gtk, qt,
