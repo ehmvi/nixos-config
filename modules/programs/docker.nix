@@ -8,6 +8,9 @@
   virtualisation.docker = {
     enable = true;
     enableOnBoot = false;
+    # json-file (le defaut) n'a pas de limite de taille. journald applique
+    # celle de modules/core/system.nix (256 mo). docker logs marche toujours.
+    daemon.settings.log-driver = "journald";
   };
 
   # genere la spec cdi du gpu (/var/run/cdi) et active cdi dans docker (>= 25).
