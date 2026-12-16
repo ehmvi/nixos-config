@@ -6,7 +6,8 @@ set -euo pipefail
 # dernier commit de main avant cette regle : l'historique d'avant reste tel quel.
 # deplacee apres les merges des pr #2 et #3 (libgen-mcp), deja dans main :
 # forgejo n'accepte plus que le rebase, voir docs/conventions.md.
-base=${COMMIT_BASE:-2a9455424a8e42e53c82e73b9c5a69e3d491eb71}
+# hash repris apres la reecriture de l historique (auteur unique, sans co-auteurs).
+base=${COMMIT_BASE:-3546764c782f860b7036c809c8862102c84ca116}
 rev=${1:-HEAD}
 hook=$(dirname "$0")/commit-msg
 echecs=0
