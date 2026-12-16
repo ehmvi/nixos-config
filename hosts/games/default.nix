@@ -88,6 +88,9 @@ in
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
+      # seul le compte principal peut se connecter, meme si un autre compte
+      # recevait un jour une cle. X11Forwarding est deja faux par defaut.
+      AllowUsers = [ username ];
     };
   };
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
