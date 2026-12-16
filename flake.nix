@@ -26,14 +26,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # ardia : navigateur chromium (barre laterale facon arc). binaire amont
-    # x86_64-linux seulement : navi et games. mise a jour : nix flake update ardia.
+    # x86_64-linux seulement : games. mise a jour : nix flake update ardia.
     ardia = {
       url = "github:Atlas-BES/ardia-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # hermes : agent de nous research. pas de follows : l'amont ne teste son
     # paquet qu'avec son nixpkgs (python verrouille par uv2nix, electron).
-    # navi et games : sur darwin le paquet n'a pas de .app, sommei prend le cask.
+    # games : sur darwin le paquet n'a pas de .app, sommei prend le cask.
     hermes-agent.url = "github:NousResearch/hermes-agent";
     # hex (anomaly) : dictee vocale locale. le flake amont ne couvre que linux,
     # donc games seulement ; sommei prend le cask. follows : l'amont le demande,
@@ -77,7 +77,7 @@
       treefmtEval = forAllSystems (
         system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
       );
-      # specialArgs, sops-nix et hjem sont communs aux 3 hosts. le module nixos ou
+      # specialArgs, sops-nix et hjem sont communs aux 2 hosts. le module nixos ou
       # darwin est choisi ici ; la config age est dans modules/shared/sops.nix.
       # les autres modules restent passes par l appelant.
       mkHost =
@@ -135,12 +135,6 @@
       );
 
       nixosConfigurations = {
-        navi = mkHost {
-          builder = nixpkgs.lib.nixosSystem;
-          username = "paul";
-          themeVariant = "ramiel-orange";
-          modules = [ ./hosts/navi/default.nix ];
-        };
         games = mkHost {
           builder = nixpkgs.lib.nixosSystem;
           username = "paul";

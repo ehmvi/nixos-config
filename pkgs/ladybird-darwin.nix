@@ -1,5 +1,5 @@
 # ladybird sur sommei : .dmg arm64 officiel (download.ladybird.org, pas de cask
-# homebrew). meme version que ladybird.nix, qui prend le .deb sur navi et games.
+# homebrew). meme version que ladybird.nix, qui prend le .deb sur games.
 # le dmg est en apfs : undmg ne le lit pas, 7zz si. -snld garde les liens
 # relatifs du bundle, -sns- evite que les xattrs deviennent des fichiers
 # « nom:flux » hors de la signature.

@@ -1,6 +1,6 @@
 # CI sur games (runner Forgejo)
 
-`check.yml` (GitHub) évalue les trois hôtes sans rien compiler. `.forgejo/workflows/build.yml` compile vraiment le système de `games`, sur `games` lui-même, à chaque push sur `main` ou sur une branche `update/...`. Le résultat reste dans le store de `games`.
+`check.yml` (GitHub) évalue les deux hôtes sans rien compiler. `.forgejo/workflows/build.yml` compile vraiment le système de `games`, sur `games` lui-même, à chaque push sur `main` ou sur une branche `update/...`. Le résultat reste dans le store de `games`.
 
 Le runner est déclaré dans `modules/programs/forgejo-runner.nix`. Son label `games:host` fait tourner les jobs directement sur l'hôte, sans conteneur, avec le Nix du système : les builds passent par le démon, donc en priorité CPU idle. Un seul job tourne à la fois.
 

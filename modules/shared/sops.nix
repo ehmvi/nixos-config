@@ -10,7 +10,7 @@
   # est fausse, et darwin n a pas environment.sessionVariables.
   config = lib.mkMerge [
     {
-      # meme chemin sur les 3 hosts : c est l exemple des deux modules sops-nix.
+      # meme chemin sur les 2 hosts : c est l exemple des deux modules sops-nix.
       sops.age.keyFile = "/var/lib/sops-nix/key.txt";
       sops.age.sshKeyPaths = [ ];
       sops.gnupg.sshKeyPaths = [ ];

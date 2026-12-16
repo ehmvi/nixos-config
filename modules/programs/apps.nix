@@ -40,7 +40,7 @@
     wezterm
     zed-editor
     # t3 code : interface pour les agents. claude code a la place de codex.
-    # gh et git restent. navi et games seulement (ce module n'est pas
+    # gh et git restent. games seulement (ce module n'est pas
     # importe par sommei, qui prend le cask).
     # la voix charge koffi et ggml par dlopen. le runpath d'electron ne
     # resout pas leurs dependances, d'ou "Voice input failed" sans

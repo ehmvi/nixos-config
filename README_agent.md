@@ -28,12 +28,11 @@ reflects where i was in the learning curve when i made it.
 
 | name | machine | platform | gpu | role |
 |---|---|---|---|---|
-| `navi` | thinkpad x1 carbon gen 12 (meteor lake) | nixos | intel arc (integrated) | laptop, learning machine |
 | `games` | asus tuf gaming h770-pro, i7-13700kf | nixos | nvidia rtx 4070 | desktop, gaming, dual boot with windows |
 | `sommei` | macbook pro (m1 pro) | nix-darwin (`aarch64-darwin`) | apple (integrated) | multimedia daily driver |
 
-per-host values in `hyprland.lua` are picked by reading `/etc/hostname`. the
-other per-host knobs are the `fyrr.*` options in `modules/desktop/options.nix`.
+`hyprland.lua` now holds only `games` values (monitor, flat mouse). the
+per-host knobs are the `fyrr.*` options in `modules/desktop/options.nix`.
 
 ### streaming from games to the mac
 
@@ -155,7 +154,7 @@ two habits worth keeping:
 ### rebuilding by hand
 
 ```sh
-# nixos (navi, games)
+# nixos (games)
 sudo nixos-rebuild switch --flake .#<hostname>
 
 # darwin (sommei) — activation has to run as root
@@ -215,7 +214,7 @@ nix, hjem, desktop and darwin pitfalls met in this repo:
 
 ## network
 
-`navi` keeps tailscale's shields-up on. `games` turns it off, so tailnet ACLs are
+shields-up is on by default in `modules/core/networking.nix`. `games` turns it off, so tailnet ACLs are
 the gate there, since `tailscaled` accepts traffic on `tailscale0` before the
 nixos firewall sees it. this repo doesn't configure the tailscale app on the mac.
 
@@ -225,7 +224,7 @@ what keeps each host light, and why: [docs/resources.md](docs/resources.md).
 
 ## known gaps
 
-- **no secrets yet.** `sops-nix` is wired on all three hosts, but no secret is
+- **no secrets yet.** `sops-nix` is wired on both hosts, but no secret is
   defined yet and the age recipients in `.sops.yaml` are still placeholders.
   workflow: `docs/secrets.md`.
 - **`just check` evaluates the hosts but does not build them**: a wrong option
@@ -236,8 +235,7 @@ what keeps each host light, and why: [docs/resources.md](docs/resources.md).
   breeze (qt) keeps its small rounded corners.
 - **git history carries several author names.** the current identity is
   declared in `config/git/config`, linked by hjem.
-- **no disk encryption.** `navi` uses plain ext4 and `games` uses btrfs,
-  neither with luks. encrypting means reformatting: back up, reinstall on luks,
+- **no disk encryption.** `games` uses btrfs without luks. encrypting means reformatting: back up, reinstall on luks,
   then `systemd-cryptenroll --tpm2-device=auto` to unlock at boot without a
   password.
 - **no declarative backups.** `restic` is only installed as a package on

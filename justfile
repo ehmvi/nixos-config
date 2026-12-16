@@ -62,9 +62,8 @@ commits rev="HEAD":
 hooks:
     git -C {{flake}} config core.hooksPath .githooks
 
-# évalue les 3 hosts sans rien construire : attrape options inexistantes et fautes de frappe
+# évalue les 2 hosts sans rien construire : attrape options inexistantes et fautes de frappe
 eval:
-    nix eval {{flake}}#nixosConfigurations.navi.config.system.build.toplevel.drvPath
     nix eval {{flake}}#nixosConfigurations.games.config.system.build.toplevel.drvPath
     nix eval {{flake}}#darwinConfigurations.sommei.config.system.build.toplevel.drvPath
 
@@ -143,17 +142,6 @@ doctor:
                     *) warn "gpu power limit = ${pl:-inconnu} W (attendu : 170 W)" ;;
                 esac
             fi
-        elif [ "$host" = "navi" ]; then
-            for bat in /sys/class/power_supply/BAT*; do
-                [ -r "$bat/charge_control_end_threshold" ] || continue
-                start=$(cat "$bat/charge_control_start_threshold" 2>/dev/null || echo "?")
-                end=$(cat "$bat/charge_control_end_threshold" 2>/dev/null || echo "?")
-                if [ "$start" = "75" ] && [ "$end" = "80" ]; then
-                    ok "batterie $(basename "$bat") : seuils ${start}/${end} %"
-                else
-                    warn "batterie $(basename "$bat") : seuils ${start}/${end} % (attendu : 75/80 %)"
-                fi
-            done
         fi
 
         wayle_log=$(find "$HOME/.local/state/wayle" -maxdepth 1 -name 'wayle-shell.*.log' 2>/dev/null | sort | tail -n1 || true)

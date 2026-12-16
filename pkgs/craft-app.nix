@@ -1,4 +1,4 @@
-# une app de la suite craft (anicraft, photocraft...) sur navi et games :
+# une app de la suite craft (anicraft, photocraft...) sur games :
 # tarball linux officiel (hors nixpkgs), meme forme pour toutes : bin/<app>,
 # bin/<app>-cli et share/ (entree de bureau, icones, types mime).
 # craft-app-darwin.nix prend le .dmg sur sommei. version et hash viennent de

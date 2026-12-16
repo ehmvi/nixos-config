@@ -196,7 +196,7 @@ in
     # lanceur de la suite craft (photocraft, filmcraft...). release linux officielle.
     (pkgs.callPackage ../../pkgs/artcraft-launcher.nix { })
     # figma n'a pas de client linux officiel : figma-linux est l'enveloppe electron
-    # non officielle. le patch de pincement hyprland reste sur navi (pave tactile).
+    # non officielle.
     pkgs.figma-linux
     # paper (paper.design), outil de design. .deb officiel, voir pkgs/paper-desktop.nix
     (pkgs.callPackage ../../pkgs/paper-desktop.nix { })
@@ -240,8 +240,7 @@ in
     })
   ];
 
-  # btm lit ~/.config/bottom/bottom.toml. le lien n'est que sur games :
-  # navi n'a pas le paquet. ses couleurs viennent de theme.nix (theme.render).
+  # btm lit ~/.config/bottom/bottom.toml. ses couleurs viennent de theme.nix (theme.render).
   hjem.users.${username}.files.".config/bottom/bottom.toml".text =
     theme.render ../../config/bottom/bottom.toml;
 }

@@ -1,5 +1,5 @@
 # module: programs/craft
-# suite craft d'artcraft, sur les 3 hosts (nixos et darwin). une entree de
+# suite craft d'artcraft, sur games et sommei (nixos et darwin). une entree de
 # pkgs/craft-apps.json par app : depot github, version, hash du tarball linux
 # et hash du dmg mac. `just bump-craft` (lance par `just update`) les avance.
 # solidcraft est une app communautaire (tangency-labs), les autres sont

@@ -22,7 +22,8 @@
   # contient `-i tailscale0 -j ACCEPT`. cet accept est final : nixos-fw
   # ne voit pas ce trafic. trustedInterfaces n'y change rien.
   # shields-up, lui, jette l'entrant dans tailscaled, avant l'interface.
-  # navi le garde. games le coupe : la le filtre, ce sont les acls du tailnet.
+  # actif par defaut pour un futur host. games le coupe : la le filtre, ce
+  # sont les acls du tailnet.
   # sommei n'a pas ce module (appli mac, hors de ce depot).
   services.tailscale = {
     enable = true;

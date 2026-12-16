@@ -2,7 +2,7 @@
 #
 # `variant` est le SEUL knob qui retourne toute la machine :
 #   "ramiel"        -> vert-noir + sarcelle, la palette du fond ramiel (defaut)
-#   "ramiel-orange" -> brun-noir + orange doux, palette fixe de ehmvi/ramiel (navi)
+#   "ramiel-orange" -> brun-noir + orange doux, palette fixe de ehmvi/ramiel
 #   "st-catherine"  -> noir lie-de-vin + or drape, la sainte catherine de marinari (games)
 #   "blood"         -> near-black + plum-rose sourd
 #   "copland"       -> ambre chaud, tube CRT copland-os (serial experiments lain)

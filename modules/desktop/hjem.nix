@@ -158,7 +158,7 @@ let
     }
   '';
 
-  # label de hyprlock propre au host (option fyrr.hyprlock, posee par navi).
+  # label de hyprlock propre au host (option fyrr.hyprlock, pour un portable).
   # batterie : lue dans sysfs par le shell lui-meme (read), sans autre binaire,
   # une fois par minute
   hyprlockBattery = lib.optionalString (config.fyrr.hyprlock.battery != null) ''
@@ -219,7 +219,6 @@ let
 
     -- games : en wayland natif, wezterm ne recoit pas le clavier virtuel de
     -- sunshine (stream moonlight). on passe par xwayland, seulement la.
-    -- navi reste en wayland natif : en scale 1.8, xwayland rend le texte flou.
     if wezterm.hostname() == 'games' then
       config.enable_wayland = false
     end
@@ -266,7 +265,7 @@ in
       ".config/matugen/templates/vesktop-colors.css".source =
         "${inputs.ramiel}/matugen/ramiel-colors.css";
 
-      # theme vesktop : st-catherine sur games, ramiel-orange sur navi, tous deux figes.
+      # theme vesktop : st-catherine sur games, ramiel-orange sur les autres variants, figes.
       # avec ramiel, matugen ecrit en plus ramiel-colors.theme.css, hors de hjem
       ".config/vesktop/themes/${vesktopTheme}" = {
         source = discordThemes.${vesktopTheme};
@@ -275,7 +274,7 @@ in
         clobber = true;
       };
 
-      # theme equibop : rose sur games, orange sur navi, pour distinguer les deux clients
+      # theme equibop : rose sur games, orange ailleurs, pour distinguer les deux clients
       # (pas de matugen ici, voulu). clobber : remplace une copie posee a la main
       ".config/equibop/themes/${equibopTheme}" = {
         source = discordThemes.${equibopTheme};

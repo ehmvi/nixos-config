@@ -90,7 +90,7 @@ in
       # pkgs/grok-build.nix plus bas : le cask grok-build suit l'ancien feed
       "cursor"
       # deepseek harness : app bureau officielle, se met a jour seule. le paquet nixpkgs
-      # (dsh), celui de navi et games, est linux seulement
+      # (dsh), celui de games, est linux seulement
       "deepseek-harness"
       "bitwarden"
       "ente-auth"
@@ -158,7 +158,7 @@ in
     wimlib
     just
     starship
-    # mistral vibe : agent de code (vibe, vibe-acp), comme sur navi et games
+    # mistral vibe : agent de code (vibe, vibe-acp), comme sur games
     (callPackage ../../pkgs/mistral-vibe.nix { })
     # grok build : agent de code (grok, agent), comme sur games
     (callPackage ../../pkgs/grok-build.nix { })
@@ -175,10 +175,10 @@ in
     files = {
       ".config/kitty/kitty.conf".source = ../../config/kitty/kitty.conf;
       ".config/kitty/theme.conf".text = theme.render ../../config/kitty/theme.conf;
-      # meme prompt et fastfetch que navi et games, couleurs de theme.nix
+      # meme prompt et fastfetch que games, couleurs de theme.nix
       ".config/fastfetch/config.jsonc".text = theme.render ../../config/fastfetch/config.jsonc;
       ".config/starship.toml".text = theme.render ../../config/starship/starship.toml;
-      # meme theme zed "theme.nix" que navi et games, a choisir une fois dans zed
+      # meme theme zed "theme.nix" que games, a choisir une fois dans zed
       ".config/zed/themes/theme-nix.json".text = theme.render ../../config/zed/theme.json;
       ".config/fish/config.fish".source = ../../config/fish/config.fish;
       ".config/git/config".source = ../../config/git/config;
@@ -236,7 +236,7 @@ in
   '';
 
   # caps lock ne verrouille plus les majuscules. il devient commande
-  # gauche, partout, comme super sur navi et games (kb_options caps:super
+  # gauche, partout, comme super sur games (kb_options caps:super
   # dans config/hypr/hyprland.lua, pour tous les claviers).
   # 0x700000039 caps lock, 0x7000000e3 left gui (commande / super).
   # hidutil tourne a chaque just switch, et encore au boot

@@ -52,8 +52,7 @@
 - **`TAG+="uaccess"` udev rules must sort before `73-seat-late.rules`.**
   `services.udev.extraRules` writes `99-local.rules`, too late, so the gaming
   rules ship as `70-gaming.rules` through `services.udev.packages`.
-- **workspaces are assigned in `hyprland.lua`**, the same file on navi
-  and games. no app starts with the session. a terminal stays on the
+- **workspaces are assigned in `hyprland.lua`**, no app starts with the session. a terminal stays on the
   current workspace. 1 is grok bot and mistral vibe. 2 is t3 code
   (`com.t3tools.T3Code`, or `t3code` from its `.desktop`). 3 has no rule. 4 is
   brave. 5 is vesktop, equibop and signal. 6 is games: steam or umu-proton

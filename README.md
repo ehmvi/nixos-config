@@ -9,7 +9,6 @@ A single Nix flake managing two NixOS machines and one macOS (`nix-darwin`) mach
 
 | Host | Hardware | Platform | GPU | Role |
 |---|---|---|---|---|
-| `navi` | ThinkPad X1 Carbon Gen 12 | NixOS (`x86_64-linux`) | Intel Arc | Laptop |
 | `games` | i7-13700KF, ASUS TUF H770-Pro | NixOS (`x86_64-linux`) | NVIDIA RTX 4070 | Desktop, gaming (dual-boot Windows) |
 | `sommei` | MacBook Pro M1 Pro | `nix-darwin` (`aarch64-darwin`) | Apple Silicon | Multimedia daily driver |
 
@@ -20,7 +19,7 @@ A single Nix flake managing two NixOS machines and one macOS (`nix-darwin`) mach
 ├── flake.nix         # Flake inputs, dev shell, and host definitions
 ├── theme.nix         # Single-source color palettes (ramiel, ramiel-orange, st-catherine, blood, copland, herbanium, lesende)
 ├── justfile          # Build, switch, lint, health check, and update tasks
-├── hosts/            # Per-machine entry points (navi, games, sommei)
+├── hosts/            # Per-machine entry points (games, sommei)
 ├── modules/
 │   ├── shared/       # Nix settings and sops-nix wiring shared across OSes
 │   ├── core/         # Base NixOS system: boot, networking, zram, users, locale
@@ -36,11 +35,11 @@ A single Nix flake managing two NixOS machines and one macOS (`nix-darwin`) mach
 
 - **Opt-in modules** — Each host imports only what it needs. Shared modules set defaults with `lib.mkDefault` so hosts override cleanly without `lib.mkForce`.
 - **Symlink-only dotfiles** — `hjem` links plain config files from `config/` directly into place instead of wrapping them in Home Manager modules.
-- **Unified theming** — `theme.nix` defines per-host palettes (`st-catherine` on `games`, `ramiel-orange` on `navi`, light `lesende` on `sommei`) and renders templated dotfiles at build time. When a variant is dynamic (`ramiel`), `matugen` handles runtime wallpaper colors for Hyprland, Rofi, Wayle, and Vesktop.
+- **Unified theming** — `theme.nix` defines per-host palettes (`st-catherine` on `games`, light `lesende` on `sommei`) and renders templated dotfiles at build time. When a variant is dynamic (`ramiel`), `matugen` handles runtime wallpaper colors for Hyprland, Rofi, Wayle, and Vesktop.
 
 ## Stack
 
-- **NixOS (`navi`, `games`)**: SDDM → Hyprland (Lua config), Wayle bar, Rofi, WezTerm, Nushell + Starship, PipeWire, Tailscale + Mullvad, zram swap. `games` adds Steam/Proton-GE, Sunshine (streaming to `sommei`), Spicetify, CoolerControl, and Ollama.
+- **NixOS (`games`)**: SDDM → Hyprland (Lua config), Wayle bar, Rofi, WezTerm, Nushell + Starship, PipeWire, Tailscale + Mullvad, zram swap. It adds Steam/Proton-GE, Sunshine (streaming to `sommei`), Spicetify, CoolerControl, and Ollama.
 - **macOS (`sommei`)**: `nix-darwin` for system preferences, `nix-homebrew` for GUI casks, Fish + Starship, Kitty, and a Nix-managed Godot 4.5 + Android SDK toolchain.
 - **Secrets**: `sops-nix` with per-host `age` keys (wired across all hosts; no secrets committed yet).
 

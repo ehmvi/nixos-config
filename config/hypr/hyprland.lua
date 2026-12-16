@@ -1,5 +1,3 @@
--- détecte la machine via /etc/hostname pour les réglages per-host
-local hostname = io.open("/etc/hostname"):read("*l")
 -- bordures : theme.nix (hypr-theme.lua). si le variant est dynamique, les couleurs
 -- extraites du fond par matugen (config/matugen/) passent devant. sinon le fichier
 -- matugen, meme reste d'un ancien variant, est ignore.
@@ -8,10 +6,6 @@ if theme.dynamic then
     local ok, wallTheme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/matugen-colors.lua")
     if ok then theme = wallTheme end
 end
-
--- scale moniteur : adapté à l'écran de chaque machine
-local monitorScale = hostname == "games" and 1.0 or 1.8
-local monitorMode = hostname == "games" and "2560x1440@360" or "preferred"
 
 -- this section tells hyprland how to set up your displays.
 -- "preferred" mode uses the native resolution, and "auto" position lets hyprland arrange monitors automatically.
@@ -22,9 +16,9 @@ local monitorMode = hostname == "games" and "2560x1440@360" or "preferred"
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "",
-    mode     = monitorMode,
+    mode     = "2560x1440@360",
     position = "auto",
-    scale    = monitorScale,
+    scale    = 1.0,
 })
 
 
@@ -244,8 +238,7 @@ hl.config({
 })
 
 
--- this section configures keyboard layout, mouse sensitivity, and touchpad behavior.
--- the gesture entry below sets up a 4-finger swipe to switch workspaces.
+-- this section configures keyboard layout and mouse sensitivity.
 ---------------
 ---- INPUT ----
 ---------------
@@ -253,7 +246,7 @@ hl.config({
 hl.config({
     input = {
         -- qwerty-fr (modules/desktop/sddm.nix) : qwerty us + accents sur altgr (alt droit).
-        -- une seule disposition sur les deux hotes, donc aucune bascule
+        -- une seule disposition, donc aucune bascule
         kb_layout = "us_qwerty-fr",
         kb_variant = "qwerty-fr",
         kb_model   = "",
@@ -266,62 +259,14 @@ hl.config({
         follow_mouse = 1,
 
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
-
-        -- touchpad reglé comme le trackpad du mac (sommei)
-        touchpad = {
-            natural_scroll = true,
-            -- clic a deux doigts = clic droit, n'importe ou sur le pave. sinon libinput
-            -- reserve un coin en bas a droite au clic droit (pas comme sur mac)
-            clickfinger_behavior = true,
-            -- glisser a trois doigts, comme TrackpadThreeFingerDrag sur sommei
-            drag_3fg = 1,
-            -- defaut 1.0 : trop rapide. ajuster sur navi
-            scroll_factor = 0.5,
-        },
+        accel_profile = "flat",
     },
 })
 
--- quatre doigts : trois doigts servent au glisser (drag_3fg), comme sur mac
-hl.gesture({
-    fingers = 4,
-    direction = "horizontal",
-    action = "workspace"
-})
-
-
-if hostname == "games" then
-    hl.config({
-        input = {
-            accel_profile = "flat",
-        },
-    })
-    -- hex (dictee vocale) : hyprland ignore la touche enregistree dans les
-    -- reglages de hex, il faut lier son raccourci global ici. pas d'alt : il
-    -- passe a l'appli et la colle part dans le menu des applis electron.
-    hl.bind("CTRL + SPACE", hl.dsp.global("anomaly.hex:dictation"))
-else
-    -- acceleration facon macos : precise au ralenti, de plus en plus rapide avec la
-    -- vitesse du doigt, sans le palier plat du profil adaptive de libinput.
-    -- le profil custom lit les unites brutes du capteur (pas des mm) : il faut donc la
-    -- resolution du touchpad, la derniere valeur de "0: [...]" sous absinfo dans
-    -- `sudo libinput record`. libinput ignore alors sensitivity
-    local touchpadUnitsPerMm = 12
-    -- pixels par mm de doigt selon la vitesse s (mm/s) : 7 au ralenti, ~20 a 100 mm/s,
-    -- ~40 sur un geste vif (le defaut libinput reste a ~10 jusqu'a 130 mm/s)
-    local function pxPerMm(s) return 7 + 36 * s * s / (s * s + 130 * 130) end
-    local stepMmPerS = 15
-    local points = {}
-    for i = 0, 40 do
-        local s = i * stepMmPerS
-        points[#points + 1] = string.format("%.4f", s * pxPerMm(s) / 1000)
-    end
-    hl.config({
-        input = {
-            accel_profile = string.format("custom %.4f %s",
-                touchpadUnitsPerMm * stepMmPerS / 1000, table.concat(points, " ")),
-        },
-    })
-end
+-- hex (dictee vocale) : hyprland ignore la touche enregistree dans les
+-- reglages de hex, il faut lier son raccourci global ici. pas d'alt : il
+-- passe a l'appli et la colle part dans le menu des applis electron.
+hl.bind("CTRL + SPACE", hl.dsp.global("anomaly.hex:dictation"))
 
 -- keybindings map key combinations to actions like launching apps, closing windows, or switching workspaces.
 -- mainmod is set to super (the windows key) and used as the prefix for most shortcuts.
@@ -369,7 +314,7 @@ for _, dir in ipairs({ "left", "right", "up", "down" }) do
 end
 
 -- r : sous-map de redimensionnement. les fleches changent la taille par
--- pas de 40 px (20 px reste minuscule a l'echelle 1.8 de navi), echap ou
+-- pas de 40 px, echap ou
 -- entree en sortent. tant qu'on y est, tous les autres binds sont inactifs.
 -- wayle n'affiche plus le mode de raccourcis : le compositeur signale la
 -- sous-map active tant qu'on n'en est pas sorti.
@@ -488,14 +433,6 @@ hl.window_rule({
     no_focus = true,
 })
 
-hl.window_rule({
-    -- electron (figma-linux) defile bien plus vite que le reste au touchpad
-    name  = "figma-slow-scroll",
-    match = { class = "(?i).*figma.*" },
-
-    scroll_touchpad = 0.15,
-})
-
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
@@ -549,7 +486,7 @@ end)
 -- envoie la fenetre active dans le scratchpad, sans la suivre.
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:term", follow = false }))
 
--- plan (games, et navi : ce fichier est partage). silent : la fenetre
+-- plan. silent : la fenetre
 -- part sur le workspace sans y changer le focus.
 -- 1 grok et vibe. 2 t3 code.
 -- 3 rien. 4 brave. 5 social. 6 jeux. 7 lanceurs de jeux.
