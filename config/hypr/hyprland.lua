@@ -295,6 +295,12 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("sel=$(cliphist list | rofi -dmenu -display-columns 2) && [ -n \"$sel\" ] && printf '%s\\n' \"$sel\" | cliphist decode | wl-copy"))
 hl.bind(mainMod .. " + SHIFT + DELETE", hl.dsp.exec_cmd("wl-copy --clear; cliphist wipe"))
 
+-- garder l'ecran eveille : bascule l'inhibiteur de veille de wayle, sans
+-- duree (jusqu'au prochain appui). bloque verrou et ecran eteint. le module
+-- n'est pas dans la barre : une notification de hyprland affiche 2 s ce que
+-- toggle repond (Enabled ou Disabled).
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd('hyprctl notify 1 2000 0 "keep-awake: $(wayle idle toggle --indefinite)"'))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
