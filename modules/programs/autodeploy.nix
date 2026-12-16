@@ -30,6 +30,15 @@ let
   };
 in
 {
+  # le depot vient de pi5 par tailscale serve, et le script lit l'etat de
+  # tailscaled (GATED_UNITS) : sans tailscale, chaque passage echouerait.
+  assertions = [
+    {
+      assertion = config.services.tailscale.enable;
+      message = "modules/programs/autodeploy.nix demande services.tailscale.enable (depot sur pi5 via tailscale).";
+    }
+  ];
+
   systemd.services.autodeploy = {
     description = "applique le dernier commit de main";
     wants = [ "network-online.target" ];

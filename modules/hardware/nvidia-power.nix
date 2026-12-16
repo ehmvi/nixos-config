@@ -4,6 +4,19 @@
 { config, ... }:
 
 {
+  # 170 w est regle pour la rtx 4070 de games, avec le pilote de nvidia.nix.
+  # importe ailleurs, nvidia-smi -pl echouerait ou brimerait une autre carte.
+  assertions = [
+    {
+      assertion = config.networking.hostName == "games";
+      message = "modules/hardware/nvidia-power.nix fixe 170 w pour la rtx 4070 : games seulement.";
+    }
+    {
+      assertion = builtins.elem "nvidia" config.services.xserver.videoDrivers;
+      message = "modules/hardware/nvidia-power.nix demande le pilote nvidia (modules/hardware/nvidia.nix).";
+    }
+  ];
+
   # garde le pilote chargé en permanence, sinon la limite peut être perdue
   hardware.nvidia.nvidiaPersistenced = true;
 
