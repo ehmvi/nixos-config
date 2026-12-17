@@ -28,6 +28,8 @@
     kdePackages.kimageformats # webp, avif, heif, jxl
     imv
     mpv
+    # memento : lecteur video base sur mpv pour le japonais. sommei prend memento-darwin.nix
+    memento
     sioyek # lecteur pdf, pilote au clavier
     super-productivity # taches et suivi du temps. sommei prend le cask
     obs-studio

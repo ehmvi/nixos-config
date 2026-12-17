@@ -178,6 +178,8 @@ in
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
     # ladybird : pas de cask, le .dmg officiel (lie dans /Applications/Nix Apps)
     (callPackage ../../pkgs/ladybird-darwin.nix { })
+    # memento : lecteur video pour le japonais, pas de cask, le .zip officiel
+    (callPackage ../../pkgs/memento-darwin.nix { })
   ];
 
   # hjem — declarative dotfiles
