@@ -46,7 +46,6 @@
 
   environment.systemPackages = [
     pkgs.lutris
-    (pkgs.callPackage ../../pkgs/slippi-launcher.nix { })
     # gestionnaire de mods thunderstore (lethal company a plus de 4 : MoreCompany)
     pkgs.r2modman
   ];
