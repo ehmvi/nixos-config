@@ -30,7 +30,8 @@
     mpv
     # memento : lecteur video base sur mpv pour le japonais. sommei prend memento-darwin.nix
     memento
-    sioyek # lecteur pdf, pilote au clavier
+    # darkline : lecteur et editeur pdf natif (app bureau et cli). sommei prend darkline-darwin.nix
+    (callPackage ../../pkgs/darkline.nix { })
     super-productivity # taches et suivi du temps. sommei prend le cask
     obs-studio
     ente-auth
@@ -197,8 +198,8 @@
       "audio/webm"
     ] (_: "mpv.desktop")
     // {
-      # pdf : sioyek
-      "application/pdf" = "sioyek.desktop";
+      # pdf : darkline
+      "application/pdf" = "anomaly.darkline.desktop";
       # texte brut et markdown : zed (evite qu'onlyoffice prenne text/markdown)
       "text/plain" = "dev.zed.Zed.desktop";
       "text/markdown" = "dev.zed.Zed.desktop";

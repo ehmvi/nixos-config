@@ -202,6 +202,7 @@ update:
     nix flake update
     -just bump-release pkgs/artcraft-launcher.nix
     -just bump-craft
+    -just bump-darkline
     -just bump-ladybird
     -just bump-paper
     -just bump-cursor
@@ -273,6 +274,58 @@ bump-grok-build:
     sed -E -i.bak "${args[@]}" "$file"
     rm "$file.bak"
     echo "grok-build : $current -> $version"
+
+# passe pkgs/darkline.nix et pkgs/darkline-darwin.nix a la derniere release
+# d'anomaly (stable si publiee, sinon dev). version et sha256 viennent des
+# manifestes json : rien a telecharger.
+bump-darkline:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    linux_file="{{flake}}/pkgs/darkline.nix"
+    darwin_file="{{flake}}/pkgs/darkline-darwin.nix"
+    jq="$(nix build --no-link --print-out-paths --inputs-from {{flake}} nixpkgs#jq.bin)/bin/jq"
+    base="https://anoma.ly/release/darkline"
+    channel="stable"
+    status=$(curl -sSL -o /dev/null -w '%{http_code}' "$base/desktop/stable.json" || true)
+    if [ "$status" = "404" ]; then
+        channel="dev"
+    elif [ "$status" != "200" ]; then
+        echo "darkline : stable.json injoignable (HTTP ${status:-none})" >&2
+        exit 1
+    fi
+    desktop=$(curl -sSfL "$base/desktop/$channel.json")
+    cli=$(curl -sSfL "$base/cli/$channel.json")
+    version=$("$jq" -r '.release.version // empty' <<<"$desktop")
+    cli_version=$("$jq" -r '.release.version // empty' <<<"$cli")
+    if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?$ ]] || [ "$version" != "$cli_version" ]; then
+        echo "darkline : versions inattendues (desktop=$version cli=$cli_version)" >&2
+        exit 1
+    fi
+    current_linux=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$linux_file")
+    current_darwin=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$darwin_file")
+    if [ "$version" = "$current_linux" ] && [ "$version" = "$current_darwin" ]; then
+        echo "darkline : deja en $version ($channel)"
+        exit 0
+    fi
+    deb_hex=$("$jq" -r '.release.targets["linux-x64-deb"].sha256 // empty' <<<"$desktop")
+    app_hex=$("$jq" -r '.release.targets["macos-arm64"].sha256 // empty' <<<"$desktop")
+    cli_hex=$("$jq" -r '.release.targets["macos-arm64"].sha256 // empty' <<<"$cli")
+    for hex in "$deb_hex" "$app_hex" "$cli_hex"; do
+        if ! [[ "$hex" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "darkline $version : sha256 manquant ou invalide" >&2
+            exit 1
+        fi
+    done
+    sed -E -i.bak \
+        -e "s|^( *version = \").*(\";)$|\\1$version\\2|" \
+        -e "s|^( *debSha256 = \").*(\";)$|\\1$deb_hex\\2|" "$linux_file"
+    rm "$linux_file.bak"
+    sed -E -i.bak \
+        -e "s|^( *version = \").*(\";)$|\\1$version\\2|" \
+        -e "s|^( *appSha256 = \").*(\";)$|\\1$app_hex\\2|" \
+        -e "s|^( *cliSha256 = \").*(\";)$|\\1$cli_hex\\2|" "$darwin_file"
+    rm "$darwin_file.bak"
+    echo "darkline : $current_linux -> $version ($channel)"
 
 # passe pkgs/ladybird.nix et pkgs/ladybird-darwin.nix a la derniere release.
 # version et sha256 mac viennent de download.ladybird.org/releases.json, le

@@ -180,6 +180,8 @@ in
     (callPackage ../../pkgs/ladybird-darwin.nix { })
     # memento : lecteur video pour le japonais, pas de cask, le .zip officiel
     (callPackage ../../pkgs/memento-darwin.nix { })
+    # darkline : lecteur et editeur pdf natif (app bureau et cli), pas de cask
+    (callPackage ../../pkgs/darkline-darwin.nix { })
   ];
 
   # hjem — declarative dotfiles
@@ -247,6 +249,15 @@ in
 
     # recharge les fenetres kitty deja ouvertes apres mise a jour de theme.conf
     pkill -USR1 -u ${username} -x kitty >/dev/null 2>&1 || true
+
+    # darkline comme lecteur pdf par defaut (com.adobe.pdf). lsregister l'enregistre
+    # des le premier switch, avant que duti ne change l'association.
+    darklineApp="/Applications/Nix Apps/Darkline.app"
+    if [ -d "$darklineApp" ]; then
+      sudo --user=${username} -- /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$darklineApp" >/dev/null 2>&1 || true
+      sudo --user=${username} -- ${pkgs.duti}/bin/duti -s anomaly.darkline com.adobe.pdf all >/dev/null 2>&1 \
+        || echo "sommei : association pdf darkline non appliquee" >&2
+    fi
   '';
 
   # caps lock ne verrouille plus les majuscules. il devient commande
