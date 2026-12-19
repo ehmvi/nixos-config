@@ -195,6 +195,65 @@ scan:
 bump input:
     nix flake update {{input}}
 
+# choisit le commit de main, un tag (v0.1.0) ou un hash complet sans publier de release
+bump-bubbleton ref="main":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    repo=https://github.com/ehmvi/Bubbleton
+    ref={{quote(ref)}}
+    if [[ $ref == main ]]; then
+        rev=$(git ls-remote --exit-code "$repo.git" refs/heads/main | cut -f1)
+    elif [[ $ref =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+        # pour un tag annote, garder le commit et non l'objet tag
+        rev=$(git ls-remote --exit-code "$repo.git" "refs/tags/$ref" "refs/tags/$ref^{}" |
+            awk '/\^\{\}$/ { peeled=$1 } { tag=$1 } END { print peeled ? peeled : tag }')
+    else
+        rev=$ref
+    fi
+    [[ $rev =~ ^[0-9a-f]{64}$ ]] || { echo "attendu : main, vX.Y.Z ou un commit complet" >&2; exit 1; }
+    url="$repo/archive/$rev.tar.gz"
+    if ! grep -Fq "$url" flake.nix || ! grep -Fq "$url" flake.lock; then
+        # verifier l'archive avant de toucher au flake
+        nix flake prefetch "$url" >/dev/null
+        backup=$(mktemp -d)
+        trap 'rm -rf "$backup"' EXIT
+        cp flake.nix flake.lock "$backup/"
+        sed -E "s|https://github[.]com/ehmvi/Bubbleton/archive/[0-9a-f]{64}[.]tar[.]gz|$url|" flake.nix > "$backup/new.nix"
+        grep -Fq "$url" "$backup/new.nix"
+        cp "$backup/new.nix" flake.nix
+        if ! nix flake lock; then
+            cp "$backup/"{flake.nix,flake.lock} .
+            exit 1
+        fi
+    fi
+    echo "bubbleton $rev"
+
+# compare la config, le lanceur systeme et le processus audio sans couper le micro
+bubbleton-status:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rev=$(sed -nE 's|.*ehmvi/Bubbleton/archive/([0-9a-f]{64})[.]tar[.]gz.*|\1|p' flake.nix)
+    pkg=$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.bubbleton.packages.x86_64-linux.default.outPath')
+    echo "Config : $rev"
+    if [[ $(readlink -f /run/current-system/sw/bin/bubbleton) != "$pkg/bin/bubbleton" ]]; then
+        echo "La version installee differe de la config. Lance just switch."
+    else
+        echo "La version installee correspond a la config."
+    fi
+    for pid in $(pgrep -u "$USER" -ix bubbleton || true); do
+        if [[ $(readlink "/proc/$pid/exe") == "$pkg/bin/bubbleton" ]]; then
+            echo "Bubbleton ($pid) utilise la version de la config."
+        else
+            echo "Bubbleton ($pid) utilise un autre binaire."
+        fi
+    done
+
+# installe la revision choisie sur games puis laisse l'utilisateur relancer le mixeur
+bubbleton ref="main":
+    @just bump-bubbleton {{quote(ref)}}
+    @just switch
+    @echo "Quitte Bubbleton via File > Quit Bubbleton puis relance-le depuis Rofi."
+
 # le `-` devant chaque bump laisse continuer si un depot amont tombe (404,
 # release cassee) : l erreur s affiche, le paquet garde sa version.
 # met a jour tous les inputs et les paquets suivis sur les releases github

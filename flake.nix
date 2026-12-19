@@ -39,9 +39,9 @@
     };
     # bubbleton : mixeur audio live et hote VST2/VST3 (pipewire/jack). le depot
     # est en git sha256 : le schema github: rejette les revs de 64 caracteres,
-    # d'ou l'archive tarball du tag. mise a jour : nix flake update bubbleton.
+    # d'ou l'archive immuable du commit choisi par `just bump-bubbleton`.
     bubbleton = {
-      url = "https://github.com/ehmvi/Bubbleton/archive/refs/tags/v0.1.0.tar.gz";
+      url = "https://github.com/ehmvi/Bubbleton/archive/aa19e0e71e98ac824a8bc7f2ffb595f78098e904f6b17ce8aca6ac2bdc331bc7.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {

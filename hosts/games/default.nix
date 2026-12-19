@@ -219,7 +219,7 @@ in
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio
     # mixeur audio live et hote VST2/VST3 (pipewire/jack), paquet du flake amont
-    # construit en local (rust). mise a jour : nix flake update bubbleton.
+    # construit en local (rust). mise a jour via `just bump-bubbleton`.
     inputs.bubbleton.packages.${pkgs.stdenv.hostPlatform.system}.default
     # plugins vst3 pour le traitement micro dans bubbleton (eq, compresseur, rnnoise).
     # lies dans /run/current-system/sw/lib/vst3, scanne par defaut par bubbleton.
