@@ -221,6 +221,10 @@ in
     # mixeur audio live et hote VST2/VST3 (pipewire/jack), paquet du flake amont
     # construit en local (rust). mise a jour : nix flake update bubbleton.
     inputs.bubbleton.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # plugins vst3 pour le traitement micro dans bubbleton (eq, compresseur, rnnoise).
+    # lies dans /run/current-system/sw/lib/vst3, scanne par defaut par bubbleton.
+    pkgs.lsp-plugins
+    pkgs.rnnoise-plugin.vst3
     # client torrent (qt). son .desktop prend les liens magnet et les .torrent.
     pkgs.qbittorrent
     # suivi du systeme. btm : processus, disques, reseau, temperatures.
@@ -244,6 +248,24 @@ in
       icon = "nvtop";
     })
   ];
+
+  # micro virtuel pipewire pour la sortie traitee de bubbleton (samson q2u sur ur22c).
+  # apparait comme "Bubbleton Mic" dans les apps et en sortie jack dans bubbleton.
+  services.pipewire.extraConfig.pipewire."99-bubbleton-mic" = {
+    "context.objects" = [
+      {
+        factory = "adapter";
+        args = {
+          "factory.name" = "support.null-audio-sink";
+          "node.name" = "bubbleton-mic";
+          "node.description" = "Bubbleton Mic";
+          "media.class" = "Audio/Source/Virtual";
+          "audio.position" = "FL,FR";
+          "monitor.passthrough" = true;
+        };
+      }
+    ];
+  };
 
   # btm lit ~/.config/bottom/bottom.toml. ses couleurs viennent de theme.nix (theme.render).
   hjem.users.${username}.files.".config/bottom/bottom.toml".text =
