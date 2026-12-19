@@ -14,11 +14,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ladybird";
-  version = "2026.50.2";
+  version = "2026.51.1";
 
   src = fetchurl {
     url = "https://download.ladybird.org/macos/${finalAttrs.version}/ladybird-${finalAttrs.version}-macOS-arm64.dmg";
-    hash = "sha256-fExuopk+Pw9Jq/nwH15CMBPyFdfPwCXm0djtIiGdzAw=";
+    hash = "sha256-eng0sV6gsvZcm+JnmfWA79rl1is2LUW8+VaVqUlhKwk=";
   };
 
   nativeBuildInputs = [ _7zz ];

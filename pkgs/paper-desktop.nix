@@ -51,13 +51,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "paper-desktop";
-  version = "0.5.19";
+  version = "0.5.20";
   # identifiant de build todesktop, dans le nom du fichier amont
-  build = "261113wtgdq1unn";
+  build = "261216k8c31fnyo";
 
   src = fetchurl {
     url = "https://download.todesktop.com/2601167vjw8xe/paper-desktop-${finalAttrs.version}-build-${finalAttrs.build}-amd64.deb";
-    hash = "sha256-HJtG+WAh8zm2tV4GjWjXJvIT7aw9Lb3IP8gU34u7MH8=";
+    hash = "sha256-gfPCpGZll8v/coDbkeeQircg0fvAIgwuUKMNX1FbWOI=";
   };
 
   nativeBuildInputs = [
