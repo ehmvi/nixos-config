@@ -199,6 +199,8 @@ in
       ".config/fish/config.fish".source = ../../config/fish/config.fish;
       ".config/git/config".source = ../../config/git/config;
       "Library/Application Support/zen/Profiles/default/user.js".source = ../../config/zen/user.js;
+      # memento : sous-titres et audio japonais, comme sur games. pas de mpv a partager ici
+      "Library/Preferences/memento/mpv.conf".source = ../../config/memento/mpv.conf;
     };
   };
 

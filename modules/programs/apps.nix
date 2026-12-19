@@ -4,14 +4,11 @@
   pkgs,
   lib,
   inputs,
+  theme,
   ...
 }:
 
 {
-  # ardia : navigateur chromium, paquet et action polkit fournis par le flake amont
-  imports = [ inputs.ardia.nixosModules.default ];
-  programs.ardia.enable = true;
-
   environment.systemPackages = with pkgs; [
     bitwarden-desktop
     brave
@@ -27,9 +24,35 @@
     kdePackages.kdegraphics-thumbnailers # pdf, ps, raw
     kdePackages.kimageformats # webp, avif, heif, jxl
     imv
-    mpv
-    # memento : lecteur video base sur mpv pour le japonais. sommei prend memento-darwin.nix
-    memento
+    # mpv avec scripts (uosc, thumbfast, mpris) + yt-dlp pour les flux web
+    (mpv.override {
+      scripts = with mpvScripts; [
+        uosc
+        thumbfast
+        mpris
+      ];
+    })
+    yt-dlp
+    # memento : lecteur video base sur mpv pour le japonais. sommei prend memento-darwin.nix.
+    # meme kdeglobals que le reste du bureau, avec le bleu du theme a la place de l'accent,
+    # pour ne pas le confondre avec mpv (uosc garde l'accent). le dossier passe devant
+    # /etc/xdg ; ~/.config/kdeglobals ne porte pas de couleurs.
+    (symlinkJoin {
+      name = "memento-${memento.version}";
+      paths = [ memento ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/memento --prefix XDG_CONFIG_DIRS : ${
+          writeTextDir "kdeglobals" (
+            theme.render (
+              builtins.toFile "kdeglobals-memento" (
+                builtins.replaceStrings [ "@accent" ] [ "@blue" ] (builtins.readFile ../../config/kde/kdeglobals)
+              )
+            )
+          )
+        }
+      '';
+    })
     # darkline : lecteur et editeur pdf natif (app bureau et cli). sommei prend darkline-darwin.nix
     (callPackage ../../pkgs/darkline.nix { })
     super-productivity # taches et suivi du temps. sommei prend le cask
@@ -116,7 +139,7 @@
     # via le registre acp). connexion par navigateur = forfait mistral, pas de cle api.
     (callPackage ../../pkgs/mistral-vibe.nix { })
     # vibe est une tui : ce lanceur l'ouvre dans wezterm, classe vibe, que
-    # hyprland envoie sur le workspace 1 (config/hypr/hyprland.lua).
+    # hyprland envoie sur le workspace 2 (config/hypr/hyprland.lua).
     # sans --always-new-process, wezterm reutilise son processus et ignore --class.
     (makeDesktopItem {
       name = "mistral-vibe";

@@ -66,6 +66,7 @@ icon-bg-color = "bg-base"
 
 [modules.hyprland-workspaces]
 min-workspace-count = 3
+show-special = false
 active-indicator = "underline"
 active-color = "accent"
 occupied-color = "fg-muted"

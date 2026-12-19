@@ -30,17 +30,18 @@
       url = "github:punarinta/make-slack-great-again";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # ardia : navigateur chromium (barre laterale facon arc). binaire amont
-    # x86_64-linux seulement : games. mise a jour : nix flake update ardia.
-    ardia = {
-      url = "github:Atlas-BES/ardia-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # hex (anomaly) : dictee vocale locale. le flake amont ne couvre que linux,
     # donc games seulement ; sommei prend le cask. follows : l'amont le demande,
     # sinon sa glibc est plus vieille que celle des pilotes vulkan.
     hex = {
       url = "github:anomalyco/hex";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # bubbleton : mixeur audio live et hote VST2/VST3 (pipewire/jack). le depot
+    # est en git sha256 : le schema github: rejette les revs de 64 caracteres,
+    # d'ou l'archive tarball du tag. mise a jour : nix flake update bubbleton.
+    bubbleton = {
+      url = "https://github.com/ehmvi/Bubbleton/archive/refs/tags/v0.1.0.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {

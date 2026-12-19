@@ -218,6 +218,9 @@ in
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio
+    # mixeur audio live et hote VST2/VST3 (pipewire/jack), paquet du flake amont
+    # construit en local (rust). mise a jour : nix flake update bubbleton.
+    inputs.bubbleton.packages.${pkgs.stdenv.hostPlatform.system}.default
     # client torrent (qt). son .desktop prend les liens magnet et les .torrent.
     pkgs.qbittorrent
     # suivi du systeme. btm : processus, disques, reseau, temperatures.

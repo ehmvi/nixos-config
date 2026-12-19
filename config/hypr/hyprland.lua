@@ -490,68 +490,105 @@ end)
 -- envoie la fenetre active dans le scratchpad, sans la suivre.
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:term", follow = false }))
 
--- plan. silent : la fenetre
--- part sur le workspace sans y changer le focus.
--- 1 grok et vibe. 2 t3 code.
--- 3 rien. 4 brave. 5 social. 6 jeux. 7 lanceurs de jeux.
--- 10 suivi.
+-- plan. silent : la fenetre part sur le workspace sans y changer le focus.
+-- 1 web. 2 code et agents. 3 social. 4-5 libres (etabli, etude, ad-hoc).
+-- 6 jeux. 7 lanceurs. 8 capture et studio. 9 fond (musique, torrents). 10 suivi.
 
--- workspace 1. grok-bot est la classe du .desktop embarque.
+-- workspace 1 : web. brave et ladybird.
 hl.window_rule({
-    name      = "assign-grok-workspace",
-    match     = { class = "^(grok-bot)$" },
+    name      = "assign-brave-workspace",
+    match     = { class = "^(brave-browser)$" },
     workspace = "1 silent",
 })
 
--- vibe : tui lancee dans wezterm avec la classe vibe (lanceur dans
--- modules/programs/apps.nix).
 hl.window_rule({
-    name      = "assign-vibe-workspace",
-    match     = { class = "^(vibe)$" },
+    name      = "assign-ladybird-workspace",
+    match     = { class = "^(org\\.ladybird\\.Ladybird)$" },
     workspace = "1 silent",
 })
 
--- workspace 2 : t3 code. la fenetre pose com.t3tools.T3Code, le
--- .desktop annonce t3code (StartupWMClass) : on prend les deux.
+-- workspace 2 : code et agents. t3 code pose com.t3tools.T3Code, son .desktop
+-- annonce t3code (StartupWMClass). vibe et deepseek-harness sont des tui dans
+-- wezterm avec leur propre classe (modules/programs/apps.nix).
 hl.window_rule({
     name      = "assign-t3code-workspace",
     match     = { class = "^(com\\.t3tools\\.T3Code|t3code)$" },
     workspace = "2 silent",
 })
 
--- workspace 4 : brave. la classe est celle du paquet (brave-browser).
 hl.window_rule({
-    name      = "assign-brave-workspace",
-    match     = { class = "^(brave-browser)$" },
-    workspace = "4 silent",
+    name      = "assign-opencode-workspace",
+    match     = { class = "^(ai\\.opencode\\.desktop|OpenCode)$" },
+    workspace = "2 silent",
 })
 
--- workspace 5 : social. vesktop et equibop : StartupWMClass du
--- paquet, et la casse minuscule que la fenetre wayland pose souvent.
--- signal : StartupWMClass = signal.
+hl.window_rule({
+    name      = "assign-grok-workspace",
+    match     = { class = "^(grok-bot)$" },
+    workspace = "2 silent",
+})
+
+hl.window_rule({
+    name      = "assign-hermes-workspace",
+    match     = { class = "^([Hh]ermes(-desktop)?)$" },
+    workspace = "2 silent",
+})
+
+hl.window_rule({
+    name      = "assign-vibe-workspace",
+    match     = { class = "^(vibe)$" },
+    workspace = "2 silent",
+})
+
+hl.window_rule({
+    name      = "assign-deepseek-harness-workspace",
+    match     = { class = "^(deepseek-harness)$" },
+    workspace = "2 silent",
+})
+
+-- workspace 3 : social. vesktop et equibop : StartupWMClass du paquet, et la
+-- casse minuscule que la fenetre wayland pose souvent.
 hl.window_rule({
     name      = "assign-vesktop-workspace",
     match     = { class = "^([Vv]esktop)$" },
-    workspace = "5 silent",
+    workspace = "3 silent",
 })
 
 hl.window_rule({
     name      = "assign-equibop-workspace",
     match     = { class = "^([Ee]quibop)$" },
-    workspace = "5 silent",
+    workspace = "3 silent",
 })
 
 hl.window_rule({
     name      = "assign-signal-workspace",
     match     = { class = "^(signal)$" },
-    workspace = "5 silent",
+    workspace = "3 silent",
+})
+
+hl.window_rule({
+    name      = "assign-msga-workspace",
+    match     = { class = "^([Mm]sga)$" },
+    workspace = "3 silent",
+})
+
+hl.window_rule({
+    name      = "assign-mumble-workspace",
+    match     = { class = "^(info\\.mumble\\.Mumble|[Mm]umble)$" },
+    workspace = "3 silent",
+})
+
+hl.window_rule({
+    name      = "assign-simplex-workspace",
+    match     = { class = "^(chat\\.simplex\\.app|chat-simplex-desktop-MainKt|simplex-chat-desktop)$" },
+    workspace = "3 silent",
 })
 
 -- workspace 6 : les jeux, reconnus a la classe, pas au titre.
 -- steam_app_<id> : fenetre d'un jeu steam. steam_app_default : jeu lance
--- hors steam via umu-proton / lutris. gamescope : un jeu lance dessous
--- (le paquet n'est pas installe, la classe suffit). un jeu wine classique
--- (classe <jeu>.exe) n'a aucune de ces classes et reste sur le workspace courant.
+-- hors steam via umu-proton / lutris. gamescope : jeu lance dessous.
+-- un jeu wine classique (classe <jeu>.exe) n'a aucune de ces classes et
+-- reste sur le workspace courant.
 hl.window_rule({
     name      = "assign-steam-game-workspace",
     match     = { class = "^steam_app_(\\d+|default)$" },
@@ -564,9 +601,13 @@ hl.window_rule({
     workspace = "6 silent",
 })
 
--- workspace 7 : les lanceurs. le client steam, lutris, et battle.net
--- (lance par lutris sous wine, classe battle.net.exe). heroic n'est
--- pas installe, pas de regle.
+hl.window_rule({
+    name      = "assign-sm64coopdx-workspace",
+    match     = { class = "^(sm64coopdx)$" },
+    workspace = "6 silent",
+})
+
+-- workspace 7 : les lanceurs et gestionnaires de mods.
 hl.window_rule({
     name      = "assign-steam-workspace",
     match     = { class = "^([Ss]team)$" },
@@ -575,7 +616,7 @@ hl.window_rule({
 
 hl.window_rule({
     name      = "assign-lutris-workspace",
-    match     = { class = "^(net.lutris.Lutris|[Ll]utris)$" },
+    match     = { class = "^(net\\.lutris\\.Lutris|[Ll]utris)$" },
     workspace = "7 silent",
 })
 
@@ -583,6 +624,68 @@ hl.window_rule({
     name      = "assign-battlenet-workspace",
     match     = { class = "^([Bb]attle\\.net(\\.exe)?)$" },
     workspace = "7 silent",
+})
+
+hl.window_rule({
+    name      = "assign-prismlauncher-workspace",
+    match     = { class = "^(org\\.prismlauncher\\.PrismLauncher|PrismLauncher)$" },
+    workspace = "7 silent",
+})
+
+hl.window_rule({
+    name      = "assign-r2modman-workspace",
+    match     = { class = "^([Rr]2modman)$" },
+    workspace = "7 silent",
+})
+
+-- workspace 8 : capture et studio (obs a cote des jeux, plus audio/video/3d).
+hl.window_rule({
+    name      = "assign-obs-workspace",
+    match     = { class = "^(com\\.obsproject\\.Studio|obs)$" },
+    workspace = "8 silent",
+})
+
+hl.window_rule({
+    name      = "assign-bitwig-workspace",
+    match     = { class = "^(com\\.bitwig\\.BitwigStudio|Bitwig Studio)$" },
+    workspace = "8 silent",
+})
+
+hl.window_rule({
+    name      = "assign-kdenlive-workspace",
+    match     = { class = "^(org\\.kde\\.kdenlive|kdenlive)$" },
+    workspace = "8 silent",
+})
+
+hl.window_rule({
+    name      = "assign-handbrake-workspace",
+    match     = { class = "^(fr\\.handbrake\\.ghb|ghb)$" },
+    workspace = "8 silent",
+})
+
+hl.window_rule({
+    name      = "assign-losslesscut-workspace",
+    match     = { class = "^([Ll]ossless[Cc]ut)$" },
+    workspace = "8 silent",
+})
+
+hl.window_rule({
+    name      = "assign-blender-workspace",
+    match     = { class = "^([Bb]lender)$" },
+    workspace = "8 silent",
+})
+
+-- workspace 9 : fond (musique et telechargements).
+hl.window_rule({
+    name      = "assign-spotify-workspace",
+    match     = { class = "^([Ss]potify)$" },
+    workspace = "9 silent",
+})
+
+hl.window_rule({
+    name      = "assign-qbittorrent-workspace",
+    match     = { class = "^(org\\.qbittorrent\\.qBittorrent|qbittorrent)$" },
+    workspace = "9 silent",
 })
 
 -- workspace 10 : suivi du pc. btm et nvtop sont des programmes de
@@ -604,7 +707,7 @@ hl.window_rule({
 
 hl.window_rule({
     name      = "assign-coolercontrol-workspace",
-    match     = { class = "^(org.coolercontrol.CoolerControl)$" },
+    match     = { class = "^(org\\.coolercontrol\\.CoolerControl)$" },
     workspace = "10 silent",
 })
 
@@ -655,7 +758,7 @@ hl.window_rule({
 
 -- picture in picture de brave, en bas a droite et epingle. la regle
 -- assign-brave-workspace la vise aussi : workspace = "unset" annule son
--- "4 silent", la fenetre s'ouvre sur le workspace courant.
+-- "1 silent", la fenetre s'ouvre sur le workspace courant.
 hl.window_rule({
     name              = "brave-picture-in-picture",
     match             = { class = "^(brave-browser)$", title = "^(Picture in picture)$" },
@@ -674,6 +777,6 @@ hl.window_rule({
 -- bloquerait le verrou.
 hl.window_rule({
     name         = "games-idle-inhibit",
-    match        = { class = "^(steam_app_\\d+|gamescope)$" },
+    match        = { class = "^(steam_app_(\\d+|default)|gamescope|sm64coopdx)$" },
     idle_inhibit = "fullscreen",
 })

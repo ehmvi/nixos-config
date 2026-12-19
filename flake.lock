@@ -1,25 +1,5 @@
 {
   "nodes": {
-    "ardia": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796482950,
-        "narHash": "sha256-T9oqd+B9xandzMa+TFwZ9faJWb5iEdE/RgVdGuO2PgY=",
-        "owner": "Atlas-BES",
-        "repo": "ardia-flake",
-        "rev": "b882369c35f3f65adfe24b4c2c2f8edfc0c2c2ba",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Atlas-BES",
-        "repo": "ardia-flake",
-        "type": "github"
-      }
-    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -35,6 +15,23 @@
         "ref": "7.0.15",
         "repo": "brew",
         "type": "github"
+      }
+    },
+    "bubbleton": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797685870,
+        "narHash": "sha256-MLD1E39LRVOmUVnIUOolvwdxEFm+ytJzsEJKYMm/slw=",
+        "type": "tarball",
+        "url": "https://github.com/ehmvi/Bubbleton/archive/refs/tags/v0.1.0.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/ehmvi/Bubbleton/archive/refs/tags/v0.1.0.tar.gz"
       }
     },
     "bun2nix": {
@@ -95,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797271559,
-        "narHash": "sha256-LOee1srlgjHqhJfh9E0ebCQgapHBGbvreFTl1l9MU/Q=",
+        "lastModified": 1797613588,
+        "narHash": "sha256-bZ2cT18ZHty/N3WzOlSA8+WczFqRotHGtBQ2ghr22lk=",
         "owner": "anomalyco",
         "repo": "hex",
-        "rev": "7df2434e07c26fda6e4caecd70d9f5a1c0e11100",
+        "rev": "13901d721779c2f3f61764520f1e4f24e94a5374",
         "type": "github"
       },
       "original": {
@@ -157,11 +154,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797417168,
-        "narHash": "sha256-9rLlMG/7QfJX3/jfY4Pcw+LwRQSejqrda++hTE7+9to=",
+        "lastModified": 1797597011,
+        "narHash": "sha256-4sg7DfKQmSZuhx3QFCCiKb2En+0GtFQ7ZxTDH7EtRN8=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "95787d2e992a3d33f8908542d1dc873c72012e02",
+        "rev": "42cab1c1feb37d6cb2d29e65a0d8fc0138753202",
         "type": "github"
       },
       "original": {
@@ -177,11 +174,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797172461,
-        "narHash": "sha256-DXtvcQNmag1cnonf7z1Y4/6AnCvMMbKsXSgRRzRxxbQ=",
+        "lastModified": 1797536122,
+        "narHash": "sha256-PbdSweZUqOJ/gpSHv8oNdBv/jtP/kCqOkefcjcTJSrU=",
         "owner": "punarinta",
         "repo": "make-slack-great-again",
-        "rev": "b49fc855692e9999a6c4953e5772c19f6b679bc8",
+        "rev": "b46259047a7a5a35e8f6cefee79e583de1db80ab",
         "type": "github"
       },
       "original": {
@@ -197,11 +194,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797252359,
-        "narHash": "sha256-22TZjBtGy9roGhrz1kd/8Q8opk70P/y2jgX/uFmaJ30=",
+        "lastModified": 1797468427,
+        "narHash": "sha256-HVb6hf9ZKZqFM4t+FsRSGw7o5kDUiDBu3b0m8f62pRc=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "d49c4bc6b6e59b49a0096e8b3c53346c9d9af18a",
+        "rev": "6243c96409db44b509eb82bd0fefb04944c30bea",
         "type": "github"
       },
       "original": {
@@ -247,11 +244,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -279,7 +276,7 @@
     },
     "root": {
       "inputs": {
-        "ardia": "ardia",
+        "bubbleton": "bubbleton",
         "hex": "hex",
         "hjem": "hjem",
         "llm-agents": "llm-agents",
