@@ -140,6 +140,9 @@ in
       "t3-code"
       # hex (anomaly) : dictee vocale locale. le flake amont est linux seulement
       "anomalyco/tap/hex"
+      # utm : vm (qemu + virtualization.framework), pour essayer nixos aarch64-linux
+      # avant un eventuel dual boot aurora
+      "utm"
       # godot 4.5, jdk 17 et le sdk android : modules/programs/godot-android.nix
     ];
   };
