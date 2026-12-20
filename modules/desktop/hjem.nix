@@ -184,6 +184,8 @@ let
         kb_layout = ${builtins.toJSON config.fyrr.hyprland.keyboardLayout},
         kb_variant = ${builtins.toJSON config.fyrr.hyprland.keyboardVariant},
         alt_launchers = ${builtins.toJSON config.fyrr.hyprland.altLaunchers},
+        -- vm utm : agent spice de session (presse-papiers partage avec macos)
+        spice_agent = ${builtins.toJSON config.services.spice-vdagentd.enable},
         -- vrai : hyprland.lua prefere les couleurs du fond (matugen-colors.lua)
         dynamic = ${if theme.dynamic then "true" else "false"},
         active_border = "rgb(${hex theme.accentHex})",

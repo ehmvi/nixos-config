@@ -51,6 +51,12 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("wl-paste --watch cliphist store")
     -- montage auto des cles usb, icone seulement quand un support est la
     hl.exec_cmd("udiskie --automount --notify --smart-tray")
+    -- vm utm : spice-vdagentd (systeme) ne suffit pas, il faut aussi l'agent de
+    -- session. son autostart xdg ne part pas sous hyprland. il passe par xwayland,
+    -- que hyprland relie au presse-papiers wayland.
+    if host.spice_agent then
+        hl.exec_cmd("spice-vdagent")
+    end
     -- seulement la session : aucune appli ne part au login, pas meme un terminal.
 end)
 
