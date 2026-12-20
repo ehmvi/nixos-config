@@ -145,7 +145,6 @@ carry these over by hand, from the old mac or a backup:
 | ssh config | `~/.ssh/config` | |
 | `~/.gitconfig` | home | sits beside the hjem-managed `~/.config/git/config`. git reads it last, so its `user.name`, `user.email`, `credential.helper`, `core.editor` and lfs filters win. fold what matters into `config/git/config`, or copy it |
 | sops age keys | `/var/lib/sops-nix/key.txt`, `~/.config/sops/age/keys.txt` | neither exists yet: `.sops.yaml` still has placeholders. once they exist, carry both. see [secrets.md](secrets.md) (in french) |
-| neovim | `~/.config/nvim` | lazyvim, not managed by hjem |
 | zed | `~/.config/zed/settings.json` | the theme is in the repo, the settings aren't |
 | karabiner | `~/.config/karabiner` | the app is installed by hand too, and needs its driver approved |
 | cmux | `~/.config/cmux` | `cmux.json`, `settings.json` |

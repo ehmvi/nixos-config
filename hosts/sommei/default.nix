@@ -156,7 +156,6 @@ in
     cmux
     age
     tree
-    neovim
     fastfetch
     screenfetch
     ffmpeg
