@@ -285,6 +285,10 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("power-menu"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+if host.alt_launchers then
+    hl.bind("ALT + E", hl.dsp.exec_cmd(fileManager))
+    hl.bind("ALT + SPACE", hl.dsp.exec_cmd(menu))
+end
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))

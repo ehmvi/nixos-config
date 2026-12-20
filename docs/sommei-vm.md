@@ -16,6 +16,8 @@ sudo nixos-rebuild test --impure --flake .#sommei-vm
 
 If the console or the old Plasma greeter remains after a successful rebuild, run `sudo systemctl restart display-manager` from the text console. This closes any active graphical session. Log into SDDM as `vm`. The session uses Hyprland with UWSM, Wayle and the St Catherine palette. Caps Lock acts as Super when the guest receives it. Try Super+Q for WezTerm, Super+Space for Rofi and Super+E for Dolphin.
 
+Capture input with the cursor button in the UTM toolbar. When Command acts as Super, Command+S toggles the drop-down terminal. If Command+E or Command+Space has no effect, the VM also binds Option+E to Dolphin and Option+Space to Rofi.
+
 Check the session in WezTerm.
 
 ```sh

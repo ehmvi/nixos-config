@@ -183,6 +183,7 @@ let
         monitor_mode = ${builtins.toJSON config.fyrr.hyprland.monitorMode},
         kb_layout = ${builtins.toJSON config.fyrr.hyprland.keyboardLayout},
         kb_variant = ${builtins.toJSON config.fyrr.hyprland.keyboardVariant},
+        alt_launchers = ${builtins.toJSON config.fyrr.hyprland.altLaunchers},
         -- vrai : hyprland.lua prefere les couleurs du fond (matugen-colors.lua)
         dynamic = ${if theme.dynamic then "true" else "false"},
         active_border = "rgb(${hex theme.accentHex})",

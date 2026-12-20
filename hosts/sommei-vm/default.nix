@@ -27,5 +27,7 @@
   services.desktopManager.plasma6.enable = lib.mkForce false;
   services.qemuGuest.enable = true;
   services.spice-vdagentd.enable = true;
+  # dans utm, certaines combinaisons avec commande n'arrivent pas jusqu'au bureau
+  fyrr.hyprland.altLaunchers = true;
   fyrr.wayle.monitor = "Virtual-1";
 }

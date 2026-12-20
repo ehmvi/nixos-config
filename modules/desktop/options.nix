@@ -37,6 +37,7 @@ in
     default = config.services.xserver.xkb.variant;
     description = "variante XKB de la session Hyprland";
   };
+  options.fyrr.hyprland.altLaunchers = lib.mkEnableOption "raccourcis Alt pour Dolphin et Rofi";
 
   options.fyrr.wallpapers = {
     desktop = lib.mkOption {
