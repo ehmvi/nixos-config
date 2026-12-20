@@ -125,6 +125,6 @@ cycling-interval-mins = 1440
 cycling-same-image = true
 
 [[wallpaper.monitors]]
-name = "DP-1"
-wallpaper = "/home/paul/.config/hypr/wallpaper.png"
+name = "@monitor@"
+wallpaper = "@wallpaper@"
 fit-mode = "fill"

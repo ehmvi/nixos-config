@@ -16,6 +16,7 @@ in
 {
   environment.systemPackages = with pkgs; [
     tmux
+    starship
     just
     gh
     # fj : cli forgejo, t3 code en a besoin pour creer les pull requests sur forge.fyrr.me
@@ -30,6 +31,7 @@ in
   programs.direnv.enable = true;
 
   programs.nushell.autoloads = [
+    (nuAutoload "starship" "${lib.getExe pkgs.starship} init nu")
     # z <motif> saute vers un dossier deja visite (zi demanderait fzf, absent)
     (nuAutoload "zoxide" "${lib.getExe pkgs.zoxide} init nushell")
     # completions de centaines de commandes externes (git, nix, systemctl...).

@@ -102,6 +102,10 @@ in
   # git-lfs pour le depot de fichiers .blend, seulement sur games
   programs.git.lfs.enable = true;
   fyrr.wayle.configFile = ../../config/wayle/config-games.toml;
+  fyrr.wayle.monitor = "DP-1";
+  fyrr.hyprland.monitorMode = "2560x1440@360";
+  fyrr.hyprland.keyboardLayout = "us_qwerty-fr";
+  fyrr.hyprland.keyboardVariant = "qwerty-fr";
   # fond du bureau : sainte catherine (onorio marinari), recadre en 2560x1440
   fyrr.wallpapers.desktop = ./wallpaper.jpg;
   # hyprlock et sddm : la galerie de leopold-guillaume (david teniers), recadree en 2560x1440.

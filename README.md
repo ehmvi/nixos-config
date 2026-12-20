@@ -11,6 +11,7 @@ A single Nix flake managing one NixOS desktop and one macOS (`nix-darwin`) lapto
 |---|---|---|---|---|
 | `games` | i7-13700KF, ASUS TUF H770-Pro | NixOS (`x86_64-linux`) | NVIDIA RTX 4070 | Desktop, gaming (dual-boot Windows) |
 | `sommei` | MacBook Pro M1 Pro | `nix-darwin` (`aarch64-darwin`) | Apple Silicon | Multimedia daily driver |
+| [`sommei-vm`](docs/sommei-vm.md) | UTM on the MacBook | NixOS (`aarch64-linux`) | VirtIO | Hyprland trial |
 
 ## Architecture
 
@@ -19,8 +20,9 @@ A single Nix flake managing one NixOS desktop and one macOS (`nix-darwin`) lapto
 ├── flake.nix         # Flake inputs, dev shell, and host definitions
 ├── theme.nix         # Single-source color palettes (ramiel, ramiel-orange, st-catherine, blood, copland, herbanium, lesende)
 ├── justfile          # Build, switch, lint, health check, and update tasks
-├── hosts/            # Per-machine entry points (games, sommei)
+├── hosts/            # Per-machine entry points (games, sommei, sommei-vm)
 ├── modules/
+│   ├── profiles/     # Portable Linux desktop, independent of UTM and Apple drivers
 │   ├── shared/       # Nix settings and sops-nix wiring shared across OSes
 │   ├── core/         # Base NixOS system: boot, networking, zram, users, locale
 │   ├── desktop/      # Hyprland, SDDM, Wayle, audio, fonts, theming, hjem links

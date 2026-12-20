@@ -74,6 +74,7 @@
       mkTheme = import ./theme.nix;
       forAllSystems = nixpkgs.lib.genAttrs [
         "x86_64-linux"
+        "aarch64-linux"
         "aarch64-darwin"
       ];
       treefmtEval = forAllSystems (
@@ -108,22 +109,42 @@
           ]
           ++ modules;
         };
+      # Dans UTM, l'installation locale garde les disques, le boot, le compte
+      # et stateVersion. Le test du flake utilise une installation fictive.
+      mkSommeiVM =
+        installation:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit inputs;
+            username = "vm";
+            theme = mkTheme { variant = "st-catherine"; };
+          };
+          modules = [
+            installation
+            hjem.nixosModules.default
+            ./hosts/sommei-vm
+          ];
+        };
+      testVM = mkSommeiVM ./hosts/sommei-vm/test-installation.nix;
       # l'eval ne lit pas hyprland.lua : un champ inconnu ou une faute de frappe
       # ne se voit qu'au login, quand la session casse. hyprland --verify-config
       # le lit comme au demarrage, sans rien lancer, avec le hyprland de games
-      # et ses fichiers hjem (hyprland.lua et hypr-theme.lua).
+      # et ses fichiers hjem (hyprland.lua et hypr-theme.lua). On peut aussi
+      # verifier les deux configs avec le binaire natif d'un seul hote.
       hyprlandCheck =
+        system: host:
         let
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
-          inherit (self.nixosConfigurations.games) config;
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit (host) config;
           inherit (builtins.head (builtins.attrValues config.hjem.users)) files;
+          themeFile = pkgs.writeText "hypr-theme.lua" files.".config/hypr/hypr-theme.lua".source.text;
         in
-        pkgs.runCommand "hyprland-config-check" { } ''
+        pkgs.runCommand "hyprland-${config.networking.hostName}-check" { } ''
           export HOME=$TMPDIR XDG_RUNTIME_DIR=$TMPDIR
           cd $TMPDIR
           cp ${files.".config/hypr/hyprland.lua".source} hyprland.lua
-          cp ${files.".config/hypr/hypr-theme.lua".source} hypr-theme.lua
-          ${config.programs.hyprland.package}/bin/Hyprland --verify-config -c $PWD/hyprland.lua | tee log
+          cp ${themeFile} hypr-theme.lua
+          ${pkgs.hyprland}/bin/Hyprland --verify-config -c $PWD/hyprland.lua | tee log
           grep -q '^config ok$' log
           touch $out
         '';
@@ -135,7 +156,14 @@
         {
           formatting = treefmtEval.${system}.config.build.check self;
         }
-        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") { hyprland = hyprlandCheck; }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          hyprland = hyprlandCheck system self.nixosConfigurations.games;
+          hyprland-vm = hyprlandCheck system testVM;
+        }
+        // nixpkgs.lib.optionalAttrs (system == "aarch64-linux") {
+          sommei-vm = testVM.config.system.build.toplevel;
+          hyprland = hyprlandCheck system testVM;
+        }
       );
 
       devShells = forAllSystems (
@@ -166,6 +194,10 @@
           themeVariant = "st-catherine";
           modules = [ ./hosts/games/default.nix ];
         };
+      }
+      # --impure donne acces a la configuration de la VM, jamais a celle de games.
+      // nixpkgs.lib.optionalAttrs ((builtins.currentSystem or "") == "aarch64-linux") {
+        sommei-vm = mkSommeiVM /etc/nixos/configuration.nix;
       };
 
       darwinConfigurations.sommei = mkHost {

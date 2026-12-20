@@ -2,6 +2,8 @@
 # pipewire + rtkit (pulseaudio disabled)
 {
   username,
+  lib,
+  pkgs,
   ...
 }:
 
@@ -12,7 +14,7 @@
   services.pipewire = {
     enable = true;
     alsa.enable = true;
-    alsa.support32Bit = true;
+    alsa.support32Bit = lib.mkDefault pkgs.stdenv.hostPlatform.isx86_64;
     pulse.enable = true;
     # pas de jack.enable : nixpkgs le deprecie (LD_LIBRARY_PATH global). bitwig
     # passe par pulse. pour jack au besoin : pw-jack, dans pipewire.jack (non installe).

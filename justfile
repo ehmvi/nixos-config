@@ -10,6 +10,8 @@ default:
 switch:
     @if [ "$(uname)" = "Darwin" ]; then \
         sudo darwin-rebuild switch --flake {{flake}}#$(scutil --get LocalHostName); \
+    elif [ "$(hostname)" = "sommei-vm" ]; then \
+        sudo env NIX_REMOTE=daemon nixos-rebuild switch --impure --flake {{flake}}#sommei-vm; \
     else \
         sudo env NIX_REMOTE=daemon nixos-rebuild switch --flake {{flake}}#$(hostname); \
     fi
@@ -29,6 +31,8 @@ resume:
 build:
     @if [ "$(uname)" = "Darwin" ]; then \
         darwin-rebuild build --flake {{flake}}#$(scutil --get LocalHostName); \
+    elif [ "$(hostname)" = "sommei-vm" ]; then \
+        nixos-rebuild build --impure --flake {{flake}}#sommei-vm; \
     else \
         nixos-rebuild build --flake {{flake}}#$(hostname); \
     fi
@@ -79,8 +83,10 @@ check:
 # checks.hyprland du flake. paquet linux : rien a verifier sur sommei
 # verifie hyprland.lua avec hyprland --verify-config
 hypr:
-    @if [ "$(uname)" = "Linux" ]; then \
-        nix build --no-link {{flake}}#checks.x86_64-linux.hyprland; \
+    @if [ "$(uname -sm)" = "Linux x86_64" ]; then \
+        nix build --no-link {{flake}}#checks.x86_64-linux.hyprland {{flake}}#checks.x86_64-linux.hyprland-vm; \
+    elif [ "$(uname -sm)" = "Linux aarch64" ]; then \
+        nix build --no-link {{flake}}#checks.aarch64-linux.hyprland; \
     fi
 
 # teste le hook, puis refuse co-auteur, attribution ia et merge dans les commits recents
@@ -92,10 +98,11 @@ commits rev="HEAD":
 hooks:
     git -C {{flake}} config core.hooksPath .githooks
 
-# évalue les 2 hosts sans rien construire : attrape options inexistantes et fautes de frappe
+# evalue les hotes et la VM de test sans rien construire
 eval:
     nix eval {{flake}}#nixosConfigurations.games.config.system.build.toplevel.drvPath
     nix eval {{flake}}#darwinConfigurations.sommei.config.system.build.toplevel.drvPath
+    nix eval {{flake}}#checks.aarch64-linux.sommei-vm.drvPath
 
 # controle rapide (lecture seule, sans build) de l'etat reel de cet hote :
 # unites en echec, liens nix casses, mimeapps obsoletes, garde-fous materiels.

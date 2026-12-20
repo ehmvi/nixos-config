@@ -1,7 +1,8 @@
 -- bordures : theme.nix (hypr-theme.lua). si le variant est dynamique, les couleurs
 -- extraites du fond par matugen (config/matugen/) passent devant. sinon le fichier
 -- matugen, meme reste d'un ancien variant, est ignore.
-local theme = require("hypr-theme")
+local host = require("hypr-theme")
+local theme = host
 if theme.dynamic then
     local ok, wallTheme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/matugen-colors.lua")
     if ok then theme = wallTheme end
@@ -16,7 +17,7 @@ end
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "",
-    mode     = "2560x1440@360",
+    mode     = host.monitor_mode,
     position = "auto",
     scale    = 1.0,
 })
@@ -245,10 +246,9 @@ hl.config({
 
 hl.config({
     input = {
-        -- qwerty-fr (modules/desktop/sddm.nix) : qwerty us + accents sur altgr (alt droit).
-        -- une seule disposition, donc aucune bascule
-        kb_layout = "us_qwerty-fr",
-        kb_variant = "qwerty-fr",
+        -- games utilise qwerty-fr, la VM garde le clavier de l'installation.
+        kb_layout = host.kb_layout,
+        kb_variant = host.kb_variant,
         kb_model   = "",
         kb_options = "caps:super", -- caps lock devient super partout (clavier 60% sur games)
         kb_rules   = "",

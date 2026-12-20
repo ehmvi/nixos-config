@@ -17,6 +17,22 @@ let
   # fonds partages avec sddm.nix (options fyrr.wallpapers, defauts dans wallpapers.nix)
   lockWallpaper = config.fyrr.wallpapers.lock;
   desktopWallpaper = config.fyrr.wallpapers.desktop;
+  nvidia = builtins.elem "nvidia" config.services.xserver.videoDrivers;
+  mpvConf =
+    if nvidia then
+      ../../config/mpv/mpv.conf
+    else
+      builtins.toFile "mpv.conf" ''
+        vo=gpu-next
+        gpu-api=auto
+        hwdec=auto-safe
+        alang=jpn,ja,eng,en,fre,fra,fr
+        slang=fre,fra,fr,eng,en
+        sub-auto=fuzzy
+        save-position-on-quit=yes
+        osc=no
+        osd-bar=no
+      '';
 
   # wayle ne relance matugen que si le chemin du fond change, pas son contenu.
   # on lui donne donc le chemin du store : nouveau fond = nouveau chemin = nouvelles couleurs,
@@ -24,7 +40,9 @@ let
   # la section [styling] vient de theme.nix, commune aux deux hosts. matugen ne la remplace
   # a l'execution que si le variant est dynamique (ramiel).
   wayleConfig = pkgs.writeText "wayle-config.toml" (
-    builtins.replaceStrings [ "/home/${username}/.config/hypr/wallpaper.png" ] [ "${desktopWallpaper}" ]
+    builtins.replaceStrings
+      [ "@monitor@" "@wallpaper@" ]
+      [ config.fyrr.wayle.monitor "${desktopWallpaper}" ]
       (builtins.readFile config.fyrr.wayle.configFile)
     + ''
 
@@ -162,6 +180,9 @@ let
     -- hypr-theme.lua — variant "${theme.variant}"
     -- généré par nix depuis theme.nix, ne pas éditer à la main
     return {
+        monitor_mode = ${builtins.toJSON config.fyrr.hyprland.monitorMode},
+        kb_layout = ${builtins.toJSON config.fyrr.hyprland.keyboardLayout},
+        kb_variant = ${builtins.toJSON config.fyrr.hyprland.keyboardVariant},
         -- vrai : hyprland.lua prefere les couleurs du fond (matugen-colors.lua)
         dynamic = ${if theme.dynamic then "true" else "false"},
         active_border = "rgb(${hex theme.accentHex})",
@@ -287,7 +308,7 @@ in
       ".config/udiskie/config.yml".source = ../../config/udiskie/config.yml;
 
       # mpv : config, raccourcis, script-opts (uosc sur theme.nix) et shaders d'upscaling
-      ".config/mpv/mpv.conf".source = ../../config/mpv/mpv.conf;
+      ".config/mpv/mpv.conf".source = mpvConf;
       ".config/mpv/input.conf".source = ../../config/mpv/input.conf;
       ".config/mpv/script-opts/uosc.conf".text = theme.render ../../config/mpv/script-opts/uosc.conf;
       ".config/mpv/script-opts/thumbfast.conf".source = ../../config/mpv/script-opts/thumbfast.conf;
@@ -300,13 +321,13 @@ in
       # n'a pas d'interop opengl, nvdec si. enfin le japonais (config/memento/mpv.conf).
       # mis bout a bout et pas include= : mpv lit l'include apres tout le reste du fichier
       ".config/memento/mpv.conf".text =
-        builtins.readFile ../../config/mpv/mpv.conf
+        builtins.readFile mpvConf
         + ''
 
           # --- memento ---
           vo=libmpv
           gpu-api=auto
-          hwdec=nvdec
+          hwdec=${if nvidia then "nvdec" else "auto-safe"}
 
         ''
         + builtins.readFile ../../config/memento/mpv.conf;

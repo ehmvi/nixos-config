@@ -2,6 +2,7 @@
 # sddm en wayland (session hyprland via uwsm) + xserver pour le clavier et nvidia
 {
   config,
+  lib,
   pkgs,
   theme,
   ...
@@ -51,8 +52,8 @@ in
   services.displayManager.sddm.extraPackages = [ sddmTheme ];
 
   services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+    layout = lib.mkDefault "us";
+    variant = lib.mkDefault "";
 
     # qwerty-fr (accents sur altgr, qwerty us intact). absent de xkeyboard-config :
     # extraLayouts le greffe dans une copie et exporte XKB_CONFIG_ROOT, que lit hyprland.
