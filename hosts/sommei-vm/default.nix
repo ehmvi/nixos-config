@@ -22,6 +22,9 @@
   ];
 
   networking.hostName = lib.mkForce "sommei-vm";
+  # L'installation UTM active Plasma et SDDM. Garder SDDM pour Hyprland
+  # sans modifier la generation Plasma sur laquelle la VM redemarre apres test.
+  services.desktopManager.plasma6.enable = lib.mkForce false;
   services.qemuGuest.enable = true;
   services.spice-vdagentd.enable = true;
   fyrr.wayle.monitor = "Virtual-1";

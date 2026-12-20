@@ -12,6 +12,8 @@
   };
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  services.displayManager.sddm.enable = true;
+  services.desktopManager.plasma6.enable = true;
   services.xserver.xkb = {
     layout = "fr";
     variant = "mac";

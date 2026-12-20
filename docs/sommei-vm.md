@@ -1,12 +1,12 @@
 # Hyprland in UTM
 
-Start from an installed ARM64 NixOS guest with the administrator account `vm` and no desktop. Keep the installer’s configuration and hardware files in `/etc/nixos`. The flake imports them with `--impure` on ARM Linux to retain the boot loader, disk identifiers, keyboard settings and `system.stateVersion`.
+Start from an installed ARM64 NixOS guest with the administrator account `vm` and either Plasma 6 or no desktop. The VM profile disables Plasma and keeps SDDM for Hyprland. Keep the installer’s configuration and hardware files in `/etc/nixos`. The flake imports them with `--impure` on ARM Linux to retain the boot loader, disk identifiers, keyboard settings and `system.stateVersion`.
 
 For UTM’s QEMU backend, select an accelerated display such as `virtio-gpu-gl-pci` with the VM powered off. See [UTM’s Linux graphics notes](https://docs.getutm.app/guest-support/linux/). The guest uses a virtual GPU. Testing the Apple GPU, battery, sleep and Touch ID requires a native installation.
 
 ## First session
 
-Run these commands as `vm` in the guest console. A successful test activates the desktop for the current boot. It can write user configuration files, so use a fresh account.
+Save your work and log out of Plasma. Switch to a text console with Ctrl+Alt+F3 and log in as `vm`. A successful test activates the desktop for the current boot. It can write user configuration files, so use a fresh account.
 
 ```sh
 nix-shell -p git --run 'git clone --depth 1 --branch feat/sommei-vm https://github.com/ehmvi/nixos-config.git'
@@ -14,7 +14,7 @@ cd nixos-config
 sudo nixos-rebuild test --impure --flake .#sommei-vm
 ```
 
-If the console remains after a successful rebuild, run `sudo systemctl start display-manager`. Log into SDDM as `vm`. The session uses Hyprland with UWSM, Wayle and the St Catherine palette. Caps Lock acts as Super when the guest receives it. Try Super+Q for WezTerm, Super+Space for Rofi and Super+E for Dolphin.
+If the console or the old Plasma greeter remains after a successful rebuild, run `sudo systemctl restart display-manager` from the text console. This closes any active graphical session. Log into SDDM as `vm`. The session uses Hyprland with UWSM, Wayle and the St Catherine palette. Caps Lock acts as Super when the guest receives it. Try Super+Q for WezTerm, Super+Space for Rofi and Super+E for Dolphin.
 
 Check the session in WezTerm.
 
