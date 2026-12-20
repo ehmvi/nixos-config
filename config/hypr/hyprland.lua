@@ -55,7 +55,8 @@ hl.on("hyprland.start", function ()
     -- session. son autostart xdg ne part pas sous hyprland. il passe par xwayland,
     -- que hyprland relie au presse-papiers wayland.
     if host.spice_agent then
-        hl.exec_cmd("spice-vdagent")
+        -- -x : reste au premier plan. lance seul, l agent avait disparu en se detachant
+        hl.exec_cmd("spice-vdagent -x")
     end
     -- seulement la session : aucune appli ne part au login, pas meme un terminal.
 end)
