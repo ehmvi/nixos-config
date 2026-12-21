@@ -26,11 +26,12 @@ let
 
     GIT = "${lib.getExe git}"
     SSH = "${lib.getExe' openssh "ssh"}"
+    SSH_KEYGEN = "${lib.getExe' openssh "ssh-keygen"}"
 
 
     def git_cmd(repo, env, *args):
         return subprocess.run(
-            [GIT, "-C", repo, *args],
+            [GIT, "-c", f"gpg.ssh.program={SSH_KEYGEN}", "-C", repo, *args],
             env=env,
             capture_output=True,
             text=True,
@@ -182,9 +183,9 @@ stdenvNoCC.mkDerivation {
     test ! -e "$HOME/.optmem"
 
     # init imprime `memo` (pas /nix/store) et pose le mode 700
-    out=$(memo init)
-    printf '%s\n' "$out" | grep -qF 'Run `memo wake` bare'
-    if printf '%s\n' "$out" | grep -qF '/nix/store'; then
+    init_out=$(memo init)
+    printf '%s\n' "$init_out" | grep -qF 'Run `memo wake` bare'
+    if printf '%s\n' "$init_out" | grep -qF '/nix/store'; then
       echo "chemin /nix/store dans la sortie de memo init" >&2
       exit 1
     fi
@@ -219,6 +220,16 @@ stdenvNoCC.mkDerivation {
     MEMORY_DIR="$storeB" memo wake | grep -qF "synced fact across hosts"
     test "$(mode "$storeB")" = "700"
     test "$(mode "$storeB/LOG.txt")" = "600"
+
+    # signature ssh sans ssh-keygen dans le PATH (cas du service systemd/launchd)
+    key=$(mktemp -d)/id_ed25519
+    ${lib.getExe' openssh "ssh-keygen"} -q -t ed25519 -N "" -f "$key"
+    git -C "$storeA" config gpg.format ssh
+    git -C "$storeA" config commit.gpgsign true
+    git -C "$storeA" config user.signingkey "$key"
+    MEMORY_DIR="$storeA" memo note "signed under minimal PATH" > /dev/null
+    PATH="" MEMORY_DIR="$storeA" "$out/bin/optmem-sync"
+    git -C "$storeA" cat-file commit HEAD | grep -q '^gpgsig '
     runHook postInstallCheck
   '';
 
