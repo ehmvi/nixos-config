@@ -1,13 +1,16 @@
 { inputs, pkgs }:
 let
   layout = import ./disko.nix;
+  provisionLayout = pkgs.lib.recursiveUpdate layout {
+    disko.devices.disk.kingston.destroy = true;
+  };
   inherit (layout.disko.devices.disk.kingston) device;
   disko = import inputs.disko {
     inherit (pkgs) lib;
     rootMountPoint = "/run/disko-kingston";
     checked = true;
   };
-  provision = disko._cliDestroyFormatMount layout pkgs;
+  provision = disko._cliDestroyFormatMount provisionLayout pkgs;
   storage = import ./storage.nix {
     inherit inputs;
     inherit (pkgs) lib;

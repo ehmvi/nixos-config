@@ -99,7 +99,6 @@ in
   users.users.${username}.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAyp/bRQFAe8wt11OeS9FOjwQjpaxp8f9Y+2NOxAeXSh"
   ];
-  # dual boot : la rtc reste en utc. côté windows, clé registre RealTimeIsUniversal = 1
   # git-lfs pour le depot de fichiers .blend, seulement sur games
   programs.git.lfs.enable = true;
   fyrr.wayle.configFile = ../../config/wayle/config-games.toml;

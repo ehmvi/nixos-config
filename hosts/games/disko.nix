@@ -4,6 +4,8 @@ let
     disko.devices.disk.kingston = {
       type = "disk";
       device = "/dev/disk/by-id/nvme-KINGSTON_SKC3000S1024G_50026B76864BCF5B";
+      # Disque déjà provisionné : empêche la phase destroy de Disko de l'effacer.
+      destroy = false;
       content = {
         type = "gpt";
         partitions.games = {
@@ -31,6 +33,7 @@ in
 assert builtins.attrNames devices == [ "disk" ];
 assert builtins.attrNames devices.disk == [ "kingston" ];
 assert kingston.device == "/dev/disk/by-id/nvme-KINGSTON_SKC3000S1024G_50026B76864BCF5B";
+assert kingston.destroy == false;
 assert builtins.attrNames kingston.content.partitions == [ "games" ];
 assert kingston.content.partitions.games.content.mountpoint == "/games";
 layout
