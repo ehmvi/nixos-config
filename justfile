@@ -262,6 +262,7 @@ update:
     -just bump-release pkgs/artcraft-launcher.nix
     -just bump-craft
     -just bump-darkline
+    -just bump-tern
     -just bump-ladybird
     -just bump-paper
     -just bump-cursor
@@ -333,6 +334,64 @@ bump-grok-build:
     sed -E -i.bak "${args[@]}" "$file"
     rm "$file.bak"
     echo "grok-build : $current -> $version"
+
+# passe pkgs/tern.nix et pkgs/tern-darwin.nix a la derniere release stable.
+# le service de builds donne version et id de build ; les sha256 viennent du
+# manifeste de la release, dont la signature est verifiee avec la cle de
+# stencil (pkgs/tern-release-key.pem, celle de leur install.sh) : rien a telecharger.
+bump-tern:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    linux_file="{{flake}}/pkgs/tern.nix"
+    darwin_file="{{flake}}/pkgs/tern-darwin.nix"
+    jq="$(nix build --no-link --print-out-paths --inputs-from {{flake}} nixpkgs#jq.bin)/bin/jq"
+    openssl="$(nix build --no-link --print-out-paths --inputs-from {{flake}} nixpkgs#openssl.bin)/bin/openssl"
+    answer=$(curl -sSfL "https://build.stencil.so/api/products/tern/latest/linux-x86_64?channel=stable")
+    version=$("$jq" -r '.build.version // empty' <<<"$answer")
+    build=$("$jq" -r '.build.id // empty' <<<"$answer")
+    if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || ! [[ "$build" =~ ^[0-9]{8}-[0-9]{6}-[0-9a-f]+$ ]]; then
+        echo "tern : reponse inattendue (version=$version build=$build)" >&2
+        exit 1
+    fi
+    current_linux=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$linux_file")
+    current_darwin=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$darwin_file")
+    if [ "$version" = "$current_linux" ] && [ "$version" = "$current_darwin" ]; then
+        echo "tern : deja en $version"
+        exit 0
+    fi
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    curl -sSfL -o "$tmp/manifest" "https://build.stencil.so/web/tern/$version/tern-build-manifest.txt"
+    curl -sSfL -o "$tmp/sig" "https://build.stencil.so/web/tern/$version/tern-build-manifest.txt.sig"
+    { printf 'stencil.build-manifest.v1\n'; cat "$tmp/manifest"; } > "$tmp/message"
+    if ! "$openssl" dgst -sha256 -verify "{{flake}}/pkgs/tern-release-key.pem" -signature "$tmp/sig" "$tmp/message" >/dev/null; then
+        echo "tern $version : signature du manifeste invalide" >&2
+        exit 1
+    fi
+    if ! grep -qx "version $version" "$tmp/manifest" || ! grep -qx "channel stable" "$tmp/manifest"; then
+        echo "tern $version : le manifeste signe n'est pas celui de la $version stable" >&2
+        exit 1
+    fi
+    signed() { awk -v n="$1" '$1 == "file" && $5 == n { print $2 }' "$tmp/manifest"; }
+    linux_hex=$(signed "Tern-$version-linux-x86_64.tar.gz")
+    darwin_hex=$(signed "Tern-$version-macos-arm64.zip")
+    for hex in "$linux_hex" "$darwin_hex"; do
+        if ! [[ "$hex" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "tern $version : sha256 absent du manifeste" >&2
+            exit 1
+        fi
+    done
+    sed -E -i.bak \
+        -e "s|^( *version = \").*(\";)$|\\1$version\\2|" \
+        -e "s|^( *build = \").*(\";)$|\\1$build\\2|" \
+        -e "s|^( *sha256 = \").*(\";)$|\\1$linux_hex\\2|" "$linux_file"
+    rm "$linux_file.bak"
+    sed -E -i.bak \
+        -e "s|^( *version = \").*(\";)$|\\1$version\\2|" \
+        -e "s|^( *build = \").*(\";)$|\\1$build\\2|" \
+        -e "s|^( *sha256 = \").*(\";)$|\\1$darwin_hex\\2|" "$darwin_file"
+    rm "$darwin_file.bak"
+    echo "tern : $current_linux -> $version"
 
 # passe pkgs/darkline.nix et pkgs/darkline-darwin.nix a la derniere release
 # d'anomaly (stable si publiee, sinon dev). version et sha256 viennent des

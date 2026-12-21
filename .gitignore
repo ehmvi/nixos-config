@@ -10,6 +10,8 @@ config/hypr/hyprland.conf
 *.env
 .envrc
 *.pem
+# cle publique de release de Stencil (verifiee par just bump-tern)
+!pkgs/tern-release-key.pem
 *.key
 id_rsa
 id_ed25519

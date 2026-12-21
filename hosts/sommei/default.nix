@@ -184,6 +184,8 @@ in
     (callPackage ../../pkgs/memento-darwin.nix { })
     # darkline : lecteur et editeur pdf natif (app bureau et cli), pas de cask
     (callPackage ../../pkgs/darkline-darwin.nix { })
+    # tern : terminal multiplexeur natif (stencil labs), pas de cask, le .zip officiel
+    (callPackage ../../pkgs/tern-darwin.nix { })
   ];
 
   # hjem — declarative dotfiles

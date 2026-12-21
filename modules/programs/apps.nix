@@ -55,6 +55,8 @@
     })
     # darkline : lecteur et editeur pdf natif (app bureau et cli). sommei prend darkline-darwin.nix
     (callPackage ../../pkgs/darkline.nix { })
+    # tern : terminal multiplexeur natif (stencil labs), archive officielle. sommei prend tern-darwin.nix
+    (callPackage ../../pkgs/tern.nix { })
     super-productivity # taches et suivi du temps. sommei prend le cask
     obs-studio
     ente-auth
