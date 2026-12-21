@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # llm-agents (numtide) : agents de code reconstruits chaque jour, servis par
     # cache.numtide.com (cle dans modules/shared/nix.nix). ici codex et hermes
     # desktop. pas de follows : son propre nixpkgs est celui de son cache.
@@ -129,6 +133,10 @@
         '';
     in
     {
+      packages.x86_64-linux.games-storage-test = import ./hosts/games/storage-test.nix {
+        inherit inputs;
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      };
       formatter = forAllSystems (system: treefmtEval.${system}.config.build.wrapper);
       checks = forAllSystems (
         system:

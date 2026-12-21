@@ -41,6 +41,7 @@ in
 {
   imports = [
     ./hardware.nix
+    ./storage.nix
     ../../modules/core
     ../../modules/desktop
     ../../modules/hardware/nvidia.nix
