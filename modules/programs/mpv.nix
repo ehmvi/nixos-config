@@ -42,8 +42,14 @@ let
         '';
       };
 
+  # sommei : shaders d'upscaling coupes au demarrage (batterie), ctrl+1 / ctrl+2 les remettent
+  shadersOff = lib.optionalString darwin ''
+    glsl-shaders=""
+  '';
+
   mementoDir = if darwin then "Library/Preferences/memento" else ".config/memento";
-  # absents de memento : uosc (il a ses propres menus) et, sur mac, artcnn (voir plus bas)
+  # absents de memento : uosc (il a ses propres menus) et, sur mac, artcnn : l'opengl de
+  # macos s'arrete a 4.1, sans compute shaders. il reste fsrcnnx (ctrl+2)
   mementoSkip = [ "uosc" ] ++ lib.optional darwin "ArtCNN";
 in
 {
@@ -65,11 +71,14 @@ in
 
   hjem.users.${username}.files = {
     # mpv : config, raccourcis, script-opts (uosc sur theme.nix) et shaders d'upscaling
-    ".config/mpv/mpv.conf".text = mpvConf + ''
+    ".config/mpv/mpv.conf".text =
+      mpvConf
+      + ''
 
-      # --- decodage materiel zero-copy, repli cpu si besoin ---
-      hwdec=${if darwin then "videotoolbox" else "vulkan,nvdec"}
-    '';
+        # --- decodage materiel zero-copy, repli cpu si besoin ---
+        hwdec=${if darwin then "videotoolbox" else "vulkan,nvdec"}
+      ''
+      + shadersOff;
     ".config/mpv/input.conf".text = inputConf;
     ".config/mpv/script-opts/uosc.conf".text = theme.render ../../config/mpv/script-opts/uosc.conf;
     ".config/mpv/script-opts/thumbfast.conf".source = ../../config/mpv/script-opts/thumbfast.conf;
@@ -89,11 +98,7 @@ in
         gpu-api=auto
         hwdec=${if darwin then "videotoolbox" else "nvdec"}
       ''
-      # l'opengl de macos s'arrete a 4.1, sans compute shaders : artcnn n'y tourne pas,
-      # fsrcnnx prend sa place (le profil ctrl+2)
-      + lib.optionalString darwin ''
-        glsl-shaders="~~/shaders/FSRCNNX_x2_16-0-4-1.glsl:~~/shaders/KrigBilateral.glsl:~~/shaders/SSimDownscaler.glsl"
-      ''
+      + shadersOff
       + "\n"
       + builtins.readFile ../../config/memento/mpv.conf;
     "${mementoDir}/input.conf".text = lib.concatLines (
