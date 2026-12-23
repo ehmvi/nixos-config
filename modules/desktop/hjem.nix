@@ -286,39 +286,6 @@ in
 
       ".config/udiskie/config.yml".source = ../../config/udiskie/config.yml;
 
-      # mpv : config, raccourcis, script-opts (uosc sur theme.nix) et shaders d'upscaling
-      ".config/mpv/mpv.conf".source = ../../config/mpv/mpv.conf;
-      ".config/mpv/input.conf".source = ../../config/mpv/input.conf;
-      ".config/mpv/script-opts/uosc.conf".text = theme.render ../../config/mpv/script-opts/uosc.conf;
-      ".config/mpv/script-opts/thumbfast.conf".source = ../../config/mpv/script-opts/thumbfast.conf;
-      ".config/mpv/shaders".source =
-        "${pkgs.mpv-shim-default-shaders}/share/mpv-shim-default-shaders/shaders";
-
-      # memento : son mpv a lui (libmpv) lit ~/.config/memento, pas ~/.config/mpv.
-      # meme mpv.conf, puis ce que memento impose : il dessine la video dans sa
-      # fenetre qt en opengl (vo=libmpv, pas gpu-next/vulkan) et le decodage vulkan
-      # n'a pas d'interop opengl, nvdec si. enfin le japonais (config/memento/mpv.conf).
-      # mis bout a bout et pas include= : mpv lit l'include apres tout le reste du fichier
-      ".config/memento/mpv.conf".text =
-        builtins.readFile ../../config/mpv/mpv.conf
-        + ''
-
-          # --- memento ---
-          vo=libmpv
-          gpu-api=auto
-          hwdec=nvdec
-
-        ''
-        + builtins.readFile ../../config/memento/mpv.conf;
-      # memes raccourcis sans ceux de uosc, absent de memento (il a ses propres menus)
-      ".config/memento/input.conf".text = lib.concatLines (
-        lib.filter (l: !lib.hasInfix "uosc" l) (
-          lib.splitString "\n" (builtins.readFile ../../config/mpv/input.conf)
-        )
-      );
-      ".config/memento/shaders".source =
-        "${pkgs.mpv-shim-default-shaders}/share/mpv-shim-default-shaders/shaders";
-
       # rofi : palette de theme.nix, puis celle du fond par-dessus si le variant est dynamique
       ".config/rofi/config.rasi".text =
         theme.render ../../config/rofi/config.rasi

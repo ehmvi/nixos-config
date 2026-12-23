@@ -54,6 +54,7 @@ in
     ../../modules/programs/office.nix
     ../../modules/programs/apps.nix
     ../../modules/programs/craft.nix
+    ../../modules/programs/mpv.nix
     ../../modules/programs/spicetify.nix
     ../../modules/programs/sunshine.nix
     ../../modules/programs/ollama.nix
@@ -263,6 +264,38 @@ in
           "audio.position" = "FL,FR";
           "monitor.passthrough" = true;
         };
+      }
+    ];
+  };
+
+  # "Bubbleton Mic" devient le micro par defaut de toutes les apps quand bubbleton
+  # l'alimente ; sinon elles reprennent le micro par defaut habituel (ur22c brut).
+  services.pipewire.wireplumber = {
+    extraScripts."bubbleton-mic.lua" = builtins.readFile ../../config/wireplumber/bubbleton-mic.lua;
+    configPackages = [
+      (pkgs.writeTextDir "share/wireplumber/wireplumber.conf.d/99-bubbleton-mic.conf" (
+        builtins.readFile ../../config/wireplumber/bubbleton-mic.conf
+      ))
+    ];
+  };
+
+  # signal suit toujours le micro par defaut ci-dessus. son propre reglage ne tient pas :
+  # il choisit un micro precis tout seul quand la liste des peripheriques change.
+  # "ringrtc" : les appels. "Signal" : le reste de l'app, dont les messages vocaux.
+  services.pipewire.extraConfig.pipewire-pulse."99-signal-mic" = {
+    "stream.rules" = [
+      {
+        matches = [
+          {
+            "application.name" = "ringrtc";
+            "media.class" = "Stream/Input/Audio";
+          }
+          {
+            "application.name" = "~Signal.*";
+            "media.class" = "Stream/Input/Audio";
+          }
+        ];
+        actions.update-props."target.object" = null;
       }
     ];
   };

@@ -4,7 +4,6 @@
   pkgs,
   lib,
   inputs,
-  theme,
   ...
 }:
 
@@ -24,35 +23,6 @@
     kdePackages.kdegraphics-thumbnailers # pdf, ps, raw
     kdePackages.kimageformats # webp, avif, heif, jxl
     imv
-    # mpv avec scripts (uosc, thumbfast, mpris) + yt-dlp pour les flux web
-    (mpv.override {
-      scripts = with mpvScripts; [
-        uosc
-        thumbfast
-        mpris
-      ];
-    })
-    yt-dlp
-    # memento : lecteur video base sur mpv pour le japonais. sommei prend memento-darwin.nix.
-    # meme kdeglobals que le reste du bureau, avec le bleu du theme a la place de l'accent,
-    # pour ne pas le confondre avec mpv (uosc garde l'accent). le dossier passe devant
-    # /etc/xdg ; ~/.config/kdeglobals ne porte pas de couleurs.
-    (symlinkJoin {
-      name = "memento-${memento.version}";
-      paths = [ memento ];
-      nativeBuildInputs = [ makeWrapper ];
-      postBuild = ''
-        wrapProgram $out/bin/memento --prefix XDG_CONFIG_DIRS : ${
-          writeTextDir "kdeglobals" (
-            theme.render (
-              builtins.toFile "kdeglobals-memento" (
-                builtins.replaceStrings [ "@accent" ] [ "@blue" ] (builtins.readFile ../../config/kde/kdeglobals)
-              )
-            )
-          )
-        }
-      '';
-    })
     # darkline : lecteur et editeur pdf natif (app bureau et cli). sommei prend darkline-darwin.nix
     (callPackage ../../pkgs/darkline.nix { })
     # tern : terminal multiplexeur natif (stencil labs), archive officielle. sommei prend tern-darwin.nix

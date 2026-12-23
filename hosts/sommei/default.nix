@@ -30,6 +30,7 @@ in
     ../../modules/shared/nix.nix
     ../../modules/programs/godot-android.nix
     ../../modules/programs/craft.nix
+    ../../modules/programs/mpv.nix
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -161,7 +162,6 @@ in
     fastfetch
     screenfetch
     ffmpeg
-    yt-dlp
     imagemagick
     exiftool
     figlet
@@ -184,8 +184,6 @@ in
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
     # ladybird : pas de cask, le .dmg officiel (lie dans /Applications/Nix Apps)
     (callPackage ../../pkgs/ladybird-darwin.nix { })
-    # memento : lecteur video pour le japonais, pas de cask, le .zip officiel
-    (callPackage ../../pkgs/memento-darwin.nix { })
     # darkline : lecteur et editeur pdf natif (app bureau et cli), pas de cask
     (callPackage ../../pkgs/darkline-darwin.nix { })
     # tern : terminal multiplexeur natif (stencil labs), pas de cask, le .zip officiel
@@ -241,8 +239,6 @@ in
       ".config/fish/config.fish".source = ../../config/fish/config.fish;
       ".config/git/config".source = ../../config/git/config;
       "Library/Application Support/zen/Profiles/default/user.js".source = ../../config/zen/user.js;
-      # memento : sous-titres et audio japonais, comme sur games. pas de mpv a partager ici
-      "Library/Preferences/memento/mpv.conf".source = ../../config/memento/mpv.conf;
     };
   };
 
