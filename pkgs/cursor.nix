@@ -14,8 +14,8 @@
 
 let
   pname = "cursor";
-  version = "3.35.11";
-  commit = "5f33098fd15d430a926ed47b4670d4ee2d1ee805";
+  version = "3.36.4";
+  commit = "5bc9968f8fd296fb222e9752a5194c9ae05aa76c";
   oldRg = "@vscode/ripgrep/bin/rg";
 in
 code-cursor.overrideAttrs (old: {
@@ -24,7 +24,7 @@ code-cursor.overrideAttrs (old: {
     inherit pname version;
     src = fetchurl {
       url = "https://downloads.cursor.com/production/${commit}/linux/x64/Cursor-${version}-x86_64.AppImage";
-      hash = "sha256-zKnn2BIQuyx3zu7au9t8DWJePcneM/tT6bqZhacgB+s=";
+      hash = "sha256-zdMbKsaQMf1i9I07PgtzmyN8Ya2bbEgo8qkTakJa2dg=";
     };
   };
   sourceRoot = "${pname}-${version}-extracted/usr/share/cursor";

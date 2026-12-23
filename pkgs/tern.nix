@@ -26,9 +26,9 @@
 }:
 
 let
-  version = "1.0.0";
-  build = "20261220-103148-02e75c1";
-  sha256 = "d939da715c2c45a9597a7b454c96576b98961cf389f4c9cb4d1540fcbaab9443";
+  version = "1.0.2";
+  build = "20261222-113618-2d7f515";
+  sha256 = "3465df72e0d017aca41259e2958fde7649415c6b387c90d79b51dfbf92b405ba";
 in
 stdenv.mkDerivation {
   pname = "tern";
