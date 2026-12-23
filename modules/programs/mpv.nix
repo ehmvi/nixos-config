@@ -47,6 +47,21 @@ let
     glsl-shaders=""
   '';
 
+  # sommei : thumbfast lance un second mpv, cache, pour les apercus. il lui passe MPVBUNDLE,
+  # la variable de mpv.app qui demande une icone dans le dock : deux icones par video.
+  # on la retire, et on passe par un lien hors de mpv.app pour que macos n'y voie pas une app.
+  thumbfastMpv =
+    let
+      link = pkgs.runCommandLocal "mpv-hors-bundle" { } ''
+        mkdir -p $out/bin
+        ln -s ${pkgs.mpv.unwrapped}/Applications/mpv.app/Contents/MacOS/mpv $out/bin/mpv
+      '';
+    in
+    pkgs.writeShellScript "thumbfast-mpv" ''
+      unset MPVBUNDLE
+      exec ${link}/bin/mpv "$@"
+    '';
+
   mementoDir = if darwin then "Library/Preferences/memento" else ".config/memento";
   # absents de memento : uosc (il a ses propres menus) et, sur mac, artcnn : l'opengl de
   # macos s'arrete a 4.1, sans compute shaders. il reste fsrcnnx (ctrl+2)
@@ -81,7 +96,11 @@ in
       + shadersOff;
     ".config/mpv/input.conf".text = inputConf;
     ".config/mpv/script-opts/uosc.conf".text = theme.render ../../config/mpv/script-opts/uosc.conf;
-    ".config/mpv/script-opts/thumbfast.conf".source = ../../config/mpv/script-opts/thumbfast.conf;
+    ".config/mpv/script-opts/thumbfast.conf".text =
+      builtins.readFile ../../config/mpv/script-opts/thumbfast.conf
+      + lib.optionalString darwin ''
+        mpv_path=${thumbfastMpv}
+      '';
     ".config/mpv/shaders".source = shaders;
 
     # memento : son mpv a lui (libmpv) lit son propre dossier, pas ~/.config/mpv.
