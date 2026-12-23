@@ -38,9 +38,9 @@ paths above. nix-darwin already links the bundle into `/Applications/Nix Apps`
 (the package names it `GodotMono.app` even without mono).
 
 export templates are not managed. the editor rewrites
-`~/Library/Application Support/Godot/export_templates/4.5.1.stable`, same
-reason zen's `profiles.ini` is only seeded once. install them from the editor
-(manage export templates).
+`~/Library/Application Support/Godot/export_templates/4.5.1.stable`, so
+declaring them would conflict. install them from the editor (manage export
+templates).
 
 quest 3 is an android device. use an android export preset with arm64 and
 deploy with `adb` after developer mode is on. no separate meta sdk is

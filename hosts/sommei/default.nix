@@ -12,18 +12,6 @@
 
 let
   hostName = "sommei";
-
-  zenProfilesIni = pkgs.writeText "zen-profiles.ini" ''
-    [General]
-    StartWithLastProfile=1
-    Version=2
-
-    [Profile0]
-    Name=default
-    IsRelative=1
-    Path=Profiles/default
-    Default=1
-  '';
 in
 {
   imports = [
@@ -137,7 +125,6 @@ in
       "xquartz"
       "hopper-disassembler"
       "handbrake-app"
-      "zen"
       # t3 code : interface pour les agents. cask par preference, comme les autres apps graphiques.
       # attention : pas de reglage claude/codex ici, il utilise ce qu'il trouve dans le path.
       "t3-code"
@@ -238,24 +225,10 @@ in
       ".config/zed/themes/theme-nix.json".text = theme.render ../../config/zed/theme.json;
       ".config/fish/config.fish".source = ../../config/fish/config.fish;
       ".config/git/config".source = ../../config/git/config;
-      "Library/Application Support/zen/Profiles/default/user.js".source = ../../config/zen/user.js;
     };
   };
 
-  # zen réécrit profiles.ini lui-même : impossible de le symlinker depuis
-  # le store, qui est en lecture seule. on le sème une seule fois, s'il
-  # est absent, avec un nom de dossier FIXE. Sinon zen tire 8 caractères
-  # au hasard au premier lancement et le user.js ci-dessus pointe dans le
-  # vide. idempotent : ne touche à rien si le fichier existe déjà.
   system.activationScripts.postActivation.text = ''
-    zenDir="/Users/${username}/Library/Application Support/zen"
-    if [ ! -e "$zenDir/profiles.ini" ]; then
-      mkdir -p "$zenDir/Profiles/default"
-      cp ${zenProfilesIni} "$zenDir/profiles.ini"
-      chmod u+w "$zenDir/profiles.ini"
-      chown -R ${username}:staff "$zenDir"
-    fi
-
     # dossiers images et captures (screencapture echoue si le dossier cible manque)
     for dir in "/Users/${username}/Pictures" "/Users/${username}/Pictures/screenshots"; do
       if [ ! -d "$dir" ]; then

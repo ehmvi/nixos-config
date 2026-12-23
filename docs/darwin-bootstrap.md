@@ -167,8 +167,6 @@ readlink -f /run/current-system; readlink -f result   # same path: the mac match
 scutil --get LocalHostName                     # sommei
 dscl . -read /Users/user UserShell             # /run/current-system/sw/bin/fish
 sudo -k; sudo true                             # asks for touch id
-ls ~/Library/Application\ Support/zen/profiles.ini \
-   ~/Library/Application\ Support/zen/Profiles/default/user.js   # zen profile seeded
 brew list --cask                               # the casks from hosts/sommei/default.nix
 ```
 

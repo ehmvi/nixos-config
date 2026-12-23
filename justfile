@@ -139,11 +139,6 @@ doctor:
         else
             warn "LocalHostName = $host (attendu : sommei)"
         fi
-        if [ -f "$HOME/Library/Application Support/zen/profiles.ini" ]; then
-            ok "zen profiles.ini present"
-        else
-            warn "zen profiles.ini absent"
-        fi
     else
         host=$(hostname)
         sys_failed=$(systemctl --failed --no-legend --plain | awk '{print $1}')
