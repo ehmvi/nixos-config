@@ -53,6 +53,7 @@ branche les hooks commit-msg et pre-commit (gitleaks sur l index). `just check` 
 
 ## secrets et verrou
 
-aucun secret dans le depot. mizu lance `just update` lui-meme. une pr
-qui ne fait que bumper le lock n'a pas lieu d'etre, sauf si elle corrige
-un vrai probleme (`build(flake): bump <input>`).
+aucun secret dans le depot. les bumps passent par mizu (`just update`) ou par
+la tache hebdomadaire, qui pousse une branche `update/<date>` que mizu relit et
+merge. en dehors de ces deux cas, une pr qui ne fait que bumper le lock n'a pas
+lieu d'etre, sauf si elle corrige un vrai probleme (`build(flake): bump <input>`).
