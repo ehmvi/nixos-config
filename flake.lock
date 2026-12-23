@@ -113,11 +113,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798029088,
-        "narHash": "sha256-agnXDjdNKgidFm+C6tx7Lssxe3f8yojfeyzk/ObQ/wA=",
+        "lastModified": 1798059629,
+        "narHash": "sha256-LUyVyXySL5LJkfqABG0XI/ZcErheu1+SKMo5Zf9CN1Q=",
         "owner": "anomalyco",
         "repo": "hex",
-        "rev": "97884c29eb1e477122fcb87c9179badcc60abd52",
+        "rev": "3eb05cff34877db34231d1c8716417e89bd5cdaa",
         "type": "github"
       },
       "original": {
@@ -175,11 +175,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798005845,
-        "narHash": "sha256-rIsZCNtX69UwUtzWCSPoAKdZxHiAnJx0MHiueylEz7o=",
+        "lastModified": 1798060375,
+        "narHash": "sha256-G8UIakIsYiyYm6tUSAsxCdeVift9LvOCqjSuTmNMzyQ=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "e5e483bbf77175d7f71e3e656021c6644bd2f774",
+        "rev": "e2d6530d5e0d2c2124df7804e6c8c1a06148f7e8",
         "type": "github"
       },
       "original": {
@@ -195,11 +195,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798020470,
-        "narHash": "sha256-hlvmrPk1zMzM4r0zTv66unC2ZbGX6TJ1HcBtDirNaq8=",
+        "lastModified": 1798059291,
+        "narHash": "sha256-PpWTgPy/tz/gb5cGuqLNqKxY+TgdRHWBxMH5X/ak4TE=",
         "owner": "punarinta",
         "repo": "make-slack-great-again",
-        "rev": "e784008e165032e42a7b51fd536e9b076094231f",
+        "rev": "d5982ea87a7389df22c8cc8b83e82a5cba44fe6a",
         "type": "github"
       },
       "original": {
