@@ -190,6 +190,9 @@ in
     (callPackage ../../pkgs/darkline-darwin.nix { })
     # tern : terminal multiplexeur natif (stencil labs), pas de cask, le .zip officiel
     (callPackage ../../pkgs/tern-darwin.nix { })
+    # bubbleton : mixeur audio live et hote de plugins, meme revision que games.
+    # construit en local (rust). mise a jour via `just bump-bubbleton`.
+    inputs.bubbleton.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # traduction des dictees hex, comme sur games : hex passe par le service opencode,

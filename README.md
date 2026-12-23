@@ -64,9 +64,9 @@ Enter the dev shell (`nixd`, `nixfmt`, `statix`, `deadnix`, `just`, `sops`, `age
 nix develop
 ```
 
-### Bubbleton on games
+### Bubbleton
 
-Run `just bubbleton` to install the current GitHub `main` or `just bubbleton v0.1.0` to install a specific release. You can also pass a full commit ID. The recipe pins the exact commit archive, updates the lock and runs `just switch`. Quit Bubbleton from its tray menu and reopen it in Rofi when it is safe to interrupt the audio. Use `just bubbleton-status` to compare the configured, installed and running versions.
+`games` and `sommei` share one pinned revision, built locally from the upstream flake. Run `just bubbleton` to install the current GitHub `main` or `just bubbleton v0.1.0` to install a specific release. You can also pass a full commit ID. The recipe pins the exact commit archive, updates the lock and runs `just switch`. Quit Bubbleton and reopen it (from Rofi on `games`, from `/Applications/Nix Apps` on `sommei`) when it is safe to interrupt the audio. Use `just bubbleton-status` to compare the configured and installed versions, and the running one on `games`.
 
 Use `just bump-bubbleton` with the same arguments to prepare the pin without activating it. Keep `flake.nix` and `flake.lock` together in Git. A regular `just update` keeps this revision. Publishing a release is a separate step in the Bubbleton repository.
 

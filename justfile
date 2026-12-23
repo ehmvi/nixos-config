@@ -259,13 +259,15 @@ bubbleton-status:
     #!/usr/bin/env bash
     set -euo pipefail
     rev=$(sed -nE 's|.*ehmvi/Bubbleton/archive/([0-9a-f]{64})[.]tar[.]gz.*|\1|p' flake.nix)
-    pkg=$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.bubbleton.packages.x86_64-linux.default.outPath')
+    pkg=$(nix eval --raw --impure --expr '(builtins.getFlake (toString ./.)).inputs.bubbleton.packages.${builtins.currentSystem}.default.outPath')
     echo "Config : $rev"
-    if [[ $(readlink -f /run/current-system/sw/bin/bubbleton) != "$pkg/bin/bubbleton" ]]; then
+    if [[ $(readlink -f /run/current-system/sw/bin/bubbleton) != "$pkg/"* ]]; then
         echo "La version installee differe de la config. Lance just switch."
     else
         echo "La version installee correspond a la config."
     fi
+    # pas de /proc sur macos : le processus en cours n'est compare que sur games
+    [[ $(uname) == Linux ]] || exit 0
     for pid in $(pgrep -u "$USER" -ix bubbleton || true); do
         if [[ $(readlink "/proc/$pid/exe") == "$pkg/bin/bubbleton" ]]; then
             echo "Bubbleton ($pid) utilise la version de la config."
@@ -274,11 +276,11 @@ bubbleton-status:
         fi
     done
 
-# installe la revision choisie sur games puis laisse l'utilisateur relancer le mixeur
+# installe la revision choisie sur ce host puis laisse l'utilisateur relancer le mixeur
 bubbleton ref="main":
     @just bump-bubbleton {{quote(ref)}}
     @just switch
-    @echo "Quitte Bubbleton via File > Quit Bubbleton puis relance-le depuis Rofi."
+    @echo "Quitte Bubbleton via File > Quit Bubbleton puis relance-le (Rofi sur games, /Applications/Nix Apps sur sommei)."
 
 # le `-` devant chaque bump laisse continuer si un depot amont tombe (404,
 # release cassee) : l erreur s affiche, le paquet garde sa version.
