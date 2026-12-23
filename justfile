@@ -55,6 +55,32 @@ status:
         nix store diff-closures "$running" "$repo"
     fi
 
+# hex ecrit lui-meme ses reglages et ignore les liens symboliques : on copie, sans hjem.
+# applique les regles de dictee de config/hex, identiques sur games et sommei
+hex:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    model=ministral-3:8b
+    if ! ollama show "$model" >/dev/null 2>&1; then ollama pull "$model"; fi
+    hex start
+    hex commands init >/dev/null
+    install -m 644 {{flake}}/config/hex/hex.config.ts "$HOME/.config/hex/hex.config.ts"
+    hex commands check
+    hex model use parakeet_v3 --language fr || hex model install parakeet_v3 --language fr
+    hex settings set labs.modes_editor on
+    hex settings set dictation_processing.modes "$(cat {{flake}}/config/hex/modes.json)" >/dev/null
+    # sommei : un service lance avant le telechargement peut ignorer le modele
+    if [ "$(uname)" = "Darwin" ] && ! opencode models 2>/dev/null | grep -qx "ollama/$model"; then
+        opencode service restart
+        sleep 5
+    fi
+    if opencode models 2>/dev/null | grep -qx "ollama/$model"; then
+        echo "hex : regles appliquees, traduction prete"
+    else
+        echo "hex : regles appliquees, mais opencode ne voit pas ollama/$model" >&2
+        exit 1
+    fi
+
 # formate tous les fichiers nix
 fmt:
     nix fmt

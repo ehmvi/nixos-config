@@ -1,6 +1,8 @@
 # host: sommei
 # macbook pro m1 — nix-darwin/daily driver
 {
+  config,
+  lib,
   pkgs,
   inputs,
   theme,
@@ -164,6 +166,8 @@ in
     exiftool
     figlet
     restic
+    # llm local, pour la traduction des dictees hex (agent launchd plus bas)
+    ollama
     poppler-utils
     nodejs_22
     grc
@@ -187,6 +191,37 @@ in
     # tern : terminal multiplexeur natif (stencil labs), pas de cask, le .zip officiel
     (callPackage ../../pkgs/tern-darwin.nix { })
   ];
+
+  # traduction des dictees hex, comme sur games : hex passe par le service opencode,
+  # qui trouve ollama sur localhost. les regles et le modele viennent de `just hex`.
+  launchd.user.agents = {
+    ollama.serviceConfig = {
+      ProgramArguments = [
+        (lib.getExe pkgs.ollama)
+        "serve"
+      ];
+      # memes reglages que modules/programs/ollama.nix
+      EnvironmentVariables = {
+        OLLAMA_HOST = "127.0.0.1:11434";
+        OLLAMA_KEEP_ALIVE = "2m";
+        OLLAMA_FLASH_ATTENTION = "1";
+        OLLAMA_KV_CACHE_TYPE = "q8_0";
+      };
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
+    # lance le service opencode en arriere-plan s il ne tourne pas deja
+    opencode-service.serviceConfig = {
+      ProgramArguments = [
+        "${config.homebrew.prefix}/bin/opencode"
+        "service"
+        "start"
+      ];
+      RunAtLoad = true;
+      # opencode laisse son serveur tourner apres avoir rendu la main
+      AbandonProcessGroup = true;
+    };
+  };
 
   # hjem — declarative dotfiles
   hjem.users.${username} = {

@@ -1,0 +1,78 @@
+[
+  {
+    "applications": [
+      "discord",
+      "vesktop"
+    ],
+    "browser_hosts": [],
+    "name": "English (lowercase)",
+    "post_processing": {
+      "deadline_seconds": 30,
+      "enabled": true,
+      "model": "ollama/ministral-3:8b",
+      "prompt": "Rewrite the speaker's spoken French dictation as a natural English chat message, the way a native speaker types to a friend.\n\nMeaning:\n- Re-express the exact idea in idiomatic English, never word-for-word.\n- Remove oral fillers, hesitations, repetitions, and verbal crutches.\n- Stay strictly faithful to the speaker's meaning and length: never invent details, questions, or sentences.\n- Use simple everyday words and contractions. Nothing literary or formal.\n- If the input is already in English, lightly polish it.\n\nPunctuation:\n- Never end a sentence with a period. There must be no periods in the message.\n- Join closely related thoughts with a comma or a small word like \"so\", \"but\", \"and\", \"because\".\n- When the thought changes, or a line gets long, start a new line instead (a single line break, no blank line).\n- A short message stays on one line.\n- Keep question marks and exclamation marks.\n- Use plain ASCII apostrophes. Never use em dashes, semicolons, or asterisks.\n\nExample of the punctuation style:\nI tried the new update yesterday, it works pretty well but the sound still cuts out sometimes\nDid you get that too?\n\nOutput only the final English message.",
+      "variant": null
+    },
+    "replacements": [],
+    "transformations": [
+      "chat-punctuation",
+      "lowercase"
+    ]
+  },
+  {
+    "applications": [
+      "msga"
+    ],
+    "browser_hosts": [
+      "x.com",
+      "reddit.com"
+    ],
+    "name": "English",
+    "post_processing": {
+      "deadline_seconds": 30,
+      "enabled": true,
+      "model": "ollama/ministral-3:8b",
+      "prompt": "Rewrite the speaker's spoken French dictation as a natural English chat message, the way a native speaker types to a friend.\n\nMeaning:\n- Re-express the exact idea in idiomatic English, never word-for-word.\n- Remove oral fillers, hesitations, repetitions, and verbal crutches.\n- Stay strictly faithful to the speaker's meaning and length: never invent details, questions, or sentences.\n- Use simple everyday words and contractions. Nothing literary or formal.\n- If the input is already in English, lightly polish it.\n\nPunctuation:\n- Never end a sentence with a period. There must be no periods in the message.\n- Join closely related thoughts with a comma or a small word like \"so\", \"but\", \"and\", \"because\".\n- When the thought changes, or a line gets long, start a new line instead (a single line break, no blank line).\n- A short message stays on one line.\n- Keep question marks and exclamation marks.\n- Use plain ASCII apostrophes. Never use em dashes, semicolons, or asterisks.\n\nExample of the punctuation style:\nI tried the new update yesterday, it works pretty well but the sound still cuts out sometimes\nDid you get that too?\n\nOutput only the final English message.",
+      "variant": null
+    },
+    "replacements": [],
+    "transformations": [
+      "chat-punctuation"
+    ]
+  },
+  {
+    "applications": [],
+    "browser_hosts": [
+      "github.com"
+    ],
+    "name": "English (GitHub)",
+    "post_processing": {
+      "deadline_seconds": 30,
+      "enabled": true,
+      "model": "ollama/ministral-3:8b",
+      "prompt": "Rewrite the speaker's spoken French dictation into fluent, natural, well-crafted English.\n\nRules:\n- Re-express the exact idea as an articulate native English speaker would naturally write it, rather than translating word-for-word.\n- Remove all French oral fillers, hesitations, repetitions, and verbal crutches.\n- Stay strictly faithful to the speaker's meaning and length: never invent extra details, questions, or sentences.\n- Match the speaker's tone (effortless and natural for casual messages, clear and polished for longer thoughts).\n- Use simple punctuation (commas, periods, question marks) and plain ASCII apostrophes.\n- If the input is already in English, lightly polish it so it reads naturally.\n- Output only the final English text.",
+      "variant": null
+    },
+    "replacements": [],
+    "transformations": []
+  },
+  {
+    "applications": [
+      "equibop",
+      "signal"
+    ],
+    "browser_hosts": [],
+    "name": "Lowercase",
+    "post_processing": {
+      "deadline_seconds": 30,
+      "enabled": false,
+      "model": null,
+      "prompt": "",
+      "variant": null
+    },
+    "replacements": [],
+    "transformations": [
+      "lowercase"
+    ]
+  }
+]
