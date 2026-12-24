@@ -45,7 +45,7 @@
     # est en git sha256 : le schema github: rejette les revs de 64 caracteres,
     # d'ou l'archive immuable du commit choisi par `just bump-bubbleton`.
     bubbleton = {
-      url = "https://github.com/ehmvi/Bubbleton/archive/50fd83c54e075b8bd69ff324bed555e89dd19ce6fa1136d42eac2a104698d824.tar.gz";
+      url = "https://github.com/ehmvi/Bubbleton/archive/e2a499719822b70ae10b38fb8d3fb199135bd51ea15da017ee4ad49444451485.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {
