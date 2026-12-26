@@ -10,11 +10,11 @@ set -euo pipefail
 base=${COMMIT_BASE:-3546764c782f860b7036c809c8862102c84ca116}
 rev=${1:-HEAD}
 hook=$(dirname "$0")/commit-msg
-echecs=0
 
-# clone superficiel ou revision absente : rev-list echoue ici, le script aussi
-commits=$(git rev-list "$base..$rev" --)
-for commit in $commits; do
+# check-commits --commit <hash> : verifie un seul commit, appele par xargs plus bas
+if [ "${1:-}" = --commit ]; then
+    commit=$2
+    echecs=0
     if git rev-parse --verify --quiet "$commit^2" >/dev/null; then
         echo "commit de merge refuse : $(git log -1 --format='%h %s' "$commit")" >&2
         echecs=$((echecs + 1))
@@ -23,6 +23,12 @@ for commit in $commits; do
         echo "  dans $(git log -1 --format='%h %s' "$commit")" >&2
         echecs=$((echecs + 1))
     fi
-done
+    [ "$echecs" -eq 0 ]
+    exit
+fi
 
-[ "$echecs" -eq 0 ]
+# clone superficiel ou revision absente : rev-list echoue ici, le script aussi
+commits=$(git rev-list "$base..$rev" --)
+[ -n "$commits" ] || exit 0
+# huit commits a la fois. xargs sort en erreur des qu'un seul est refuse
+xargs -n 1 -P 8 "$0" --commit <<<"$commits"
