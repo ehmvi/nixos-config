@@ -196,6 +196,8 @@ in
     pkgs.ventoy
     # lanceur de la suite craft (photocraft, filmcraft...). release linux officielle.
     (pkgs.callPackage ../../pkgs/artcraft-launcher.nix { })
+    # bloodshot : studio de film en code (anomaly), cli et visionneuse, comme sur sommei
+    (pkgs.callPackage ../../pkgs/bloodshot.nix { })
     # figma n'a pas de client linux officiel : figma-linux est l'enveloppe electron
     # non officielle.
     pkgs.figma-linux

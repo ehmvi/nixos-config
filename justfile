@@ -285,6 +285,7 @@ update:
     -just bump-release pkgs/artcraft-launcher.nix
     -just bump-craft
     -just bump-darkline
+    -just bump-bloodshot
     -just bump-tern
     -just bump-ladybird
     -just bump-paper
@@ -467,6 +468,39 @@ bump-darkline:
         -e "s|^( *cliSha256 = \").*(\";)$|\\1$cli_hex\\2|" "$darwin_file"
     rm "$darwin_file.bak"
     echo "darkline : $current_linux -> $version ($channel)"
+
+# passe pkgs/bloodshot.nix a la derniere release stable d'anomaly. version et
+# sha256 (linux et macos) viennent du manifeste json : rien a telecharger.
+bump-bloodshot:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    file="{{flake}}/pkgs/bloodshot.nix"
+    jq="$(nix build --no-link --print-out-paths --inputs-from {{flake}} nixpkgs#jq.bin)/bin/jq"
+    manifest=$(curl -sSfL "https://anoma.ly/release/bloodshot/cli/stable.json")
+    version=$("$jq" -r '.release.version // empty' <<<"$manifest")
+    if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "bloodshot : version inattendue : $version" >&2
+        exit 1
+    fi
+    current=$(sed -nE 's|^ *version = "(.*)";$|\1|p' "$file")
+    if [ "$version" = "$current" ]; then
+        echo "bloodshot : deja en $version"
+        exit 0
+    fi
+    linux_hex=$("$jq" -r '.release.targets["linux-x64"].sha256 // empty' <<<"$manifest")
+    darwin_hex=$("$jq" -r '.release.targets["macos-arm64"].sha256 // empty' <<<"$manifest")
+    for hex in "$linux_hex" "$darwin_hex"; do
+        if ! [[ "$hex" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "bloodshot $version : sha256 manquant ou invalide" >&2
+            exit 1
+        fi
+    done
+    sed -E -i.bak \
+        -e "s|^( *version = \").*(\";)$|\\1$version\\2|" \
+        -e "s|^( *linuxSha256 = \").*(\";)$|\\1$linux_hex\\2|" \
+        -e "s|^( *darwinSha256 = \").*(\";)$|\\1$darwin_hex\\2|" "$file"
+    rm "$file.bak"
+    echo "bloodshot : $current -> $version"
 
 # passe pkgs/ladybird.nix et pkgs/ladybird-darwin.nix a la derniere release.
 # version et sha256 mac viennent de download.ladybird.org/releases.json, le
