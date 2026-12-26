@@ -36,6 +36,21 @@ let
         startupWMClass = class;
       }
     );
+  # handbrake ajoute son patch A26 a ffmpeg, deja integre a ffmpeg 8.1.4 : il ne
+  # s'applique plus et le build echoue. on le retire. a enlever quand
+  # NixOS/nixpkgs#607442 arrive dans unstable.
+  handbrake = pkgs.handbrake.overrideAttrs (
+    old:
+    let
+      inherit (old.passthru) ffmpeg-hb;
+      fixed = ffmpeg-hb.overrideAttrs (ff: {
+        patches = lib.filter (p: !lib.hasInfix "/contrib/ffmpeg/A26-" (toString p)) ff.patches;
+      });
+    in
+    {
+      buildInputs = map (p: if p == ffmpeg-hb then fixed else p) old.buildInputs;
+    }
+  );
 in
 
 {
@@ -169,15 +184,15 @@ in
     # transcodage et compression video (gui gtk4 + HandBrakeCLI), avec svt-av1/x265/x264
     # et nvenc (av1/hevc/h264 sur la rtx 4070). handbrake charge libnvidia-encode.so.1 par
     # dlopen : sans /run/opengl-driver/lib dans LD_LIBRARY_PATH, nvenc disparait. le paquet
-    # reste pris du cache binaire, seul le wrapper s'assemble en local.
+    # se compile en local tant que l'override ci-dessus reste.
     (pkgs.symlinkJoin {
       name = "handbrake-nvenc";
-      paths = [ pkgs.handbrake ];
+      paths = [ handbrake ];
       nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
       postBuild = ''
         for program in ghb HandBrakeCLI; do
           rm "$out/bin/$program"
-          makeWrapper "${pkgs.handbrake}/bin/$program" "$out/bin/$program" \
+          makeWrapper "${handbrake}/bin/$program" "$out/bin/$program" \
             --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib
         done
       '';

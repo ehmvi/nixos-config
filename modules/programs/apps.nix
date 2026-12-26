@@ -45,47 +45,9 @@
     # libstdc++ ni libvulkan.
     (
       let
-        # 0.1.14 : retour des quotas Antigravity via `agy usage` (pingdotgg/t3code#47750)
-        # et settle hors-ligne (pingdotgg/t3code#24917, des 0.1.12).
-        # nixpkgs est reste a 0.1.8 : enlever version, src, pnpmDeps et
-        # t3code-resource-monitor quand NixOS/nixpkgs#589125 arrive dans unstable.
-        version = "0.1.14";
-        src = fetchFromGitHub {
-          owner = "pingdotgg";
-          repo = "t3code";
-          tag = "v${version}";
-          hash = "sha256-sR8dtnMN4GgSDIxpHf184n5LmclPPLGXsw+twSI/IlE=";
-        };
         t3 = t3code.override {
           enableClaude = true;
           enableCodex = false;
-          t3code-unwrapped = t3code.unwrapped.overrideAttrs (old: {
-            inherit version src;
-            pnpmDeps = fetchPnpmDeps {
-              pnpm = pnpm_12;
-              inherit (old) pname pnpmWorkspaces;
-              inherit version src;
-              fetcherVersion = 5;
-              hash = "sha256-OOWOuXgI5fEcdAF+SjJnJW5waKB9vMxHHYk1JtesL1o=";
-            };
-            # vite.config.ts utilise deja "127.0.0.1" en amont des 0.1.14
-            postPatch = lib.replaceStrings [ "--replace-fail" ] [ "--replace-warn" ] (old.postPatch or "");
-          });
-          t3code-resource-monitor = t3code.resourceMonitor.overrideAttrs (old: {
-            inherit version src;
-            cargoDeps = rustPlatform.fetchCargoVendor {
-              inherit (old) pname sourceRoot;
-              inherit version src;
-              hash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
-            };
-            # un test appelle date avec la syntaxe bsd
-            postPatch = (old.postPatch or "") + ''
-              substituteInPlace src/main.rs \
-                --replace-fail '"-r",' '"-d",' \
-                --replace-fail '&(row.start_time_micros / 1_000_000).to_string(),' \
-                               '&format!("@{}", row.start_time_micros / 1_000_000),'
-            '';
-          });
         };
       in
       symlinkJoin {
