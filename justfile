@@ -604,10 +604,18 @@ bump-craft:
     file="{{flake}}/pkgs/craft-apps.json"
     jq="$(nix build --no-link --print-out-paths --inputs-from {{flake}} nixpkgs#jq.bin)/bin/jq"
     json=$(cat "$file")
+    # une requete par app, toutes en parallele : urlnum rend chaque reponse a son app
+    urls=()
+    for repo in $("$jq" -r 'keys[] as $id | .[$id].repo' <<<"$json"); do
+        urls+=(-o /dev/null "https://github.com/$repo/releases/latest")
+    done
+    answers=$(curl -sSfL --parallel --parallel-max 8 -w '%{urlnum} %{url_effective}\n' "${urls[@]}")
+    n=0
     for id in $("$jq" -r 'keys[]' <<<"$json"); do
         repo=$("$jq" -r --arg id "$id" '.[$id].repo' <<<"$json")
         current=$("$jq" -r --arg id "$id" '.[$id].version' <<<"$json")
-        latest=$(curl -sSfL -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")
+        latest=$(awk -v n="$n" '$1 == n { print $2 }' <<<"$answers")
+        n=$((n + 1))
         version=${latest##*/v}
         if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
             echo "$repo : tag inattendu : $latest" >&2
