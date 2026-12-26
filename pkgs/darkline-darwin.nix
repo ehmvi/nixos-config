@@ -11,9 +11,9 @@
 }:
 
 let
-  version = "1.5.11";
-  appSha256 = "53aad9474cdc1f32007e68ddea47983891673572b36395c8bc54bc9c0a54c993";
-  cliSha256 = "9fe5c097cc1cd7d4f0bd2eca6c0da7d90d70458fc10840e08f1293661b26d0cf";
+  version = "1.5.17";
+  appSha256 = "41ea5ab336655aebef91f678cce116fc86ebfe545fef788366e80604122332f7";
+  cliSha256 = "fead6e2b9a7b59c5750adb0ed1108f5fc09481c7cf9b46de387df17acdf25c67";
 
   appZip = fetchurl {
     url = "https://anoma.ly/release/darkline/files/${appSha256}/Darkline-${version}-macos-universal.zip";

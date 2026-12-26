@@ -43,9 +43,9 @@
   },
   "lightcraft": {
     "repo": "storytold/lightcraft",
-    "version": "0.23.0",
-    "linux": "sha256-Io4UjZj478Of92K1Jm1ErqZaMCd4AY+HG2F8XOAX8Ws=",
-    "darwin": "sha256-ArPZG0zcQJz0I6BEOQbyde4mmT7icFJU8wPdKgAbXcE="
+    "version": "0.24.0",
+    "linux": "sha256-01AVS4DZ8osD8/ffPT0lLEJaWTQAX87iOu1tFglzn4c=",
+    "darwin": "sha256-+DgMf63kbGmBLlpuM4SBy9SS6tR5/Kz0gIeoICNiVgI="
   },
   "materialcraft": {
     "repo": "storytold/materialcraft",
@@ -61,9 +61,9 @@
   },
   "solidcraft": {
     "repo": "tangency-labs/solidcraft",
-    "version": "0.70.0",
-    "linux": "sha256-Ve0qBZ9T2Erg6EyLlXKHi25tn5xuQ8iKJ6AIkIWTuno=",
-    "darwin": "sha256-uv70pWbBzsTjJ49Q/vnhAyKKHa6/dBZR8t5OL/66Aj0="
+    "version": "0.72.1",
+    "linux": "sha256-Z9JSErEoh2jf9191pFg/EBKIkDffPhCQQ/DdHc2BZmg=",
+    "darwin": "sha256-CZ45b4N4engVJ0pQGpkEOhWD19M7OCdWVl7/vZFzU6o="
   },
   "soundcraft": {
     "repo": "storytold/soundcraft",

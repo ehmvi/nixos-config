@@ -26,8 +26,8 @@
 }:
 
 let
-  version = "1.5.11";
-  debSha256 = "ab95dae66287474fc335b3e2503684c837e69f30c39752b04418029ef2e84fcf";
+  version = "1.5.17";
+  debSha256 = "1f4cfd87280d7a30e693951326dbec3bfa63324cdb9d2244e1ad4d93b7176496";
 in
 stdenv.mkDerivation {
   pname = "darkline";
