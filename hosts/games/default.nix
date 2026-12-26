@@ -233,6 +233,15 @@ in
     # pris dans llm-agents (cache numtide), comme sur sommei : le canal
     # unstable a plusieurs versions de retard. etat dans ~/.codex.
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
+    # outils que les agents de code appellent sans cesse : absents du path, chaque
+    # session perdait des appels a les chercher. sommei a deja jq.
+    pkgs.jq
+    # un simple lien vers python3 : le paquet entier installerait aussi sa sortie
+    # doc, qui ne se construit pas dans ce nixpkgs
+    (pkgs.runCommand "python3-bin" { } ''
+      mkdir -p $out/bin
+      ln -s ${pkgs.python3}/bin/python3 $out/bin/python3
+    '')
     # daw. nixpkgs suit la derniere release upstream. unfree, donc hors du
     # cache : le .deb se telecharge et le paquet se construit en local.
     pkgs.bitwig-studio
