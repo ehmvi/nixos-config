@@ -34,7 +34,7 @@ Pour remplacer le runner : le supprimer dans Forgejo, en créer un autre, refair
 
 ## Déploiement automatique sur games
 
-`modules/programs/autodeploy.nix` (logique dans `autodeploy.sh`). Toutes les 10 minutes, `games` récupère `main` depuis Forgejo et construit son système. Le build de la CI est déjà dans le store, donc en général rien ne compile. Puis :
+`modules/programs/autodeploy.nix` (logique dans `autodeploy.sh`). Toutes les minutes, `games` récupère `main` depuis Forgejo et construit son système. Le build de la CI est déjà dans le store, donc en général rien ne compile. Puis :
 
 - **en direct** (`switch`) si rien ne bloque ;
 - **au prochain démarrage** (`boot`) si un jeu tourne (gamemode), ou si le switch redémarrerait `tailscaled` ou `NetworkManager` : ça couperait Moonlight et l'accès à distance ;

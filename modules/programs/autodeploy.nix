@@ -1,5 +1,5 @@
 # module: programs/autodeploy
-# applique main sur l'hote toutes les 10 min (docs/ci.md). le build de la ci
+# applique main sur l'hote toutes les minutes (docs/ci.md). le build de la ci
 # est deja dans le store : en general, rien a compiler. la logique est dans
 # autodeploy.sh, shellcheck la verifie au build.
 {
@@ -70,7 +70,10 @@ in
     wantedBy = [ "timers.target" ];
     timerConfig = {
       OnBootSec = "5min";
-      OnUnitInactiveSec = "10min";
+      # un passage sans nouveau commit coute environ 0,1 s de cpu
+      OnUnitInactiveSec = "1min";
+      # le defaut (1 min) doublerait l'attente
+      AccuracySec = "5s";
     };
   };
 

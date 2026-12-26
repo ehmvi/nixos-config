@@ -40,8 +40,15 @@ fi
 if [ "$(cat "$state/built-rev" 2>/dev/null || true)" = "$rev" ] && [ -e "$state/result" ]; then
     target=$(readlink -f "$state/result")
 else
+    # un main qui ne se construit pas est retente toutes les 10 min, pas a chaque passage
+    if [ "$(cat "$state/build-failed" 2>/dev/null || true)" = "$rev" ] &&
+        [ $(($(date +%s) - $(date -r "$state/build-failed" +%s))) -lt 600 ]; then
+        say "$short ne se construit pas, prochain essai dans 10 min au plus"
+        exit 0
+    fi
     if ! target=$(nix build --print-out-paths --out-link "$state/result" \
         "git+file://$repo?ref=main&rev=$rev#nixosConfigurations.$HOST.config.system.build.toplevel"); then
+        printf '%s\n' "$rev" >"$state/build-failed"
         say "$short ne se construit pas"
         exit 1
     fi
@@ -92,14 +99,26 @@ if [ -S "/run/user/$uid/bus" ]; then
         reasons+=("un jeu tourne")
     fi
 fi
-# dry-activate liste ce que le switch arreterait ou redemarrerait, sans rien toucher
-affected=$("$target/bin/switch-to-configuration" dry-activate 2>&1 |
-    sed -n -E 's/^would (stop|restart) the following units: //p' | tr ',' '\n' | tr -d ' ' || true)
-for unit in $GATED_UNITS; do
-    if grep -qxF "$unit" <<<"$affected"; then
-        reasons+=("redemarrerait $unit")
+# dry-activate liste ce que le switch arreterait ou redemarrerait, sans rien toucher.
+# inutile si un jeu tourne : le switch attend deja. une reponse bloquante est gardee
+# dans $state/gated : le minuteur passe chaque minute, et rien ne change tant que le
+# systeme en place et la cible sont les memes.
+if [ "${#reasons[@]}" -eq 0 ]; then
+    if [ "$(sed -n 1p "$state/gated" 2>/dev/null || true)" = "$current $target" ]; then
+        mapfile -t reasons < <(sed 1d "$state/gated")
+    else
+        affected=$("$target/bin/switch-to-configuration" dry-activate 2>&1 |
+            sed -n -E 's/^would (stop|restart) the following units: //p' | tr ',' '\n' | tr -d ' ' || true)
+        for unit in $GATED_UNITS; do
+            if grep -qxF "$unit" <<<"$affected"; then
+                reasons+=("redemarrerait $unit")
+            fi
+        done
+        if [ "${#reasons[@]}" -gt 0 ]; then
+            printf '%s\n' "$current $target" "${reasons[@]}" >"$state/gated"
+        fi
     fi
-done
+fi
 
 if [ "${#reasons[@]}" -gt 0 ]; then
     stage
