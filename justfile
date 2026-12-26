@@ -1,6 +1,12 @@
 # nixos-config. `just` pour lister.
 flake := justfile_directory()
 
+# nix garde un cache d'evaluation par url de flake, avec un seul ecrivain a la
+# fois : deux evaluations en parallele sur la meme url en perdent une. le depot
+# n'a pas de sous-module, donc `?submodules=1` donne les memes sources et les
+# memes derivations, avec un cache a part pour sommei.
+sommei := flake + "?submodules=1#darwinConfigurations.sommei"
+
 # liste les recettes
 default:
     @just --list
@@ -92,15 +98,32 @@ lint:
     set -euo pipefail
     nix run --inputs-from {{flake}} nixpkgs#statix -- check .
     nix run --inputs-from {{flake}} nixpkgs#deadnix -- --fail .
-    nix eval --raw {{flake}}#darwinConfigurations.sommei.config.system.activationScripts.postActivation.text \
+    nix eval --raw '{{sommei}}.config.system.activationScripts.postActivation.text' \
         | nix run --inputs-from {{flake}} nixpkgs#shellcheck -- --shell=bash -
 
 # gate local : format + lint + eval. la CI le rejoue, puis `just commits` et `just scan`.
+# games et sommei sont verifies en parallele ; le journal de sommei s'affiche a la fin.
 check:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    log=$(mktemp)
+    trap 'rm -f "$log"' EXIT
+    just _check-sommei >"$log" 2>&1 &
+    code=0
+    just _check-games || code=$?
+    wait $! || code=$?
+    cat "$log"
+    exit "$code"
+
+# les etapes d'une meme file partagent un cache d'evaluation : elles restent en serie
+_check-games:
     nix build --no-link {{flake}}#checks.$(nix eval --impure --raw --expr 'builtins.currentSystem').formatting
-    just lint
-    just eval
+    just eval-games
     just hypr
+
+_check-sommei:
+    just lint
+    just eval-sommei
 
 # checks.hyprland du flake. paquet linux : rien a verifier sur sommei
 # verifie hyprland.lua avec hyprland --verify-config
@@ -119,9 +142,15 @@ hooks:
     git -C {{flake}} config core.hooksPath .githooks
 
 # évalue les 2 hosts sans rien construire : attrape options inexistantes et fautes de frappe
-eval:
-    nix eval {{flake}}#nixosConfigurations.games.config.system.build.toplevel.drvPath
-    nix eval {{flake}}#darwinConfigurations.sommei.config.system.build.toplevel.drvPath
+eval: eval-games eval-sommei
+
+# `path-info --derivation` et pas `nix eval` : la meme evaluation, mais nix eval ne
+# lit pas le cache. sources inchangees : reponse immediate, et `just build` en profite.
+eval-games:
+    nix path-info --derivation {{flake}}#nixosConfigurations.games.config.system.build.toplevel
+
+eval-sommei:
+    nix path-info --derivation '{{sommei}}.config.system.build.toplevel'
 
 # controle rapide (lecture seule, sans build) de l'etat reel de cet hote :
 # unites en echec, liens nix casses, mimeapps obsoletes, garde-fous materiels.
