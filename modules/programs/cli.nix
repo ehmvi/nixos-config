@@ -12,6 +12,20 @@ let
       mkdir -p $out/share/nushell/vendor/autoload
       ${cmd} > $out/share/nushell/vendor/autoload/${name}-init.nu
     '';
+
+  # TEMPORAIRE : fj 0.7.0 genere un parametre nushell invalide (`[OWNER]/NAME`), et nu
+  # affiche une erreur a chaque ouverture. symlinkJoin evite de recompiler fj.
+  # --replace-fail casse le build des que l'amont est corrige : supprimer alors ce bloc.
+  # ce nom local passe avant celui de `with pkgs` plus bas
+  forgejo-cli = pkgs.symlinkJoin {
+    inherit (pkgs.forgejo-cli) name meta;
+    paths = [ pkgs.forgejo-cli ];
+    postBuild = ''
+      nu=share/nushell/vendor/autoload/fj.nu
+      rm $out/$nu
+      substitute ${pkgs.forgejo-cli}/$nu $out/$nu --replace-fail '[OWNER]/NAME:' 'owner_name:'
+    '';
+  };
 in
 {
   environment.systemPackages = with pkgs; [
