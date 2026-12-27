@@ -4,7 +4,7 @@
 # craft-app-darwin.nix prend le .dmg sur sommei. version et hash viennent de
 # craft-apps.json (modules/programs/craft.nix), `just bump-craft` les avance.
 # les apps chargent leur pile graphique par dlopen (wayland, x11, egl,
-# vulkan, dbus), d'ou runtimeDependencies : une seule liste couvre les 14.
+# vulkan, dbus), d'ou runtimeDependencies : une seule liste les couvre toutes.
 # filmcraft charge aussi libva et libcuda : driverLink ajoute
 # /run/opengl-driver/lib au rpath, ou nixos met le pilote.
 {
@@ -43,7 +43,7 @@ stdenv.mkDerivation {
 
   nativeBuildInputs = [ autoPatchelfHook ];
 
-  # alsa : lie directement par les apps audio (soundcraft, filmcraft...)
+  # alsa : lie directement par les apps audio (filmcraft...)
   buildInputs = [
     alsa-lib
     stdenv.cc.cc.lib
