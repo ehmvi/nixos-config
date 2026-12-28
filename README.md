@@ -9,7 +9,7 @@ A single Nix flake managing one NixOS desktop and one macOS (`nix-darwin`) lapto
 
 | Host | Hardware | Platform | GPU | Role |
 |---|---|---|---|---|
-| `games` | i7-13700KF, ASUS TUF H770-Pro | NixOS (`x86_64-linux`) | NVIDIA RTX 4070 | Desktop, gaming (dual-boot Windows) |
+| `games` | i7-13700KF, ASUS TUF H770-Pro | NixOS (`x86_64-linux`) | NVIDIA RTX 4070 | Desktop, gaming |
 | `sommei` | MacBook Pro M1 Pro | `nix-darwin` (`aarch64-darwin`) | Apple Silicon | Multimedia daily driver |
 
 ## Architecture

@@ -51,14 +51,10 @@
 - **`TAG+="uaccess"` udev rules must sort before `73-seat-late.rules`.**
   `services.udev.extraRules` writes `99-local.rules`, too late, so the gaming
   rules ship as `70-gaming.rules` through `services.udev.packages`.
-- **workspaces are assigned in `hyprland.lua`**, no app starts with the session. a terminal stays on the
-  current workspace. 1 is grok bot and mistral vibe. 2 is t3 code
-  (`com.t3tools.T3Code`, or `t3code` from its `.desktop`). 3 has no rule. 4 is
-  brave. 5 is vesktop, equibop and signal. 6 is games: steam or umu-proton
-  games (`steam_app_<id>`, `steam_app_default`) and gamescope. 7 is the
-  launchers: steam, lutris and battle.net. 10 is monitoring: bottom and nvtop,
-  each launched with its own class (`ws10-btm`, `ws10-nvtop`), and
-  coolercontrol. gajim has no workspace.
+- **workspaces are assigned in `hyprland.lua`**, no app starts with the session. a
+  terminal stays on the current workspace. the rules there say which app goes
+  where, by window class: 1 web, 2 code and agents, 3 social, 6 games, 7
+  launchers, 8 capture and studio, 9 music and downloads, 10 monitoring.
 - **`pkexec` is not setuid by default** on current nixos
   (`security.polkit.enablePkexecWrapper`). use `sudo`.
 - **`~/.config/mimeapps.list` wins over `/etc/xdg/mimeapps.list`.** apps

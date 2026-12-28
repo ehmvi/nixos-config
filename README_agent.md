@@ -10,7 +10,7 @@
 > project. it is tailored to my own machines and habits, so most of it will not
 > work out of the box for you.
 
-three machines share this repo: two nixos hosts and one macbook under
+two machines share this repo: one nixos desktop and one macbook under
 nix-darwin. dotfiles are managed by [hjem](https://github.com/feel-co/hjem) in
 symlink-only mode: native config files in `config/` are the single source of
 truth, and hjem just links them into place.
@@ -28,7 +28,7 @@ reflects where i was in the learning curve when i made it.
 
 | name | machine | platform | gpu | role |
 |---|---|---|---|---|
-| `games` | asus tuf gaming h770-pro, i7-13700kf | nixos | nvidia rtx 4070 | desktop, gaming, dual boot with windows |
+| `games` | asus tuf gaming h770-pro, i7-13700kf | nixos | nvidia rtx 4070 | desktop, gaming |
 | `sommei` | macbook pro (m1 pro) | nix-darwin (`aarch64-darwin`) | apple (integrated) | multimedia daily driver |
 
 `hyprland.lua` now holds only `games` values (monitor, flat mouse). the
@@ -76,8 +76,8 @@ subset of tools differ.
 ## flake inputs
 
 inputs that ship a `nixpkgs` or `nix-darwin` input follow ours, so the lock
-keeps a single copy of each. `hermes-agent` is the exception: upstream only tests
-its package against its own `nixpkgs`.
+keeps a single copy of each. `llm-agents` is the exception: its binary cache is
+built against its own `nixpkgs`.
 
 ## theming
 
@@ -191,7 +191,6 @@ a fresh install restores the config, not the following. redo these by hand:
 | tailscale identity | `/var/lib/tailscale` | `sudo tailscale up` |
 | mullvad lan sharing | mullvad settings | `mullvad lan set allow` (otherwise tailscale goes through a derp relay when mullvad is on) |
 | mullvad quantum resistance | mullvad settings | `mullvad tunnel set quantum-resistant on` (check with `mullvad tunnel get`) |
-| windows clock (`games` dual boot) | windows registry | set `RealTimeIsUniversal = 1` so both systems read the hardware clock as utc |
 | wayle gui tweaks | `~/.config/wayle/runtime.toml` | copy anything worth keeping into `config/wayle/config-<host>.toml` |
 | ssh keys | `~/.ssh` | generate new ones and add them to github |
 | sops age host key | `/var/lib/sops-nix/key.txt` | `age-keygen -pq` as root; see `docs/secrets.md` |
