@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# lance gitleaks avec les arguments recus, pour pre-commit et pre-push.
+set -euo pipefail
+
+if command -v gitleaks >/dev/null 2>&1; then
+    exec gitleaks "$@"
+fi
+# meme version que `just scan` : le nixpkgs du flake.lock
+flake=$(cd "$(dirname "$0")/.." && pwd)
+exec nix run --option warn-dirty false --inputs-from "$flake" nixpkgs#gitleaks -- "$@"

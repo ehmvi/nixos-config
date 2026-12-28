@@ -47,7 +47,7 @@ fonctionnel.
 ## avant de pousser
 
 lancer `just check` et `just commits`. `just hooks`, une fois par clone,
-branche les hooks commit-msg et pre-commit (gitleaks sur l index). `just check` passe shellcheck sur
+branche les hooks commit-msg, pre-commit (gitleaks sur l index) et pre-push (gitleaks sur ce qui part). `just check` passe shellcheck sur
 `postActivation` seulement. pour un autre extrait d'activation darwin, lancer
 `just build` sur sommei : nix-darwin echoue sur un avertissement shellcheck.
 

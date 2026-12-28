@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# teste commit-msg et check-commits dans un depot jetable.
+# teste les hooks et check-commits dans un depot jetable.
 set -euo pipefail
 
 hooks=$(cd "$(dirname "$0")" && pwd)
@@ -65,6 +65,23 @@ git add fuite.txt
 verifie refuse "pre-commit : jeton github indexe" commit -m "feat: fuite"
 git rm -q --cached fuite.txt
 rm "$repo/fuite.txt"
+
+# pre-push : le jeton est commite sans les hooks, puis pousse vers un depot nu
+remote=$repo/.git/distant.git
+git init -q --bare "$remote"
+git branch -q propre
+verifie passe "pre-push : branche sans secret" git push -q "$remote" propre
+git checkout -q -b fuite
+printf 'token = "%s%s"\n' "ghp_" "4fT8kQ2mZ7xR1vB9nL3cW6yP0sJ5hD8gA2eK" >"$repo/fuite.txt"
+git add fuite.txt
+git commit -q --no-verify -m "feat: fuite"
+git rm -q fuite.txt
+commit -m "feat: retire le jeton"
+verifie refuse "pre-push : jeton retire, encore dans l'historique" git push -q "$remote" fuite
+verifie passe "pre-push : secret dans une autre branche locale" git push -q "$remote" propre:autre
+verifie passe "pre-push : suppression de branche" git push -q "$remote" :autre
+verifie refuse "pre-push : historique illisible" "$hooks/pre-push" <<<"refs/heads/x 1111111111111111111111111111111111111111 refs/heads/x 0"
+git checkout -q main
 
 git config --unset core.hooksPath
 verifie passe "ci : commits propres, fautes anterieures ignorees" politique

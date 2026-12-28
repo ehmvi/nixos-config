@@ -137,7 +137,7 @@ commits rev="HEAD":
     {{flake}}/.githooks/test
     cd {{flake}} && .githooks/check-commits {{rev}}
 
-# branche les hooks commit-msg et pre-commit (gitleaks) : une fois par clone, vaut pour tous ses worktrees
+# branche les hooks commit-msg, pre-commit et pre-push (gitleaks) : une fois par clone, vaut pour tous ses worktrees
 hooks:
     git -C {{flake}} config core.hooksPath .githooks
 

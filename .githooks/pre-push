@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# refuse un push dont l'historique contient un secret (gitleaks). rattrape ce que
+# pre-commit n'a pas vu : commit --no-verify, ou fait sans les hooks. le miroir
+# github est public : une fois pousse, un secret est a remplacer.
+# branche par `just hooks`. contournement volontaire : git push --no-verify.
+set -euo pipefail
+
+# git donne une ligne par ref : <ref locale> <hash local> <ref distante> <hash distant>
+revs=()
+while read -r _ rev _ _; do
+    # hash nul : suppression de la ref, rien n'est envoye
+    if ! [[ $rev =~ ^0+$ ]]; then revs+=("$rev"); fi
+done
+[ "${#revs[@]}" -gt 0 ] || exit 0
+
+# gitleaks sort en succes meme quand git log echoue : l'erreur n'est que dans son
+# journal. on le relit, pour ne jamais laisser partir un historique non verifie.
+journal=$(mktemp)
+trap 'rm -f "$journal"' EXIT
+code=0
+# seulement ce qui part : un secret dans une autre branche locale ne bloque pas
+"$(dirname "$0")/gitleaks" git --log-opts="${revs[*]}" --redact --verbose --no-banner --no-color --log-level warn 2>"$journal" || code=$?
+cat "$journal" >&2
+if grep -qE '\b(ERR|FTL)\b' "$journal"; then
+    echo "push refuse : gitleaks n'a pas pu lire l'historique" >&2
+    code=1
+fi
+exit "$code"
