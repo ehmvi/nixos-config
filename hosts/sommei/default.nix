@@ -273,6 +273,15 @@ in
       sudo --user=${username} -- ${pkgs.duti}/bin/duti -s anomaly.darkline com.adobe.pdf all >/dev/null 2>&1 \
         || echo "sommei : association pdf darkline non appliquee" >&2
     fi
+
+    # bubbleton : chaque switch recopie l'app avec la date du store (1970). macos et le
+    # lanceur ne voient donc pas que l'icone a change et gardent l'ancienne en cache.
+    bubbletonApp="/Applications/Nix Apps/Bubbleton.app"
+    if [ -d "$bubbletonApp" ]; then
+      touch "$bubbletonApp" \
+        || echo "sommei : date de bubbleton non mise a jour, icone peut-etre ancienne" >&2
+      sudo --user=${username} -- /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$bubbletonApp" >/dev/null 2>&1 || true
+    fi
   '';
 
   # caps lock ne verrouille plus les majuscules. il devient commande
