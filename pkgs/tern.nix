@@ -1,7 +1,6 @@
 # tern (stencil labs) : terminal multiplexeur natif en rust, avec session daemon
 # et blocs (editeur, fichiers, navigateur, agents). archive officielle du service
 # de builds de stencil ; sha256 tire du manifeste signe de la release.
-# sommei prend tern-darwin.nix.
 # tern ne s'integre pas au bureau depuis /nix/store et ne peut pas s'y mettre a
 # jour : registerPhase ecrit l'entree .desktop et les icones dans $out, et
 # `just bump-tern` avance la version.

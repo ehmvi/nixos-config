@@ -107,10 +107,7 @@ in
       "hermes-desktop"
       # terminal principal (kitty.conf gere par hjem plus bas)
       "kitty"
-      # macshot : captures et enregistrement d ecran annotes, cask officiel
-      "macshot"
       "marta"
-      "monal"
       # client pour regarder le bureau de games via tailscale
       "moonlight"
       "mullvad-browser"
@@ -121,7 +118,6 @@ in
       # msga : client slack natif (c++), pas electron. non notarise : au premier
       # lancement, reglages > confidentialite et securite > "ouvrir quand meme".
       "punarinta/msga/msga"
-      "super-productivity"
       "xquartz"
       "hopper-disassembler"
       "handbrake-app"
@@ -173,8 +169,6 @@ in
     (callPackage ../../pkgs/ladybird-darwin.nix { })
     # darkline : lecteur et editeur pdf natif (app bureau et cli), pas de cask
     (callPackage ../../pkgs/darkline-darwin.nix { })
-    # tern : terminal multiplexeur natif (stencil labs), pas de cask, le .zip officiel
-    (callPackage ../../pkgs/tern-darwin.nix { })
     # bloodshot : studio de film en code (anomaly), cli et visionneuse, comme sur games
     (callPackage ../../pkgs/bloodshot.nix { })
     # bubbleton : mixeur audio live et hote de plugins, meme revision que games.
