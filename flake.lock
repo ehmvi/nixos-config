@@ -24,14 +24,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1798401490,
-        "narHash": "sha256-5RqITg44nV7Lw0Yut8RJisoHsDaVHtPy/gs9e6BjrKQ=",
+        "lastModified": 1798491341,
+        "narHash": "sha256-g65Rx0SOd5NvJCjjYjEGwP4DmZDFVwlZek9wEg9oUVA=",
         "type": "tarball",
-        "url": "https://github.com/ehmvi/Bubbleton/archive/4b244a0c650acdbbdd35c90082c709313af54f4b0d05b50794a91a357c73bf81.tar.gz"
+        "url": "https://github.com/ehmvi/Bubbleton/archive/c6807e7a464ae326cce1087dc05fb375017782367f6bb96a5293896f4090276e.tar.gz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://github.com/ehmvi/Bubbleton/archive/4b244a0c650acdbbdd35c90082c709313af54f4b0d05b50794a91a357c73bf81.tar.gz"
+        "url": "https://github.com/ehmvi/Bubbleton/archive/c6807e7a464ae326cce1087dc05fb375017782367f6bb96a5293896f4090276e.tar.gz"
       }
     },
     "bun2nix": {
