@@ -8,7 +8,7 @@
 }:
 
 let
-  # meme fond que hyprlock (option fyrr.wallpapers.lock, ayanami par defaut) :
+  # meme fond que hyprlock (option fyrr.wallpapers.lock) :
   # les deux ecrans de mot de passe se ressemblent, le bureau a son propre fond
   lockWallpaper = config.fyrr.wallpapers.lock;
 

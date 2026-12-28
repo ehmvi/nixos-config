@@ -14,7 +14,7 @@ let
   # "#rrggbb" -> "rrggbb"
   hex = c: builtins.substring 1 6 c;
 
-  # fonds partages avec sddm.nix (options fyrr.wallpapers, defauts dans wallpapers.nix)
+  # fonds partages avec sddm.nix (options fyrr.wallpapers)
   lockWallpaper = config.fyrr.wallpapers.lock;
   desktopWallpaper = config.fyrr.wallpapers.desktop;
 
