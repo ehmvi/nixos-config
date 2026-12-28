@@ -1,13 +1,13 @@
 # module: shared/libgen-mcp
 # declare les serveurs mcp libgen et library (pi5, tailnet seulement) dans chaque client
-# d'agent : claude code, codex, cursor, opencode, grok et hermes, sur nixos et
+# d'agent : codex, cursor, opencode, grok et hermes, sur nixos et
 # nix-darwin. meme principe que canvi : un service sur pi5 derriere
 # `tailscale serve`, et chaque machine pointe vers son url.
 # ces fichiers sont de l'etat que les clients reecrivent : pas de lien hjem, on
 # ajoute l'entree seulement si elle manque. cursor, opencode, grok et hermes ne
 # sont touches que si leur dossier existe deja.
 # zed n'est pas gere : son settings.json est du jsonc, et ses agents acp
-# (claude, codex, cursor) lisent deja leur propre config.
+# (codex, cursor) lisent deja leur propre config.
 # mkHost importe ce module.
 {
   lib,
@@ -69,13 +69,6 @@ let
       register() {
         name="$1"
         url="$2"
-
-        # claude code : entree http dans mcpServers (portee utilisateur).
-        claude="$HOME/.claude.json"
-        if [ ! -e "$claude" ]; then
-          install -m 600 /dev/null "$claude"
-        fi
-        add_json "$claude" ".mcpServers[\"$name\"]" "$(jq -n --arg url "$url" '{ type: "http", url: $url }')"
 
         # codex
         mkdir -p "$HOME/.codex"

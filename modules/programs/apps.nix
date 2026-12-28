@@ -37,7 +37,7 @@
     vesktop # 2e client Discord, session/config séparées d'Equibop (voulu)
     wezterm
     zed-editor
-    # t3 code : interface pour les agents. claude code a la place de codex.
+    # t3 code : interface pour les agents.
     # gh et git restent. games seulement (ce module n'est pas
     # importe par sommei, qui prend le cask).
     # la voix charge koffi et ggml par dlopen. le runpath d'electron ne
@@ -46,7 +46,7 @@
     (
       let
         t3 = t3code.override {
-          enableClaude = true;
+          enableClaude = false;
           enableCodex = false;
         };
       in

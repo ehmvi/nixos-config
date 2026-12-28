@@ -111,7 +111,6 @@
   environment.systemPackages = with pkgs; [
     fastfetch
     unzip
-    claude-code
     # paquet seul et pas programs.starship : le module nixos n initialise que
     # bash/zsh/fish/xonsh, pas nushell. l'init nu est l'autoload ci-dessous
     starship
