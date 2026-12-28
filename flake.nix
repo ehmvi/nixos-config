@@ -91,7 +91,7 @@
           builder,
           modules,
           username, # compte principal du host, passe aux modules via specialArgs
-          themeVariant ? "ramiel",
+          themeVariant,
           darwin ? false,
         }:
         let

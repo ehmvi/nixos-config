@@ -17,7 +17,7 @@ A single Nix flake managing one NixOS desktop and one macOS (`nix-darwin`) lapto
 ```
 .
 ├── flake.nix         # Flake inputs, dev shell, and host definitions
-├── theme.nix         # Single-source color palettes (ramiel, ramiel-orange, st-catherine, blood, copland, herbanium, lesende)
+├── theme.nix         # Single-source color palettes (st-catherine, lesende)
 ├── justfile          # Build, switch, lint, health check, and update tasks
 ├── hosts/            # Per-machine entry points (games, sommei)
 ├── modules/

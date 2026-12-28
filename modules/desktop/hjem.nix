@@ -44,9 +44,8 @@ let
     ''
   );
 
-  # themes discord : depot ehmvi/ramiel (entree flake), un fichier par variante.
-  # st-catherine reprend sa structure (src/ramiel.css), avec ses propres palettes.
-  stCatherine = theme.variant == "st-catherine";
+  # themes discord : structure du depot ehmvi/ramiel (entree flake, src/ramiel.css),
+  # avec les palettes de config/discord.
   mkStCatherine = name: description: palettes: ''
     /**
      * @name ${name}
@@ -58,30 +57,20 @@ let
     ${builtins.readFile "${inputs.ramiel}/src/ramiel.css"}
     ${lib.concatMapStringsSep "\n" theme.render palettes}
   '';
-  discordThemes = builtins.mapAttrs pkgs.writeText (
-    import "${inputs.ramiel}/themes.nix"
-    // lib.optionalAttrs stCatherine {
-      "st-catherine.theme.css" =
-        mkStCatherine "St Catherine" "or et lie-de-vin, la sainte catherine de marinari."
-          [
-            ../../config/discord/st-catherine.css
-          ];
-      "st-catherine-rose.theme.css" =
-        mkStCatherine "St Catherine (rose)"
-          "St Catherine en rose, pour distinguer un 2e client d un coup d oeil."
-          [
-            ../../config/discord/st-catherine.css
-            ../../config/discord/st-catherine-rose.css
-          ];
-    }
-  );
-  # variant sans theme discord a lui (blood, copland) : ramiel
-  vesktopTheme =
-    let
-      own = "${theme.variant}.theme.css";
-    in
-    if discordThemes ? ${own} then own else "ramiel.theme.css";
-  equibopTheme = if stCatherine then "st-catherine-rose.theme.css" else "ramiel-orange.theme.css";
+  discordThemes = builtins.mapAttrs pkgs.writeText {
+    "st-catherine.theme.css" =
+      mkStCatherine "St Catherine" "or et lie-de-vin, la sainte catherine de marinari."
+        [
+          ../../config/discord/st-catherine.css
+        ];
+    "st-catherine-rose.theme.css" =
+      mkStCatherine "St Catherine (rose)"
+        "St Catherine en rose, pour distinguer un 2e client d un coup d oeil."
+        [
+          ../../config/discord/st-catherine.css
+          ../../config/discord/st-catherine-rose.css
+        ];
+  };
 
   # hyprlock.conf généré depuis theme.nix — plus de couleurs en dur
   hyprlockConf = pkgs.writeText "hyprlock.conf" ''
@@ -237,18 +226,12 @@ in
       ".config/hypr/hypridle.conf".source = ../../config/hypr/hypridle.conf;
       ".config/hypr/wallpaper.png".source = desktopWallpaper;
 
-      # theme vesktop : st-catherine sur games, ramiel-orange sur les autres variants, figes.
-      ".config/vesktop/themes/${vesktopTheme}" = {
-        source = discordThemes.${vesktopTheme};
-      }
-      // lib.optionalAttrs (theme.variant == "ramiel-orange") {
-        clobber = true;
-      };
+      ".config/vesktop/themes/st-catherine.theme.css".source = discordThemes."st-catherine.theme.css";
 
-      # theme equibop : rose sur games, orange ailleurs, pour distinguer les deux clients
+      # equibop en rose, pour distinguer les deux clients.
       # clobber : remplace une copie posee a la main
-      ".config/equibop/themes/${equibopTheme}" = {
-        source = discordThemes.${equibopTheme};
+      ".config/equibop/themes/st-catherine-rose.theme.css" = {
+        source = discordThemes."st-catherine-rose.theme.css";
         clobber = true;
       };
 
@@ -276,19 +259,9 @@ in
       ".config/udiskie/config.yml".source = ../../config/udiskie/config.yml;
 
       ".config/rofi/config.rasi".text = theme.render ../../config/rofi/config.rasi;
-    }
-    // lib.optionalAttrs (theme.variant == "ramiel-orange") {
+
       # theme t3 code : copie et pas lien symbolique, t3 code ouvre les themes
       # avec O_NOFOLLOW et ignore silencieusement les liens
-      ".t3/userdata/themes/ramiel-orange.json" = {
-        type = "copy";
-        permissions = "644";
-        source = "${inputs.ramiel}/t3code/ramiel-orange.json";
-        clobber = true;
-      };
-    }
-    // lib.optionalAttrs stCatherine {
-      # copie, meme raison
       ".t3/userdata/themes/st-catherine.json" = {
         type = "copy";
         permissions = "644";
