@@ -18,8 +18,8 @@
 
 - **hjem links point into the nix store**, not into the live repo. editing a
   dotfile and reloading the tool is not enough; the change lands after a rebuild.
-  `hyprctl reload` then re-runs `hyprland.lua` from `~/.config/hypr/hyprland.lua`,
-  including its `dofile` of `matugen-colors.lua`. a logout is not required.
+  `hyprctl reload` then re-runs `hyprland.lua` from `~/.config/hypr/hyprland.lua`.
+  a logout is not required.
 - **hjem links files, not directories**, so it does not clobber things like
   fish's `conf.d/` or `functions/`.
 - **never declare a file the app rewrites itself.** the app replaces the symlink

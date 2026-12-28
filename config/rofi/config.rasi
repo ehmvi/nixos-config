@@ -8,9 +8,7 @@ configuration {
     font: "JetBrainsMono Nerd Font 12";
 }
 
-/* couleurs : palette de theme.nix, les @cle@ sont remplis par theme.render.
-   memes roles que le modele matugen (config/matugen/rofi-colors.rasi) :
-   avec ramiel, les deux donnent les memes valeurs. */
+/* couleurs : palette de theme.nix, les @cle@ sont remplis par theme.render. */
 * {
     bg:           @base@ee;
     bg-alt:       @surface1@;

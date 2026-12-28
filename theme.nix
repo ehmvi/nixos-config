@@ -13,23 +13,14 @@
 # les palettes partagent les mêmes 26 clés sémantiques (convention catppuccin) par contrat,
 # donc tout consommateur qui interpole `theme.palette.<clé>` se rethème automatiquement.
 #
-# deux couches, pas plus :
-#   - theme.nix (a la construction) : tout ce qui est statique. les fichiers natifs de
-#     config/ portent des marqueurs @cle@ que `render` remplace (voir en bas).
-#   - matugen (a l'execution, lance par wayle sur le fond d ecran) : bordures hyprland,
-#     rofi, vesktop et la barre wayle. seulement si `dynamic` est vrai : ramiel est
-#     justement la sortie de matugen sur Ramiel-wall.png, les deux couches donnent donc
-#     les memes couleurs tant que le fond ne change pas.
+# tout est fixe a la construction : les fichiers natifs de config/ portent des
+# marqueurs @cle@ que `render` remplace (voir en bas).
 #
 # appele par host dans flake.nix et threade partout comme specialArg `theme`.
 {
   variant ? "ramiel", # "ramiel" | "ramiel-orange" | "st-catherine" | "blood" | "copland" | "herbanium" | "lesende"
 }:
 let
-  # variants qui suivent le fond d ecran a l'execution (matugen). les autres restent
-  # figes : wayle garde sa palette statique, hyprland et rofi ignorent les fichiers matugen.
-  dynamic = variant == "ramiel";
-
   # nom affiche dans les selecteurs de theme (zed, kde). les variants sans nom propre
   # gardent "theme.nix" : le choix fait dans zed survit alors a un changement de variant.
   title = if variant == "st-catherine" then "St Catherine" else "theme.nix";
@@ -474,7 +465,6 @@ in
   inherit
     variant
     title
-    dynamic
     appearance
     accent
     palette

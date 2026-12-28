@@ -18,18 +18,16 @@ let
   lockWallpaper = config.fyrr.wallpapers.lock;
   desktopWallpaper = config.fyrr.wallpapers.desktop;
 
-  # wayle ne relance matugen que si le chemin du fond change, pas son contenu.
-  # on lui donne donc le chemin du store : nouveau fond = nouveau chemin = nouvelles couleurs,
-  # sans reconnexion (wayle relit sa config tout seul).
-  # la section [styling] vient de theme.nix, commune aux deux hosts. matugen ne la remplace
-  # a l'execution que si le variant est dynamique (ramiel).
+  # wayle recoit le chemin du store : nouveau fond = nouveau chemin, applique sans
+  # reconnexion (wayle relit sa config tout seul).
+  # la section [styling] vient de theme.nix.
   wayleConfig = pkgs.writeText "wayle-config.toml" (
     builtins.replaceStrings [ "/home/${username}/.config/hypr/wallpaper.png" ] [ "${desktopWallpaper}" ]
       (builtins.readFile config.fyrr.wayle.configFile)
     + ''
 
       [styling]
-      theme-provider = "${if theme.dynamic then "matugen" else "wayle"}"
+      theme-provider = "wayle"
       rounding = "none"
 
       [styling.palette]
@@ -162,8 +160,6 @@ let
     -- hypr-theme.lua — variant "${theme.variant}"
     -- généré par nix depuis theme.nix, ne pas éditer à la main
     return {
-        -- vrai : hyprland.lua prefere les couleurs du fond (matugen-colors.lua)
-        dynamic = ${if theme.dynamic then "true" else "false"},
         active_border = "rgb(${hex theme.accentHex})",
         inactive_border = "rgb(${hex theme.palette.surface0})",
     }
@@ -241,14 +237,7 @@ in
       ".config/hypr/hypridle.conf".source = ../../config/hypr/hypridle.conf;
       ".config/hypr/wallpaper.png".source = desktopWallpaper;
 
-      ".config/matugen/config.toml".source = ../../config/matugen/config.toml;
-      ".config/matugen/templates/hypr-colors.lua".source = ../../config/matugen/hypr-colors.lua;
-      ".config/matugen/templates/rofi-colors.rasi".source = ../../config/matugen/rofi-colors.rasi;
-      ".config/matugen/templates/vesktop-colors.css".source =
-        "${inputs.ramiel}/matugen/ramiel-colors.css";
-
       # theme vesktop : st-catherine sur games, ramiel-orange sur les autres variants, figes.
-      # avec ramiel, matugen ecrit en plus ramiel-colors.theme.css, hors de hjem
       ".config/vesktop/themes/${vesktopTheme}" = {
         source = discordThemes.${vesktopTheme};
       }
@@ -257,7 +246,7 @@ in
       };
 
       # theme equibop : rose sur games, orange ailleurs, pour distinguer les deux clients
-      # (pas de matugen ici, voulu). clobber : remplace une copie posee a la main
+      # clobber : remplace une copie posee a la main
       ".config/equibop/themes/${equibopTheme}" = {
         source = discordThemes.${equibopTheme};
         clobber = true;
@@ -286,14 +275,7 @@ in
 
       ".config/udiskie/config.yml".source = ../../config/udiskie/config.yml;
 
-      # rofi : palette de theme.nix, puis celle du fond par-dessus si le variant est dynamique
-      ".config/rofi/config.rasi".text =
-        theme.render ../../config/rofi/config.rasi
-        + lib.optionalString theme.dynamic ''
-
-          /* couleurs du fond d ecran (generees par matugen), par-dessus celles de theme.nix */
-          @import "~/.config/rofi/matugen-colors.rasi"
-        '';
+      ".config/rofi/config.rasi".text = theme.render ../../config/rofi/config.rasi;
     }
     // lib.optionalAttrs (theme.variant == "ramiel-orange") {
       # theme t3 code : copie et pas lien symbolique, t3 code ouvre les themes

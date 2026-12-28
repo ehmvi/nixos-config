@@ -95,19 +95,10 @@ of the window, the paper of the book for text.
 two colours stay rare in every variant. `red` marks errors, destructive actions,
 mentions and do not disturb. `yellow` marks warnings and idle states.
 
-### `theme.nix` and matugen
+### `theme.nix`
 
 `theme.nix` is the single source for build-time colours. its comments list the
-palettes, the origin of each colour and the `@key@` markers. matugen is a second
-layer, at runtime, driven by wayle on the wallpaper.
-
-matugen only runs when the variant is dynamic (`theme.dynamic`, true for
-`ramiel`). wayle then uses `theme-provider = "matugen"`, `hyprland.lua` prefers
-`matugen-colors.lua` and rofi imports `matugen-colors.rasi`. `ramiel` is
-matugen's own output for `Ramiel-wall.png`, so both layers agree on that
-wallpaper only. with every other variant, `st-catherine` included, wayle keeps
-its static palette and the matugen files, even stale ones, are ignored (except
-`ramiel-colors.theme.css`, to be disabled in vesktop). no host uses matugen now.
+palettes, the origin of each colour and the `@key@` markers.
 
 - equibop uses the rose accent on `games`, to tell the two discord clients apart.
 - `config/t3code/st-catherine.json` holds hex values from `t3code/build.py` in the

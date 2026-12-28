@@ -24,7 +24,7 @@
 # le service sunshine a un path vide. hyprland ne lui donne pas
 # forcement HYPRLAND_INSTANCE_SIGNATURE. le script trouve le socket.
 # l'undo est hyprctl reload : il rejoue hyprland.lua, donc le mode
-# 2560x1440@360 et le dofile de matugen-colors.lua.
+# 2560x1440@360.
 writeShellScript "sunshine-monitor" ''
   set -euo pipefail
 

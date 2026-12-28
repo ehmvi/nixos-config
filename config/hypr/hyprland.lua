@@ -1,11 +1,5 @@
--- bordures : theme.nix (hypr-theme.lua). si le variant est dynamique, les couleurs
--- extraites du fond par matugen (config/matugen/) passent devant. sinon le fichier
--- matugen, meme reste d'un ancien variant, est ignore.
+-- bordures : theme.nix (hypr-theme.lua)
 local theme = require("hypr-theme")
-if theme.dynamic then
-    local ok, wallTheme = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/matugen-colors.lua")
-    if ok then theme = wallTheme end
-end
 
 -- this section tells hyprland how to set up your displays.
 -- "preferred" mode uses the native resolution, and "auto" position lets hyprland arrange monitors automatically.

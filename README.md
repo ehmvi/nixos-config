@@ -35,7 +35,7 @@ A single Nix flake managing one NixOS desktop and one macOS (`nix-darwin`) lapto
 
 - **Opt-in modules** — Each host imports only what it needs. Shared modules set defaults with `lib.mkDefault` so hosts override cleanly without `lib.mkForce`.
 - **Symlink-only dotfiles** — `hjem` links plain config files from `config/` directly into place instead of wrapping them in Home Manager modules.
-- **Unified theming** — `theme.nix` defines per-host palettes (`st-catherine` on `games`, light `lesende` on `sommei`) and renders templated dotfiles at build time. When a variant is dynamic (`ramiel`), `matugen` handles runtime wallpaper colors for Hyprland, Rofi, Wayle, and Vesktop.
+- **Unified theming** — `theme.nix` defines per-host palettes (`st-catherine` on `games`, light `lesende` on `sommei`) and renders templated dotfiles at build time.
 
 ## Stack
 

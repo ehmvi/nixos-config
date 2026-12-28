@@ -1,7 +1,6 @@
 # module: desktop/hyprland
 # hyprland + hyprlock + wayland ecosystem packages
 {
-  config,
   pkgs,
   ...
 }:
@@ -61,7 +60,6 @@
       postPatch = "";
       postInstall = "";
     })
-    matugen # extrait une palette du fond d ecran (lance par wayle, theme-provider)
     awww # moteur de fond d ecran pilote par wayle (wayle lance awww-daemon lui-meme)
     hyprsunset # filtre de lumiere bleue, lance et tue par le module hyprsunset de wayle
     playerctl
@@ -69,9 +67,5 @@
     # monte les cles usb a l'insertion et le notifie (lance par hyprland.lua).
     # regles de securite dans config/udiskie/config.yml
     udiskie
-    # hook matugen : meme hyprland que la session, pour que hyprctl corresponde
-    (callPackage ../../pkgs/apply-hypr-colors.nix {
-      hyprland = config.programs.hyprland.package;
-    })
   ];
 }

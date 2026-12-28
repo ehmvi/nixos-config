@@ -19,7 +19,7 @@ pas mergee. la commande est `git push --force-with-lease`. jamais
 format conventional commits, voir
 https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13.
 le scope est le nom du module ou de l'hote : `core`, `games`, `desktop`,
-`hypr`, `matugen`, etc.
+`hypr`, `theme`, etc.
 
 - `feat` : changement visible sur un hote (paquet, service, bind, comportement)
 - `fix` : repare un comportement casse
