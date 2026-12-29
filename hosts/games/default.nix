@@ -51,6 +51,17 @@ let
       buildInputs = map (p: if p == ffmpeg-hb then fixed else p) old.buildInputs;
     }
   );
+  # supprime chaque jour les dossiers de build cargo de bubbleton inutilises
+  # depuis 5 jours (hors dossiers en cours d'utilisation ou non-cargo).
+  bubbletonTargetClean = pkgs.writeShellApplication {
+    name = "bubbleton-target-clean";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.findutils
+      pkgs.gnugrep
+    ];
+    text = builtins.readFile ./bubbleton-target-clean.sh;
+  };
 in
 
 {
@@ -324,6 +335,26 @@ in
         actions.update-props."target.object" = null;
       }
     ];
+  };
+
+  # nettoyage quotidien des dossiers de build cargo de bubbleton inutilises depuis 5 jours.
+  # en priorite cpu idle, comme nix-gc, pour ne pas gener un jeu ou un stream.
+  systemd.user.services.bubbleton-target-clean = {
+    description = "supprime les dossiers de build bubbleton inutilises depuis 5 jours";
+    environment.MAX_AGE_DAYS = "5";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = lib.getExe bubbletonTargetClean;
+      CPUSchedulingPolicy = "idle";
+    };
+  };
+  systemd.user.timers.bubbleton-target-clean = {
+    description = "nettoyage quotidien des dossiers de build bubbleton";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "daily";
+      Persistent = true;
+    };
   };
 
   # btm lit ~/.config/bottom/bottom.toml. ses couleurs viennent de theme.nix (theme.render).
