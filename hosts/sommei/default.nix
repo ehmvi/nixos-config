@@ -169,6 +169,8 @@ in
     (callPackage ../../pkgs/ladybird-darwin.nix { })
     # darkline : lecteur et editeur pdf natif (app bureau et cli), pas de cask
     (callPackage ../../pkgs/darkline-darwin.nix { })
+    # switchblade : lanceur clavier natif (anomaly), app bureau et cli, pas de cask
+    (callPackage ../../pkgs/switchblade-darwin.nix { })
     # bloodshot : studio de film en code (anomaly), cli et visionneuse, comme sur games
     (callPackage ../../pkgs/bloodshot.nix { })
     # bubbleton : mixeur audio live et hote de plugins, meme revision que games.
