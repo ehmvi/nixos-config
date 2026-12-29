@@ -54,10 +54,23 @@ in
     openFirewall = false;
     # le modele quitte la vram 2 min apres sa derniere reponse (defaut 5 min), pour les jeux.
     # flash attention + cache kv q8_0 : divise presque par deux la vram du contexte sur les 12 go.
+    # cache shaders vulkan/nvidia persistant pour eviter de recompiler a chaque chargement de modele.
     environmentVariables = {
       OLLAMA_KEEP_ALIVE = "2m";
       OLLAMA_FLASH_ATTENTION = "1";
       OLLAMA_KV_CACHE_TYPE = "q8_0";
+      XDG_CACHE_HOME = "/var/cache/ollama";
+      __GL_SHADER_DISK_CACHE = "1";
+      __GL_SHADER_DISK_CACHE_PATH = "/var/cache/ollama";
+      __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
     };
+  };
+
+  # ollama-vulkan declenche des "JIT session error: Permission denied" sous
+  # MemoryDenyWriteExecute=true (defaut du module nixos), et CacheDirectory ouvre
+  # /var/cache/ollama en ecriture sous ProtectSystem=strict + DynamicUser.
+  systemd.services.ollama.serviceConfig = {
+    MemoryDenyWriteExecute = lib.mkForce false;
+    CacheDirectory = [ "ollama" ];
   };
 }
