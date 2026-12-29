@@ -32,6 +32,11 @@
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.sddm.enableGnomeKeyring = true;
 
+  # bus d'accessibilite AT-SPI : hex lit l'url active des navigateurs par ce bus
+  # pour ses modes par site (x.com, reddit.com, github.com). sans ca nixos exporte
+  # NO_AT_BRIDGE=1 et brave tombe toujours sur le mode global.
+  services.gnome.at-spi2-core.enable = true;
+
   # synthese vocale active par defaut sur tout bureau nixos. personne ne l'utilise
   # ici, et elle tire espeak et toutes les voix mbrola (700 mo de store).
   services.speechd.enable = false;

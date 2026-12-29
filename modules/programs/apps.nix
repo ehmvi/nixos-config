@@ -10,7 +10,9 @@
 {
   environment.systemPackages = with pkgs; [
     bitwarden-desktop
-    brave
+    # expose le document web sur AT-SPI pour que hex reconnaisse les sites
+    # (x.com, reddit.com, github.com) dans ses modes de dictee
+    (brave.override { commandLineArgs = "--force-renderer-accessibility"; })
     # ladybird : .deb officiel ubuntu 24.04 (alpha), hors nixpkgs. sommei prend ladybird-darwin.nix
     (callPackage ../../pkgs/ladybird.nix { })
     kdePackages.ark
