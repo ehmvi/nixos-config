@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hex
+Comment=Local voice dictation
+Exec=/run/current-system/sw/bin/hex start
+Icon=anomaly.hex
+Terminal=false
+X-GNOME-Autostart-enabled=true

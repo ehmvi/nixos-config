@@ -359,8 +359,15 @@ in
 
   # btm lit ~/.config/bottom/bottom.toml. ses couleurs viennent de theme.nix (theme.render).
   # cargo lit ~/.cargo/config.toml pour desactiver l'incremental et les infos de debug.
+  # hex : son entree autostart ecrite par l'app appelle .hex-wrapped en direct
+  # (std::env::current_exe) et saute le wrapper nix qui ajoute wtype et LD_LIBRARY_PATH.
+  # un lien symbolique gere par hjem passe par le wrapper et empeche hex de la reecrire.
   hjem.users.${username}.files = {
     ".config/bottom/bottom.toml".text = theme.render ../../config/bottom/bottom.toml;
     ".cargo/config.toml".source = ../../config/cargo/config.toml;
+    ".config/autostart/anomaly.hex.desktop" = {
+      source = ../../config/hex/anomaly.hex.desktop;
+      clobber = true;
+    };
   };
 }
