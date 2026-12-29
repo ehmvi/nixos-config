@@ -358,6 +358,9 @@ in
   };
 
   # btm lit ~/.config/bottom/bottom.toml. ses couleurs viennent de theme.nix (theme.render).
-  hjem.users.${username}.files.".config/bottom/bottom.toml".text =
-    theme.render ../../config/bottom/bottom.toml;
+  # cargo lit ~/.cargo/config.toml pour desactiver l'incremental et les infos de debug.
+  hjem.users.${username}.files = {
+    ".config/bottom/bottom.toml".text = theme.render ../../config/bottom/bottom.toml;
+    ".cargo/config.toml".source = ../../config/cargo/config.toml;
+  };
 }

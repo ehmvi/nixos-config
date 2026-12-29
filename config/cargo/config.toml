@@ -1,0 +1,12 @@
+# reglage local de cargo sur games : desactive la compilation incrementale
+# et les infos de debug pour reduire la taille des dossiers de build par
+# worktree. pour un debogueur sur une commande :
+#   CARGO_INCREMENTAL=1 cargo --config profile.dev.package.bubbleton.debug=true ...
+[build]
+incremental = false
+
+[profile.dev]
+debug = false
+
+[profile.dev.package.bubbleton]
+debug = false
