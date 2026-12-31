@@ -105,4 +105,24 @@ verifie passe "ci : la branche seule, sans le merge" politique branche
 
 verifie refuse "ci : base introuvable (clone superficiel)" env COMMIT_BASE=1111111111111111111111111111111111111111 "$hooks/check-commits"
 
+# hooks globaux (config/git/hooks) : blocage ia + opt-out + chainage .githooks/
+global_hooks=$(cd "$hooks/../config/git/hooks" && pwd)
+repart
+git config core.hooksPath "$global_hooks"
+verifie passe "global hook : message normal" commit -m "feat: propre"
+verifie refuse "global hook : co-authored-by" commit -m "feat: x" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+git config hooks.allow-ai-trace true
+verifie passe "global hook : opt-out hooks.allow-ai-trace" commit -m "feat: x" -m "Co-Authored-By: Upstream <u@u>"
+git config --unset hooks.allow-ai-trace
+
+mkdir -p "$repo/.githooks"
+cat >"$repo/.githooks/commit-msg" <<'EOF'
+#!/usr/bin/env bash
+grep -qE '^feat:' "$1"
+EOF
+chmod +x "$repo/.githooks/commit-msg"
+verifie refuse "global hook : chaine vers .githooks/commit-msg (refuse)" commit -m "mauvais message"
+verifie passe "global hook : chaine vers .githooks/commit-msg (passe)" commit -m "feat: bon message"
+rm -rf "$repo/.githooks"
+
 [ "$echecs" -eq 0 ]

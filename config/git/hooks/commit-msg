@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# hook global commit-msg : refuse co-auteur et attribution ia, puis chaine
+# vers le hook du depot (.githooks/commit-msg) s'il existe.
+# contournement ponctuel : git config hooks.allow-ai-trace true
+set -euo pipefail
+
+if [ "$(git config --bool --get hooks.allow-ai-trace 2>/dev/null || echo false)" != "true" ]; then
+    # `git commit -v` colle le diff sous une ligne de ciseaux : on s'arrete avant.
+    message=$(sed -E '/^. -+ >8 -+$/,$d' "$1")
+
+    ia='(claude|anthropic|chatgpt|openai|codex|copilot|cursor|gemini|grok|mistral|devin|(^|[^a-z])(ai|llm)([^a-z]|$))'
+    motifs=(
+        '^[[:space:]]*co-authored-by[[:space:]]*:'
+        "^[[:space:]]*[a-z-]+-(by|with)[[:space:]]*:.*$ia"
+        "^[^a-z]*(generated|made|written|created|assisted|co-written) (with|by|using) .*$ia"
+        '^[[:space:]]*claude-session[[:space:]]*:'
+        'claude\.(com|ai)/(claude-)?code'
+        '(noreply@anthropic|cursoragent@cursor)\.com'
+        '🤖'
+    )
+
+    for motif in "${motifs[@]}"; do
+        if ligne=$(grep -iE -m1 -e "$motif" <<<"$message"); then
+            printf 'commit refuse, co-auteur ou attribution ia : %s\n' "$ligne" >&2
+            exit 1
+        fi
+    done
+fi
+
+top=$(git rev-parse --show-toplevel 2>/dev/null || true)
+local_hook="$top/.githooks/commit-msg"
+if [ -n "$top" ] && [ -x "$local_hook" ]; then
+    self=$(readlink -f "$0")
+    target=$(readlink -f "$local_hook")
+    if [ "$self" != "$target" ]; then
+        exec "$local_hook" "$@"
+    fi
+fi

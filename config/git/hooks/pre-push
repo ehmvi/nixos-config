@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# hook global pre-push : verifie les revisions poussees avec gitleaks (4 threads max),
+# puis chaine vers le hook du depot (.githooks/pre-push) s'il existe.
+# contournement ponctuel : git config hooks.skip-gitleaks true
+set -euo pipefail
+
+stdin_buf=$(cat)
+
+if [ "$(git config --bool --get hooks.skip-gitleaks 2>/dev/null || echo false)" != "true" ]; then
+    revs=()
+    while read -r _ rev _ _; do
+        if [ -n "${rev:-}" ] && ! [[ $rev =~ ^0+$ ]]; then revs+=("$rev"); fi
+    done <<<"$stdin_buf"
+
+    if [ "${#revs[@]}" -gt 0 ]; then
+        if command -v gitleaks >/dev/null 2>&1; then
+            journal=$(mktemp)
+            trap 'rm -f "$journal"' EXIT
+            code=0
+            GOMAXPROCS=4 gitleaks git --log-opts="${revs[*]}" --redact --verbose --no-banner --no-color --log-level warn 2>"$journal" || code=$?
+            cat "$journal" >&2
+            if grep -qE '\b(ERR|FTL)\b' "$journal"; then
+                echo "push refuse : gitleaks n'a pas pu lire l'historique" >&2
+                code=1
+            fi
+            [ "$code" -eq 0 ] || exit "$code"
+        else
+            echo "pre-push : gitleaks absent du PATH, controle ignore" >&2
+        fi
+    fi
+fi
+
+top=$(git rev-parse --show-toplevel 2>/dev/null || true)
+local_hook="$top/.githooks/pre-push"
+if [ -n "$top" ] && [ -x "$local_hook" ]; then
+    self=$(readlink -f "$0")
+    target=$(readlink -f "$local_hook")
+    if [ "$self" != "$target" ]; then
+        exec "$local_hook" "$@" <<<"$stdin_buf"
+    fi
+fi

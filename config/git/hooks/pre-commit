@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# hook global pre-commit : verifie les fichiers indexes avec gitleaks (4 threads max),
+# puis chaine vers le hook du depot (.githooks/pre-commit) s'il existe.
+# contournement ponctuel : git config hooks.skip-gitleaks true
+set -euo pipefail
+
+if [ "$(git config --bool --get hooks.skip-gitleaks 2>/dev/null || echo false)" != "true" ]; then
+    if command -v gitleaks >/dev/null 2>&1; then
+        GOMAXPROCS=4 gitleaks git --pre-commit --staged --redact --no-banner --log-level warn
+    else
+        echo "pre-commit : gitleaks absent du PATH, controle ignore" >&2
+    fi
+fi
+
+top=$(git rev-parse --show-toplevel 2>/dev/null || true)
+local_hook="$top/.githooks/pre-commit"
+if [ -n "$top" ] && [ -x "$local_hook" ]; then
+    self=$(readlink -f "$0")
+    target=$(readlink -f "$local_hook")
+    if [ "$self" != "$target" ]; then
+        exec "$local_hook" "$@"
+    fi
+fi

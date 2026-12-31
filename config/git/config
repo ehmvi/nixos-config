@@ -2,6 +2,9 @@
     name = ehmvi
     email = 198573042+ehmvi@users.noreply.github.com
 
+[core]
+    hooksPath = ~/.config/git/hooks
+
 [init]
     defaultBranch = main
 [pull]
