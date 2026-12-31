@@ -279,22 +279,6 @@
         "type": "github"
       }
     },
-    "ramiel": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794909371,
-        "narHash": "sha256-nL80a7LoBDUEHHwek/NigefLPeDS9s9z1WSKbj6aEB0=",
-        "owner": "ehmvi",
-        "repo": "ramiel",
-        "rev": "b67631de4ff99326a44876086402b07ff2f30c2f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ehmvi",
-        "repo": "ramiel",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "bubbleton": "bubbleton",
@@ -306,7 +290,6 @@
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
-        "ramiel": "ramiel",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "treefmt-nix": "treefmt-nix"

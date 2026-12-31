@@ -55,12 +55,6 @@
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
     };
-    # theme discord ramiel (vesktop + equibop). depot public : la ci et root le
-    # telechargent sans cle ssh
-    ramiel = {
-      url = "github:ehmvi/ramiel";
-      flake = false;
-    };
   };
 
   outputs =

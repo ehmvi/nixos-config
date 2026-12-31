@@ -2,7 +2,6 @@
 # declarative dotfiles for the main user (username, symlinks via hjem)
 {
   config,
-  inputs,
   lib,
   pkgs,
   theme,
@@ -44,7 +43,7 @@ let
     ''
   );
 
-  # themes discord : structure du depot ehmvi/ramiel (entree flake, src/ramiel.css),
+  # themes discord : base de mise en page ramiel copiee dans config/discord/ramiel.css,
   # avec les palettes de config/discord.
   mkStCatherine = name: description: palettes: ''
     /**
@@ -54,7 +53,7 @@ let
      * @version 0.1.0
     */
 
-    ${builtins.readFile "${inputs.ramiel}/src/ramiel.css"}
+    ${builtins.readFile ../../config/discord/ramiel.css}
     ${lib.concatMapStringsSep "\n" theme.render palettes}
   '';
   discordThemes = builtins.mapAttrs pkgs.writeText {
