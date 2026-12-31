@@ -621,12 +621,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name      = "assign-prismlauncher-workspace",
-    match     = { class = "^(org\\.prismlauncher\\.PrismLauncher|PrismLauncher)$" },
-    workspace = "7 silent",
-})
-
-hl.window_rule({
     name      = "assign-r2modman-workspace",
     match     = { class = "^([Rr]2modman)$" },
     workspace = "7 silent",
