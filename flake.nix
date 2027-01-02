@@ -108,6 +108,7 @@
             ./modules/shared/t3code.nix
             ./modules/shared/ssh.nix
             ./modules/shared/optmem.nix
+            ./modules/shared/restic-backup.nix
             ./modules/shared/agents.nix
             ./modules/shared/libgen-mcp.nix
             (if darwin then hjem.darwinModules.default else hjem.nixosModules.default)

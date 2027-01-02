@@ -151,7 +151,6 @@ in
     imagemagick
     exiftool
     figlet
-    restic
     # llm local, pour la traduction des dictees hex (agent launchd plus bas)
     ollama
     poppler-utils

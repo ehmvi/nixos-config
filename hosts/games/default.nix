@@ -126,6 +126,11 @@ in
   users.users.${username}.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAyp/bRQFAe8wt11OeS9FOjwQjpaxp8f9Y+2NOxAeXSh"
   ];
+  # sauvegarde restic vers pi5 en lan : le tailnet bloque tag:games -> tag:server sur tcp:22
+  fyrr.backup = {
+    remoteHost = "192.168.1.10";
+    sshKeyRel = ".ssh/restic_games";
+  };
   # git-lfs pour le depot de fichiers .blend, seulement sur games
   programs.git.lfs.enable = true;
   fyrr.wayle.configFile = ../../config/wayle/config-games.toml;

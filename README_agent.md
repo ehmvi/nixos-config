@@ -229,6 +229,6 @@ what keeps each host light, and why: [docs/resources.md](docs/resources.md).
 - **no disk encryption.** `games` uses btrfs without luks. encrypting means reformatting: back up, reinstall on luks,
   then `systemd-cryptenroll --tpm2-device=auto` to unlock at boot without a
   password.
-- **no declarative backups.** `restic` is only installed as a package on
-  `sommei`. a `services.restic.backups` job first needs a repository and its
-  password stored as a sops secret.
+- **restic password outside sops.** `modules/shared/restic-backup.nix` backs up
+  agent history and core user state nightly to `pi5`, reading its password from
+  `~/.config/restic/password` (`0600`) until `sops-nix` age keys are populated.
