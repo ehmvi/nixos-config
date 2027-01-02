@@ -103,6 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
   runtimeDependencies = [
     libGL
     libnotify
+    libsecret
     pipewire
     systemd
     vulkan-loader
@@ -145,6 +146,8 @@ stdenv.mkDerivation (finalAttrs: {
   # lanceraient l'electron nu, donc sans T3CODE_HOME, sur les donnees de la stable.
   # ELECTRON_RUN_AS_NODE : herite si on lance depuis un terminal de la stable,
   # et electron y tournerait en simple node, sans fenetre ni message.
+  # --password-store=gnome-libsecret : sous hyprland, electron ne reconnait pas
+  # le bureau et coupe safeStorage (avec libsecret dans runtimeDependencies).
   preFixup = ''
     makeShellWrapper $out/libexec/t3code-nightly/t3code $out/bin/t3code-nightly \
       "''${gappsWrapperArgs[@]}" \
@@ -159,6 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
       --set-default T3CODE_CLOUDFLARED_PATH ${lib.getExe cloudflared} \
       --set T3CODE_DISABLE_AUTO_UPDATE 1 \
       --set T3CODE_DESKTOP_LAUNCHER_PATH $out/bin/t3code-nightly \
+      --add-flags "--password-store=gnome-libsecret" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
   '';
 
