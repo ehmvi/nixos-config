@@ -13,6 +13,8 @@
     # expose le document web sur AT-SPI pour que hex reconnaisse les sites
     # (x.com, reddit.com, github.com) dans ses modes de dictee
     (brave.override { commandLineArgs = "--force-renderer-accessibility"; })
+    # ardia : navigateur chromium (sidebar facon arc), flake amont. sommei prend le cask.
+    inputs.ardia.packages.${pkgs.stdenv.hostPlatform.system}.default
     # ladybird : .deb officiel ubuntu 24.04 (alpha), hors nixpkgs. sommei prend ladybird-darwin.nix
     (callPackage ../../pkgs/ladybird.nix { })
     kdePackages.ark

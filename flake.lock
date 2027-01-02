@@ -1,5 +1,27 @@
 {
   "nodes": {
+    "ardia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "dir": "packaging/nix",
+        "lastModified": 1798887941,
+        "narHash": "sha256-i2OjxorLo2c0pQGd/K0cY23XyAv4Tp7SI3qxrXiq1Mk=",
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "rev": "0e2efa9cb1d2fd356939e52194b456e8a654ff38",
+        "type": "github"
+      },
+      "original": {
+        "dir": "packaging/nix",
+        "owner": "ardia-browser",
+        "repo": "ardia",
+        "type": "github"
+      }
+    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -281,6 +303,7 @@
     },
     "root": {
       "inputs": {
+        "ardia": "ardia",
         "bubbleton": "bubbleton",
         "disko": "disko",
         "hex": "hex",

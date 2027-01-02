@@ -41,6 +41,13 @@
       url = "github:anomalyco/hex";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # ardia : navigateur chromium (sidebar facon arc). le flake amont emballe
+    # l'archive linux officielle ; sommei prend le cask. mise a jour :
+    # nix flake update ardia.
+    ardia = {
+      url = "github:ardia-browser/ardia?dir=packaging/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # bubbleton : mixeur audio live et hote VST2/VST3 (pipewire/jack). le depot
     # est en git sha256 : le schema github: rejette les revs de 64 caracteres,
     # d'ou l'archive immuable du commit choisi par `just bump-bubbleton`.
