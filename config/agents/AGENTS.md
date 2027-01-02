@@ -63,3 +63,15 @@ person the link. Do not publish to claude.ai Artifacts, Claude Docs or any
 other hosted canvas unless the person names that service. The `canvi` skill
 says how; `canvi skill` prints it.
 <!-- canvi:end -->
+
+<!-- taste:begin -->
+## Visual Taste Refs
+
+Only when the user drops an X link, URL, or screenshot and explicitly says
+`"for taste"` (or `"pour taste"`): inspect the post/page and any attached media
+(for X, fetch via `api.fxtwitter.com`), then record a single concise `Taste ref:`
+note in OptMem (`memo note`) capturing what works visually plus the URL. Never
+save links to taste when `"for taste"` is not stated. Before designing UI,
+decks, websites, or motion scenes, run `memo recall "Taste ref:"` to ground
+aesthetic choices in the user's saved references.
+<!-- taste:end -->
