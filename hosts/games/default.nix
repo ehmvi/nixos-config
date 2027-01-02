@@ -218,6 +218,9 @@ in
     # cles usb multiboot. ventoy en terminal, ventoy-web pour l'interface web
     # sur localhost. les deux demandent root. unfree et insecure, voir plus haut.
     pkgs.ventoy
+    # t3 code nightly, a cote de la stable (modules/programs/apps.nix). donnees
+    # separees dans ~/.t3-nightly, voir le paquet.
+    (pkgs.callPackage ../../pkgs/t3code-nightly.nix { })
     # lanceur de la suite craft (photocraft, filmcraft...). release linux officielle.
     (pkgs.callPackage ../../pkgs/artcraft-launcher.nix { })
     # bloodshot : studio de film en code (anomaly), cli et visionneuse, comme sur sommei

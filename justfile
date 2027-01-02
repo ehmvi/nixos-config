@@ -312,6 +312,7 @@ bubbleton ref="main":
 update:
     nix flake update
     -just bump-release pkgs/artcraft-launcher.nix
+    -just bump-release pkgs/t3code-nightly.nix
     -just bump-release pkgs/switchblade-darwin.nix
     -just bump-craft
     -just bump-darkline
