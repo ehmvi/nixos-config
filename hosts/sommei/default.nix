@@ -12,6 +12,9 @@
 
 let
   hostName = "sommei";
+
+  # kitty utilise flandre sur sommei ; le reste du bureau garde theme
+  kittyTheme = import ../../theme.nix { variant = "flandre"; };
 in
 {
   imports = [
@@ -217,7 +220,7 @@ in
     directory = "/Users/${username}";
     files = {
       ".config/kitty/kitty.conf".source = ../../config/kitty/kitty.conf;
-      ".config/kitty/theme.conf".text = theme.render ../../config/kitty/theme.conf;
+      ".config/kitty/theme.conf".text = kittyTheme.render ../../config/kitty/theme.conf;
       # meme prompt et fastfetch que games, couleurs de theme.nix
       ".config/fastfetch/config.jsonc".text = theme.render ../../config/fastfetch/config.jsonc;
       ".config/starship.toml".text = theme.render ../../config/starship/starship.toml;

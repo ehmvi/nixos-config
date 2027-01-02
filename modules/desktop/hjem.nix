@@ -13,6 +13,9 @@ let
   # "#rrggbb" -> "rrggbb"
   hex = c: builtins.substring 1 6 c;
 
+  # wezterm utilise remilia sur games ; le reste du bureau garde theme
+  weztermTheme = import ../../theme.nix { variant = "remilia"; };
+
   # fonds partages avec sddm.nix (options fyrr.wallpapers)
   lockWallpaper = config.fyrr.wallpapers.lock;
   desktopWallpaper = config.fyrr.wallpapers.desktop;
@@ -155,7 +158,7 @@ let
 
   # wezterm.lua généré depuis theme.nix — plus de couleurs en dur
   weztermLua = pkgs.writeText "wezterm.lua" ''
-    -- wezterm.lua — theme "${theme.variant}" (serial experiments lain)
+    -- wezterm.lua — theme "${weztermTheme.variant}" (serial experiments lain)
     -- généré par nix depuis theme.nix, ne pas éditer à la main
 
     local wezterm = require 'wezterm'
@@ -194,22 +197,30 @@ let
     -- remplit plus la fenetre.
     config.adjust_window_size_when_changing_font_size = false
 
-    -- couleurs : palette ${theme.variant} + les 16 ANSI
+    -- couleurs : palette ${weztermTheme.variant} + les 16 ANSI
     config.colors = {
-      foreground = '${theme.palette.text}',
-      background = '${theme.palette.base}',
-      cursor_bg = '${theme.accentHex}',
-      cursor_border = '${theme.accentHex}',
-      cursor_fg = '${theme.palette.crust}',
-      selection_bg = '${theme.palette.surface1}',
-      selection_fg = '${theme.palette.text}',
+      foreground = '${weztermTheme.palette.text}',
+      background = '${weztermTheme.palette.base}',
+      cursor_bg = '${weztermTheme.accentHex}',
+      cursor_border = '${weztermTheme.accentHex}',
+      cursor_fg = '${weztermTheme.palette.crust}',
+      selection_bg = '${weztermTheme.palette.surface1}',
+      selection_fg = '${weztermTheme.palette.text}',
       ansi = {
-        '${builtins.elemAt theme.ansi16 0}', '${builtins.elemAt theme.ansi16 1}', '${builtins.elemAt theme.ansi16 2}', '${builtins.elemAt theme.ansi16 3}',
-        '${builtins.elemAt theme.ansi16 4}', '${builtins.elemAt theme.ansi16 5}', '${builtins.elemAt theme.ansi16 6}', '${builtins.elemAt theme.ansi16 7}',
+        '${builtins.elemAt weztermTheme.ansi16 0}', '${builtins.elemAt weztermTheme.ansi16 1}', '${builtins.elemAt weztermTheme.ansi16 2}', '${builtins.elemAt weztermTheme.ansi16 3}',
+        '${builtins.elemAt weztermTheme.ansi16 4}', '${builtins.elemAt weztermTheme.ansi16 5}', '${builtins.elemAt weztermTheme.ansi16 6}', '${builtins.elemAt weztermTheme.ansi16 7}',
       },
       brights = {
-        '${builtins.elemAt theme.ansi16 8}', '${builtins.elemAt theme.ansi16 9}', '${builtins.elemAt theme.ansi16 10}', '${builtins.elemAt theme.ansi16 11}',
-        '${builtins.elemAt theme.ansi16 12}', '${builtins.elemAt theme.ansi16 13}', '${builtins.elemAt theme.ansi16 14}', '${builtins.elemAt theme.ansi16 15}',
+        '${builtins.elemAt weztermTheme.ansi16 8}', '${builtins.elemAt weztermTheme.ansi16 9}', '${builtins.elemAt weztermTheme.ansi16 10}', '${builtins.elemAt weztermTheme.ansi16 11}',
+        '${builtins.elemAt weztermTheme.ansi16 12}', '${builtins.elemAt weztermTheme.ansi16 13}', '${builtins.elemAt weztermTheme.ansi16 14}', '${builtins.elemAt weztermTheme.ansi16 15}',
+      },
+      tab_bar = {
+        background = '${weztermTheme.palette.crust}',
+        active_tab = { bg_color = '${weztermTheme.accentHex}', fg_color = '${weztermTheme.palette.crust}' },
+        inactive_tab = { bg_color = '${weztermTheme.palette.base}', fg_color = '${weztermTheme.palette.subtext0}' },
+        inactive_tab_hover = { bg_color = '${weztermTheme.palette.surface1}', fg_color = '${weztermTheme.palette.text}' },
+        new_tab = { bg_color = '${weztermTheme.palette.crust}', fg_color = '${weztermTheme.palette.subtext0}' },
+        new_tab_hover = { bg_color = '${weztermTheme.palette.surface1}', fg_color = '${weztermTheme.palette.text}' },
       },
     }
 

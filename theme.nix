@@ -13,7 +13,7 @@
 #
 # appele par host dans flake.nix et threade partout comme specialArg `theme`.
 {
-  variant, # "st-catherine" | "lesende"
+  variant, # "st-catherine" | "lesende" | "remilia" | "flandre"
 }:
 let
   # nom affiche dans les selecteurs de theme (zed, kde). les variants sans nom propre
@@ -93,6 +93,64 @@ let
       mantle = "#dfe6ef";
       crust = "#d0d9e7";
     };
+
+    remilia = {
+      rosewater = "#ffe4ed";
+      flamingo = "#ffb5c5";
+      pink = "#ff98a9";
+      mauve = "#ff7088"; # accent principal
+      red = "#ff3b5c"; # rouge vif, erreurs
+      maroon = "#ff6975";
+      peach = "#ff9c82";
+      yellow = "#ffc586"; # ambre, avertissements
+      green = "#88d4b2"; # vert sauge, succes
+      teal = "#9ed8cf";
+      sky = "#a3d2f7";
+      sapphire = "#8ea7eb";
+      blue = "#9da8f5";
+      lavender = "#b9b3ff";
+      text = "#fff0f2";
+      subtext1 = "#c3b4d2";
+      subtext0 = "#b298bb";
+      overlay2 = "#8e749b";
+      overlay1 = "#69415e";
+      overlay0 = "#47304a";
+      surface2 = "#33213b";
+      surface1 = "#291d38";
+      surface0 = "#20172d";
+      base = "#100d1c";
+      mantle = "#0b0917";
+      crust = "#090919";
+    };
+
+    flandre = {
+      rosewater = "#ffe4dc";
+      flamingo = "#ffb3be";
+      pink = "#e894a8";
+      mauve = "#f5c85b"; # accent principal, or
+      red = "#ff3855"; # rubis, erreurs
+      maroon = "#ff6173";
+      peach = "#ff9c66";
+      yellow = "#ff8c4c"; # cristal orange, avertissements
+      green = "#72d69b"; # emeraude, succes
+      teal = "#6fd8dc";
+      sky = "#7cc4fa";
+      sapphire = "#74a6f2";
+      blue = "#89a5ff";
+      lavender = "#b79eff";
+      text = "#fff3ea";
+      subtext1 = "#cbb2b9";
+      subtext0 = "#b89ba4";
+      overlay2 = "#9d7783";
+      overlay1 = "#734754";
+      overlay0 = "#522e3b";
+      surface2 = "#3d232d";
+      surface1 = "#311c24";
+      surface0 = "#26161c";
+      base = "#160c10";
+      mantle = "#0f080b";
+      crust = "#0b0508";
+    };
   };
 
   # les 16 couleurs ANSI par variant (index 0..15 : black, red, green, yellow, blue,
@@ -136,6 +194,42 @@ let
       "#994a80"
       "#2c6c7c"
       "#c8d3e4"
+    ];
+    remilia = [
+      "#291d38"
+      "#ff3b5c"
+      "#88d4b2"
+      "#ffc586"
+      "#9da8f5"
+      "#ff7088"
+      "#9ed8cf"
+      "#c3b4d2"
+      "#8e749b"
+      "#ff6975"
+      "#9de3c1"
+      "#ffd3a3"
+      "#b0b9ff"
+      "#ff98a9"
+      "#b5e6df"
+      "#fff0f2"
+    ];
+    flandre = [
+      "#311c24"
+      "#ff3855"
+      "#72d69b"
+      "#f5c85b"
+      "#89a5ff"
+      "#e894a8"
+      "#6fd8dc"
+      "#cbb2b9"
+      "#9d7783"
+      "#ff6173"
+      "#8de6b1"
+      "#ffe08a"
+      "#a5bcff"
+      "#ffb3be"
+      "#92e8eb"
+      "#fff3ea"
     ];
   };
 
